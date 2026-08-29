@@ -1,0 +1,2466 @@
+<title>DataPilot AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+/* ============================= TOKENS ============================= */
+:root{
+  --bg:#f5f6f9; --surface:#ffffff; --surface-sunken:#eef0f4; --surface-hover:#f3f4f8;
+  --border:rgba(17,24,39,.10); --border-strong:rgba(17,24,39,.18);
+  --ink:#12141a; --ink-secondary:#565c68; --ink-muted:#8b90a0;
+  --accent:#2955c9; --accent-ink-on:#ffffff; --accent-wash:#eaf0fd; --accent-strong:#1d3f9e;
+  --ai:#6e56cf; --ai-wash:#f2effc; --ai-ink-on:#ffffff; --ai-strong:#5940b3;
+  --security:#0e7c86; --security-wash:#e5f3f3;
+  --success:#0ca30c; --success-text:#046b04; --success-wash:#e6f7e3;
+  --warning-dot:#e6960a; --warning-text:#8a5a06; --warning-wash:#fdf1dd;
+  --critical:#d03b3b; --critical-text:#b32828; --critical-wash:#fbeaea;
+  --shadow-sm:0 1px 2px rgba(16,24,40,.06),0 1px 1px rgba(16,24,40,.04);
+  --shadow-md:0 8px 24px rgba(16,24,40,.10),0 2px 6px rgba(16,24,40,.06);
+  --code-bg:#f7f7f9; --code-ink:#1d2029; --code-border:var(--border);
+  --cat-1:#2a78d6; --cat-2:#eb6834; --cat-3:#1baf7a; --cat-4:#eda100;
+  --side-bg:#12131a; --side-bg-active:rgba(255,255,255,.07); --side-ink:#c7cad4;
+  --side-ink-active:#ffffff; --side-ink-muted:#6f7386; --side-border:rgba(255,255,255,.08);
+  --side-accent:#7fa1ff;
+  --radius-s:6px; --radius-m:10px; --radius-l:14px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a0b0d; --surface:#16181e; --surface-sunken:#1d2027; --surface-hover:#20232b;
+    --border:rgba(255,255,255,.09); --border-strong:rgba(255,255,255,.17);
+    --ink:#f1f2f6; --ink-secondary:#b7bcc9; --ink-muted:#7c8194;
+    --accent:#6690ea; --accent-ink-on:#0a0b0d; --accent-wash:rgba(102,144,234,.16); --accent-strong:#9db6f2;
+    --ai:#a493e6; --ai-wash:rgba(164,147,230,.16); --ai-ink-on:#0a0b0d; --ai-strong:#c3b6ef;
+    --security:#4cbcc4; --security-wash:rgba(76,188,196,.14);
+    --success:#3cc24a; --success-text:#4fd85c; --success-wash:rgba(60,194,74,.14);
+    --warning-dot:#f0b429; --warning-text:#f0b429; --warning-wash:rgba(240,180,41,.14);
+    --critical:#ef6a6a; --critical-text:#f08787; --critical-wash:rgba(239,106,106,.14);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.4); --shadow-md:0 12px 28px rgba(0,0,0,.45);
+    --code-bg:#101216; --code-ink:#e7e8ee; --code-border:var(--border);
+    --cat-1:#3987e5; --cat-2:#d95926; --cat-3:#199e70; --cat-4:#c98500;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0a0b0d; --surface:#16181e; --surface-sunken:#1d2027; --surface-hover:#20232b;
+  --border:rgba(255,255,255,.09); --border-strong:rgba(255,255,255,.17);
+  --ink:#f1f2f6; --ink-secondary:#b7bcc9; --ink-muted:#7c8194;
+  --accent:#6690ea; --accent-ink-on:#0a0b0d; --accent-wash:rgba(102,144,234,.16); --accent-strong:#9db6f2;
+  --ai:#a493e6; --ai-wash:rgba(164,147,230,.16); --ai-ink-on:#0a0b0d; --ai-strong:#c3b6ef;
+  --security:#4cbcc4; --security-wash:rgba(76,188,196,.14);
+  --success:#3cc24a; --success-text:#4fd85c; --success-wash:rgba(60,194,74,.14);
+  --warning-dot:#f0b429; --warning-text:#f0b429; --warning-wash:rgba(240,180,41,.14);
+  --critical:#ef6a6a; --critical-text:#f08787; --critical-wash:rgba(239,106,106,.14);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4); --shadow-md:0 12px 28px rgba(0,0,0,.45);
+  --code-bg:#101216; --code-ink:#e7e8ee; --code-border:var(--border);
+  --cat-1:#3987e5; --cat-2:#d95926; --cat-3:#199e70; --cat-4:#c98500;
+  color-scheme: dark;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0; text-wrap:balance; font-weight:600; letter-spacing:-.01em;}
+p{margin:0;}
+button{font-family:inherit; font-size:inherit;}
+::selection{background:var(--accent); color:var(--accent-ink-on);}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px;}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;}
+.tabular{font-variant-numeric:tabular-nums;}
+svg.icon{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block;}
+.icon-lg{width:20px;height:20px;}
+.icon-xl{width:28px;height:28px;}
+
+/* ============================= LAYOUT SHELL ============================= */
+.app{display:grid; grid-template-columns:236px 1fr; min-height:100vh;}
+.sidebar{
+  background:var(--side-bg); color:var(--side-ink); display:flex; flex-direction:column;
+  border-right:1px solid var(--side-border); position:sticky; top:0; height:100vh;
+}
+.side-brand{display:flex; align-items:center; gap:10px; padding:18px 18px 14px;}
+.side-brand .mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(155deg,var(--side-accent),#4b5fd6);display:flex;align-items:center;justify-content:center;flex:none;}
+.side-brand .mark svg{width:16px;height:16px;stroke:#fff;}
+.side-brand-name{font-weight:700; font-size:14.5px; color:#fff; letter-spacing:-.01em;}
+.side-brand-sub{font-size:10.5px; color:var(--side-ink-muted); text-transform:uppercase; letter-spacing:.07em; margin-top:1px;}
+
+.side-scroll{flex:1; overflow-y:auto; padding:6px 10px;}
+.side-section{margin-top:16px;}
+.side-section:first-child{margin-top:4px;}
+.side-label{font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--side-ink-muted); padding:0 10px; margin-bottom:6px; font-weight:600;}
+.side-item{
+  display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px;
+  color:var(--side-ink); text-decoration:none; cursor:pointer; font-size:13.3px; font-weight:500;
+  border:none; background:none; width:100%; text-align:left; position:relative;
+}
+.side-item svg{color:var(--side-ink-muted);}
+.side-item:hover{background:var(--side-bg-active); color:var(--side-ink-active);}
+.side-item.active{background:var(--side-bg-active); color:var(--side-ink-active);}
+.side-item.active svg{color:var(--side-accent);}
+.side-item.active::before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--side-accent);}
+.side-item .kbd{margin-left:auto; font-size:10.5px; color:var(--side-ink-muted); font-family:"IBM Plex Mono",monospace; border:1px solid var(--side-border); border-radius:4px; padding:1px 5px;}
+.side-new{
+  margin:14px 12px 8px; display:flex; align-items:center; justify-content:center; gap:7px;
+  background:var(--side-accent); color:#0d1220; font-weight:600; border:none; border-radius:8px;
+  padding:9px 12px; cursor:pointer; font-size:13.3px;
+}
+.side-new:hover{filter:brightness(1.06);}
+.side-new.current{box-shadow:0 0 0 2px var(--side-bg), 0 0 0 4px var(--side-accent);}
+
+.side-footer{border-top:1px solid var(--side-border); padding:12px 14px; display:flex; align-items:center; gap:10px;}
+.side-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(155deg,#8a6ef0,#4c6fe0); display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:12.5px;flex:none;}
+.side-user-name{color:#fff; font-size:13px; font-weight:600; line-height:1.3;}
+.side-user-role{color:var(--side-ink-muted); font-size:11.5px; line-height:1.3;}
+.side-footer-icon{margin-left:auto; color:var(--side-ink-muted); cursor:pointer;}
+
+.main-col{display:flex; flex-direction:column; min-width:0;}
+.topbar{
+  height:58px; border-bottom:1px solid var(--border); background:var(--surface);
+  display:flex; align-items:center; gap:14px; padding:0 24px; position:sticky; top:0; z-index:20;
+}
+.topbar-title{font-size:14.5px; font-weight:600;}
+.topbar-crumb{color:var(--ink-muted); font-weight:500;}
+.topbar-spacer{flex:1;}
+.env-pill{
+  display:flex; align-items:center; gap:7px; padding:5px 10px 5px 8px; border-radius:20px;
+  background:var(--surface-sunken); border:1px solid var(--border); font-size:12px; font-weight:500; color:var(--ink-secondary);
+  cursor:pointer;
+}
+.env-dot{width:7px;height:7px;border-radius:50%;background:var(--success); box-shadow:0 0 0 3px var(--success-wash);}
+.sec-pill{
+  display:flex; align-items:center; gap:6px; padding:5px 10px; border-radius:20px;
+  background:var(--security-wash); color:var(--security); font-size:12px; font-weight:600;
+}
+.icon-btn{
+  width:32px;height:32px; border-radius:8px; border:1px solid transparent; background:none; color:var(--ink-secondary);
+  display:flex; align-items:center; justify-content:center; cursor:pointer; position:relative;
+}
+.icon-btn:hover{background:var(--surface-hover); border-color:var(--border);}
+.notif-dot{position:absolute; top:6px; right:6px; width:6px;height:6px;border-radius:50%;background:var(--critical); border:1.5px solid var(--surface);}
+
+.canvas{flex:1; padding:28px 32px 60px; max-width:1400px; width:100%; margin:0 auto;}
+.screen{display:none;}
+.screen.active{display:block;}
+
+/* ============================= PRIMITIVES ============================= */
+.page-head{margin-bottom:22px;}
+.page-title{font-size:22px; font-weight:700; letter-spacing:-.02em;}
+.page-sub{color:var(--ink-secondary); font-size:13.5px; margin-top:4px;}
+
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-l); box-shadow:var(--shadow-sm);}
+.card-pad{padding:20px;}
+.card-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+.card-title{font-size:14.5px; font-weight:600; display:flex; align-items:center; gap:8px;}
+.card-title svg{color:var(--ink-muted);}
+
+.btn{
+  display:inline-flex; align-items:center; gap:7px; border-radius:8px; padding:8px 14px; font-size:13px;
+  font-weight:600; cursor:pointer; border:1px solid transparent; white-space:nowrap; line-height:1.2;
+}
+.btn-primary{background:var(--accent); color:var(--accent-ink-on);}
+.btn-primary:hover{filter:brightness(1.07);}
+.btn-secondary{background:var(--surface); color:var(--ink); border-color:var(--border-strong);}
+.btn-secondary:hover{background:var(--surface-hover);}
+.btn-ghost{background:none; color:var(--ink-secondary); padding:8px 10px;}
+.btn-ghost:hover{background:var(--surface-hover); color:var(--ink);}
+.btn-ai{background:var(--ai); color:var(--ai-ink-on);}
+.btn-ai:hover{filter:brightness(1.08);}
+.btn-sm{padding:6px 10px; font-size:12.3px; border-radius:7px;}
+.btn:disabled{opacity:.45; cursor:not-allowed;}
+
+.pill{display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:20px; font-size:11.5px; font-weight:600;}
+.pill-success{background:var(--success-wash); color:var(--success-text);}
+.pill-warning{background:var(--warning-wash); color:var(--warning-text);}
+.pill-critical{background:var(--critical-wash); color:var(--critical-text);}
+.pill-ai{background:var(--ai-wash); color:var(--ai-strong);}
+.pill-security{background:var(--security-wash); color:var(--security);}
+.pill-neutral{background:var(--surface-sunken); color:var(--ink-secondary);}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
+.dot-pulse{animation:pulse 1.6s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1} 50%{opacity:.35}}
+@media (prefers-reduced-motion: reduce){.dot-pulse{animation:none;}}
+
+.chip{display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:20px; border:1px solid var(--border-strong); background:var(--surface); font-size:12.6px; font-weight:500; color:var(--ink-secondary); cursor:pointer;}
+.chip:hover{background:var(--surface-hover); color:var(--ink);}
+.chip.selected{background:var(--accent-wash); border-color:var(--accent); color:var(--accent-strong);}
+.chip-x{margin-left:2px; color:var(--ink-muted); cursor:pointer;}
+
+.badge-ai{display:inline-flex; align-items:center; gap:5px; padding:3px 8px 3px 6px; border-radius:20px; background:var(--ai); color:var(--ai-ink-on); font-size:11px; font-weight:700; letter-spacing:.01em;}
+
+table{width:100%; border-collapse:collapse; font-size:13.2px;}
+th{text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-muted); font-weight:600; padding:9px 12px; border-bottom:1px solid var(--border); white-space:nowrap;}
+td{padding:11px 12px; border-bottom:1px solid var(--border); vertical-align:middle;}
+tbody tr:hover{background:var(--surface-hover);}
+.table-wrap{overflow-x:auto; border-radius:var(--radius-m);}
+th.sortable{cursor:pointer; user-select:none;}
+th.sortable:hover{color:var(--ink);}
+.th-sort{display:inline-flex; align-items:center; gap:4px;}
+
+.tabs{display:flex; gap:4px; border-bottom:1px solid var(--border); margin-bottom:18px;}
+.tab{padding:9px 4px; margin-right:20px; font-size:13.3px; font-weight:600; color:var(--ink-muted); background:none; border:none; cursor:pointer; border-bottom:2px solid transparent; display:flex; align-items:center; gap:7px;}
+.tab:hover{color:var(--ink);}
+.tab.active{color:var(--accent); border-bottom-color:var(--accent);}
+
+.stat-tile{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-m); padding:14px 16px;}
+.stat-label{font-size:11.5px; color:var(--ink-muted); font-weight:600; text-transform:uppercase; letter-spacing:.04em;}
+.stat-value{font-size:22px; font-weight:700; margin-top:6px; letter-spacing:-.01em;}
+.stat-delta{font-size:11.8px; margin-top:5px; display:flex; align-items:center; gap:4px; font-weight:600;}
+.stat-delta.up{color:var(--success-text);}
+.stat-delta.down{color:var(--critical-text);}
+
+.grid-4{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+.grid-2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+
+.divider{height:1px; background:var(--border); border:none; margin:18px 0;}
+.tooltip{position:relative;}
+.tooltip::after{content:attr(data-tip); position:absolute; bottom:calc(100% + 7px); left:50%; transform:translateX(-50%); background:var(--ink); color:var(--bg); font-size:11.3px; font-weight:500; padding:5px 9px; border-radius:6px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .12s;}
+.tooltip:hover::after{opacity:1;}
+
+::-webkit-scrollbar{width:10px; height:10px;}
+::-webkit-scrollbar-thumb{background:var(--border-strong); border-radius:20px; border:2px solid var(--bg);}
+::-webkit-scrollbar-track{background:transparent;}
+
+/* ============================= NEW QUERY / STEPPER ============================= */
+.source-row{display:flex; align-items:center; gap:10px; margin-bottom:26px; flex-wrap:wrap;}
+
+.stepper{display:flex; align-items:center; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-l); padding:14px 20px; margin-bottom:24px; box-shadow:var(--shadow-sm); overflow-x:auto;}
+.step{display:flex; align-items:center; gap:9px; background:none; border:none; cursor:pointer; padding:6px 4px; flex:none;}
+.step-num{width:24px;height:24px;border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:700; background:var(--surface-sunken); color:var(--ink-muted); flex:none; border:1.5px solid var(--border-strong);}
+.step.done .step-num{background:var(--success); color:#fff; border-color:var(--success);}
+.step.current .step-num{background:var(--accent); color:var(--accent-ink-on); border-color:var(--accent);}
+.step-label{font-size:12.8px; font-weight:600; color:var(--ink-muted); white-space:nowrap;}
+.step.done .step-label{color:var(--ink-secondary);}
+.step.current .step-label{color:var(--ink);}
+.step-line{width:30px; height:1.5px; background:var(--border-strong); margin:0 4px; flex:none;}
+.step-line.done{background:var(--success);}
+
+.flowpanel{display:none;}
+.flowpanel.active{display:block;}
+
+/* Ask */
+.ask-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-l); box-shadow:var(--shadow-md); padding:6px; margin-bottom:18px;}
+.ask-input{display:flex; align-items:flex-end; gap:10px; padding:14px 12px 14px 18px;}
+.ask-textarea{flex:1; border:none; outline:none; resize:none; background:none; color:var(--ink); font-size:16px; font-family:inherit; line-height:1.5; min-height:28px; max-height:120px;}
+.ask-textarea::placeholder{color:var(--ink-muted);}
+.ask-actions{display:flex; align-items:center; gap:6px;}
+.ask-send{width:36px;height:36px;border-radius:9px; background:var(--accent); color:var(--accent-ink-on); border:none; display:flex; align-items:center; justify-content:center; cursor:pointer; flex:none;}
+.ask-send:hover{filter:brightness(1.08);}
+.suggest-label{font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-muted); font-weight:600; margin:22px 0 10px;}
+.suggest-row{display:flex; flex-wrap:wrap; gap:9px;}
+.recent-row{display:flex; align-items:center; gap:10px; margin-top:28px; padding-top:20px; border-top:1px solid var(--border); flex-wrap:wrap;}
+.recent-item{display:flex; align-items:center; gap:8px; color:var(--ink-secondary); font-size:12.8px; text-decoration:none; cursor:pointer;}
+.recent-item:hover{color:var(--accent);}
+
+/* Clarify */
+.transcript{display:flex; flex-direction:column; gap:16px; max-width:760px;}
+.msg-user{align-self:flex-end; background:var(--accent); color:var(--accent-ink-on); padding:11px 16px; border-radius:14px 14px 3px 14px; font-size:14px; max-width:70%;}
+.ai-card{background:var(--ai-wash); border:1px solid color-mix(in srgb, var(--ai) 30%, transparent); border-radius:14px 14px 14px 3px; padding:16px 18px; align-self:flex-start; max-width:100%; width:100%;}
+.ai-card-head{display:flex; align-items:center; gap:8px; margin-bottom:10px;}
+.ai-name{font-size:12.5px; font-weight:700; color:var(--ai-strong);}
+.ai-q{font-size:14.5px; font-weight:600; margin-bottom:10px;}
+.opt-grid{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;}
+.opt{display:flex; align-items:center; gap:7px; padding:8px 14px; border-radius:9px; border:1.5px solid var(--border-strong); background:var(--surface); font-size:13px; font-weight:500; cursor:pointer; color:var(--ink);}
+.opt:hover{border-color:var(--ai);}
+.opt.picked{background:var(--ai); color:var(--ai-ink-on); border-color:var(--ai);}
+.opt-check{width:15px;height:15px;border-radius:50%; border:1.5px solid var(--border-strong); flex:none;}
+.opt.picked .opt-check{background:var(--ai-ink-on); border-color:var(--ai-ink-on); position:relative;}
+.clarify-actions{display:flex; align-items:center; gap:14px; margin-top:4px;}
+.link-btn{background:none; border:none; color:var(--ink-secondary); font-size:13px; font-weight:600; cursor:pointer; padding:8px 2px;}
+.link-btn:hover{color:var(--ink);}
+
+/* Understand */
+.understand-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:18px; align-items:start;}
+.interp-row{display:flex; align-items:center; justify-content:space-between; padding:11px 2px; border-bottom:1px solid var(--border);}
+.interp-row:last-child{border-bottom:none;}
+.interp-label{font-size:12px; color:var(--ink-muted); font-weight:600; text-transform:uppercase; letter-spacing:.04em; width:120px; flex:none;}
+.interp-value{font-size:13.8px; font-weight:600; flex:1; display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+.interp-edit{color:var(--ink-muted); cursor:pointer;}
+.interp-edit:hover{color:var(--accent);}
+.filter-chip{background:var(--accent-wash); color:var(--accent-strong); padding:3px 10px; border-radius:20px; font-size:12.3px; font-weight:600; display:inline-flex; align-items:center; gap:6px;}
+.confirm-row{display:flex; gap:10px; margin-top:18px;}
+
+.src-toggle{display:flex; align-items:center; justify-content:space-between; cursor:pointer; user-select:none;}
+.src-toggle svg.chev{transition:transform .15s;}
+.src-toggle.open svg.chev{transform:rotate(180deg);}
+.src-body{max-height:0; overflow:hidden; transition:max-height .2s ease;}
+.src-body.open{max-height:900px;}
+.db-flow{display:flex; align-items:stretch; gap:0; margin-top:16px; flex-wrap:wrap;}
+.tbl-node{background:var(--surface-sunken); border:1px solid var(--border); border-radius:var(--radius-m); padding:12px 14px; min-width:150px;}
+.tbl-node-name{font-family:"IBM Plex Mono",monospace; font-size:13px; font-weight:600; display:flex; align-items:center; gap:7px;}
+.tbl-node-why{font-size:11.5px; color:var(--ink-muted); margin-top:6px; line-height:1.4;}
+.tbl-arrow{display:flex; align-items:center; justify-content:center; padding:0 10px; color:var(--ink-muted); flex:none;}
+
+/* SQL view */
+.sql-grid{display:grid; grid-template-columns:1.4fr .8fr; gap:18px; align-items:start;}
+.code-panel{background:var(--code-bg); border:1px solid var(--code-border); border-radius:var(--radius-l); overflow:hidden;}
+.code-toolbar{display:flex; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid var(--code-border);}
+.code-dot{width:9px;height:9px;border-radius:50%;}
+.code-body{padding:16px 18px; font-family:"IBM Plex Mono",monospace; font-size:13px; line-height:1.85; color:var(--code-ink); overflow-x:auto;}
+.code-body .ln{display:inline-block; width:22px; color:var(--ink-muted); user-select:none;}
+.kw{color:var(--accent); font-weight:600;}
+.fn{color:var(--ai);}
+.str{color:var(--success-text);}
+.cm{color:var(--ink-muted); font-style:italic;}
+.num{color:#b3691a;}
+:root:not([data-theme="light"]) .num{color:#e0a15c;}
+.check-row{display:flex; align-items:center; gap:10px; padding:9px 2px; font-size:13.2px; font-weight:500;}
+.check-row svg{color:var(--success); flex:none;}
+.check-row.warn svg{color:var(--warning-dot);}
+
+/* Optimize */
+.opt-progress{height:8px; border-radius:8px; background:var(--surface-sunken); overflow:hidden; margin:14px 0 20px;}
+.opt-progress-fill{height:100%; width:96%; background:linear-gradient(90deg,var(--accent),var(--ai)); border-radius:8px;}
+.opt-list{display:flex; flex-direction:column; gap:2px;}
+.opt-stat{display:flex; align-items:center; justify-content:space-between; background:var(--accent-wash); border-radius:var(--radius-m); padding:14px 18px; margin-top:16px;}
+.plan-table td, .plan-table th{padding:8px 10px; font-size:12.5px;}
+
+/* Results */
+.meta-strip{display:flex; align-items:center; gap:22px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-m); padding:12px 18px; margin-bottom:20px; flex-wrap:wrap;}
+.meta-item{display:flex; flex-direction:column; gap:2px;}
+.meta-k{font-size:10.8px; color:var(--ink-muted); text-transform:uppercase; letter-spacing:.05em; font-weight:600;}
+.meta-v{font-size:13.3px; font-weight:600;}
+.meta-sep{width:1px; height:26px; background:var(--border);}
+
+.bar-row{display:flex; align-items:center; gap:12px; margin-bottom:11px;}
+.bar-label{width:190px; flex:none; font-size:12.6px; font-weight:500; text-align:right; color:var(--ink-secondary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.bar-track{flex:1; background:var(--surface-sunken); border-radius:5px; height:22px; position:relative;}
+.bar-fill{height:100%; border-radius:5px; background:var(--accent); display:flex; align-items:center; justify-content:flex-end; padding-right:8px;}
+.bar-val{font-size:11.5px; font-weight:700; color:var(--accent-ink-on);}
+
+.explain-card{background:var(--ai-wash); border:1px solid color-mix(in srgb, var(--ai) 28%, transparent); border-radius:var(--radius-l); padding:20px;}
+.calc-box{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-m); padding:14px 16px; margin-top:12px;}
+.warn-banner{display:flex; align-items:center; gap:10px; background:var(--warning-wash); color:var(--warning-text); padding:10px 14px; border-radius:var(--radius-m); font-size:12.8px; font-weight:600; margin-bottom:14px;}
+
+/* Data explorer */
+.db-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-l); padding:18px; box-shadow:var(--shadow-sm);}
+.db-card-top{display:flex; align-items:flex-start; gap:12px;}
+.db-icon{width:38px;height:38px;border-radius:10px; background:var(--accent-wash); color:var(--accent); display:flex; align-items:center; justify-content:center; flex:none;}
+.db-meta-row{display:flex; justify-content:space-between; font-size:12px; padding:7px 0; border-top:1px solid var(--border); color:var(--ink-secondary);}
+.db-meta-row .k{color:var(--ink-muted);}
+
+/* Databases schema screen */
+.schema-grid{display:grid; grid-template-columns:230px 1fr; gap:18px; align-items:start;}
+.tbl-list-item{display:flex; align-items:center; gap:9px; padding:9px 12px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:500; color:var(--ink-secondary);}
+.tbl-list-item:hover{background:var(--surface-hover);}
+.tbl-list-item.active{background:var(--accent-wash); color:var(--accent-strong); font-weight:600;}
+.tbl-list-item svg{color:inherit; opacity:.7;}
+.col-restricted{color:var(--security); display:inline-flex; align-items:center; gap:5px; font-weight:600; font-size:12px;}
+
+/* Glossary */
+.gloss-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-l); padding:18px;}
+.gloss-term{font-size:16px; font-weight:700; margin-bottom:6px;}
+.gloss-def{font-size:13px; color:var(--ink-secondary); line-height:1.55; margin-bottom:12px;}
+.gloss-row{font-size:11.5px; color:var(--ink-muted); font-weight:600; text-transform:uppercase; letter-spacing:.04em; margin-bottom:5px; margin-top:10px;}
+.gloss-example{font-style:italic; color:var(--ink-secondary); font-size:12.6px; background:var(--surface-sunken); padding:8px 11px; border-radius:8px; margin-top:12px;}
+
+/* Security */
+.access-col{display:flex; flex-direction:column; gap:10px;}
+.access-row{display:flex; align-items:center; gap:10px; padding:11px 14px; border-radius:var(--radius-m); border:1px solid var(--border); font-size:13.2px; font-weight:500;}
+.setting-row{display:flex; align-items:center; justify-content:space-between; padding:16px 2px; border-bottom:1px solid var(--border); gap:20px;}
+.setting-row:last-child{border-bottom:none;}
+.setting-name{font-size:13.6px; font-weight:600;}
+.setting-desc{font-size:12.3px; color:var(--ink-muted); margin-top:3px;}
+.toggle{width:38px; height:22px; border-radius:20px; background:var(--success); position:relative; flex:none;}
+.toggle::after{content:"";position:absolute; top:2px; right:2px; width:18px;height:18px;border-radius:50%; background:#fff;}
+.toggle.off{background:var(--border-strong);}
+.toggle.off::after{right:auto; left:2px;}
+
+.stab{display:none;}
+.stab.active{display:block;}
+
+/* Modal */
+.modal-overlay{position:fixed; inset:0; background:rgba(9,10,13,.55); display:none; align-items:center; justify-content:center; z-index:100; padding:20px;}
+.modal-overlay.open{display:flex;}
+.modal-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-l); box-shadow:var(--shadow-md); width:540px; max-width:100%; max-height:88vh; overflow-y:auto;}
+.modal-head{display:flex; align-items:center; justify-content:space-between; padding:18px 20px; border-bottom:1px solid var(--border);}
+.modal-title{font-size:15px; font-weight:700; display:flex; align-items:center; gap:9px;}
+.modal-body{padding:20px;}
+.modal-foot{display:flex; justify-content:flex-end; gap:10px; padding:16px 20px; border-top:1px solid var(--border);}
+.form-row{margin-bottom:14px;}
+.form-label{font-size:11.8px; font-weight:600; color:var(--ink-secondary); margin-bottom:6px; display:block; text-transform:uppercase; letter-spacing:.03em;}
+.form-input,.form-select{width:100%; padding:9px 11px; border-radius:8px; border:1px solid var(--border-strong); background:var(--surface-sunken); color:var(--ink); font-size:13px; font-family:inherit;}
+.form-input:focus,.form-select:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent);}
+.form-grid-2{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.form-toggle-row{display:flex; align-items:center; justify-content:space-between; padding:4px 0 2px;}
+.form-hint{font-size:11.5px; color:var(--ink-muted); margin-top:6px; line-height:1.5;}
+.conn-status{display:flex; align-items:center; gap:9px; margin-bottom:4px;}
+.conn-dot{width:8px;height:8px;border-radius:50%; flex:none;}
+
+/* Admin */
+.trend-svg{width:100%; height:auto; display:block;}
+.legend-row{display:flex; align-items:center; gap:16px; margin-top:10px; font-size:12px; font-weight:600; color:var(--ink-secondary);}
+.legend-sw{width:10px;height:10px;border-radius:3px; display:inline-block; margin-right:6px;}
+.rank-list{display:flex; flex-direction:column; gap:3px;}
+.rank-item{display:flex; align-items:center; gap:10px; padding:8px 4px; font-size:13px;}
+.rank-num{width:18px; color:var(--ink-muted); font-weight:700; font-size:11.5px;}
+
+/* Errors */
+.err-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-l); padding:24px; display:flex; flex-direction:column; align-items:flex-start; gap:4px;}
+.err-icon{width:44px;height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:10px;}
+.err-title{font-size:14.5px; font-weight:700; margin-top:4px;}
+.err-desc{font-size:12.8px; color:var(--ink-secondary); line-height:1.5; margin-top:5px;}
+.err-actions{display:flex; gap:8px; margin-top:16px; flex-wrap:wrap;}
+
+/* responsive */
+@media (max-width:1150px){
+  .grid-4{grid-template-columns:repeat(2,1fr);}
+  .understand-grid, .sql-grid, .schema-grid{grid-template-columns:1fr;}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:880px){
+  .app{grid-template-columns:74px 1fr;}
+  .side-brand-name,.side-brand-sub,.side-label,.side-item span.lbl,.side-user-name,.side-user-role,.side-new span.lbl{display:none;}
+  .side-item{justify-content:center;}
+  .side-new{padding:9px;}
+  .side-footer{justify-content:center;}
+  .grid-4,.grid-2,.grid-3{grid-template-columns:1fr;}
+  .canvas{padding:20px;}
+}
+</style>
+
+<!-- ============================= ICON SPRITE ============================= -->
+<svg style="display:none">
+<defs>
+<symbol id="i-plus-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4V3Z"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5v-17Z"/><path d="M20 19H6.5A2.5 2.5 0 0 0 4 21.5"/></symbol>
+<symbol id="i-bar" viewBox="0 0 24 24"><path d="M4 20V10M12 20V4M20 20v-7"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/></symbol>
+<symbol id="i-alert-tri" viewBox="0 0 24 24"><path d="M12 4 2 20h20L12 4Z"/><path d="M12 10v4M12 17h.01"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.9 7.9 0 0 0 0-2l2-1.5-2-3.4-2.3.9a8 8 0 0 0-1.7-1L15 3.5H9l-.4 2.5a8 8 0 0 0-1.7 1l-2.3-.9-2 3.4L4.6 11a7.9 7.9 0 0 0 0 2l-2 1.5 2 3.4 2.3-.9a8 8 0 0 0 1.7 1L9 20.5h6l.4-2.5a8 8 0 0 0 1.7-1l2.3.9 2-3.4-2-1.5Z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="i-paperclip" viewBox="0 0 24 24"><path d="M17 7 8.5 15.5a3 3 0 1 0 4.24 4.24L20.5 12"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-chev-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5V18c0 1.7 3.6 3 8 3s8-1.3 8-3V5.5"/><path d="M4 11.8c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M4 20h16"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 8v6l-4-2v-4L4 5Z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.9 6.1 6.6.6-5 4.5 1.5 6.5L12 17.3 6 20.7l1.5-6.5-5-4.5 6.6-.6L12 3Z"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 8M20 12a8 8 0 0 1-14 5.3L4 16"/><path d="M20 4v4h-4M4 20v-4h4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 17.5V20h2.5L18 8.5 15.5 6 4 17.5Z"/><path d="m14 7.5 2.5 2.5"/></symbol>
+<symbol id="i-ext-link" viewBox="0 0 24 24"><path d="M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M14 4h6v6M20 4 10 14"/></symbol>
+<symbol id="i-arrow-up-r" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+<symbol id="i-arrow-down-r" viewBox="0 0 24 24"><path d="M7 7 17 17M17 9v8H9"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 4l3 3M13 7l2.5 2.5"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2 8 4-16 2 8h6"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><circle cx="17.5" cy="9" r="2.8"/><path d="M15.5 14c2.8.3 5 2.3 5 6"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.7 1.2c0 1.7-2.2 2-2.2 3.3"/><path d="M12 17.2h.01"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c5.5 0 9 5 9 7-.5 1-1.4 2.3-2.7 3.4M6.6 6.6C4.3 8.1 2.9 10.2 2.5 11c0 2 3.5 7 9.5 7 1.4 0 2.7-.3 3.8-.7M9.5 9.7a3.5 3.5 0 0 0 4.8 4.8"/></symbol>
+<symbol id="i-empty" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M4 9V6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5V9M9 13.5h6"/></symbol>
+<symbol id="i-timeout" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M7 8h10l-1 5a5 5 0 0 1-10 0L7 8Z"/><path d="M12 17v4"/></symbol>
+</defs>
+</svg>
+
+<!-- ============================= APP SHELL ============================= -->
+<div class="app">
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="side-brand">
+      <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg></div>
+      <div>
+        <div class="side-brand-name">DataPilot AI</div>
+        <div class="side-brand-sub">Data Workspace</div>
+      </div>
+    </div>
+
+    <button class="side-new" onclick="startNewQuery()"><svg class="icon" viewBox="0 0 24 24"><use href="#i-plus-circle"/></svg><span class="lbl">New Query</span></button>
+
+    <nav class="side-scroll">
+      <div class="side-section">
+        <div class="side-label">Workspace</div>
+        <button class="side-item" data-screen="history" onclick="showScreen('history'); loadRealHistory();"><svg class="icon"><use href="#i-clock"/></svg><span class="lbl">Query History</span></button>
+        <button class="side-item" data-screen="saved" onclick="showScreen('saved'); loadRealSaved();"><svg class="icon"><use href="#i-bookmark"/></svg><span class="lbl">Saved Queries</span></button>
+      </div>
+      <div class="side-section">
+        <div class="side-label">Data</div>
+        <button class="side-item" data-screen="explorer" onclick="showScreen('explorer')"><svg class="icon"><use href="#i-grid"/></svg><span class="lbl">Data Explorer</span></button>
+        <button class="side-item" data-screen="glossary" onclick="showScreen('glossary'); loadRealGlossary();"><svg class="icon"><use href="#i-book"/></svg><span class="lbl">Business Glossary</span></button>
+      </div>
+      <div class="side-section">
+        <div class="side-label">Insights</div>
+        <button class="side-item" data-screen="analytics" onclick="showScreen('analytics'); loadRealStats();"><svg class="icon"><use href="#i-bar"/></svg><span class="lbl">Analytics</span></button>
+      </div>
+      <div class="side-section">
+        <div class="side-label">System</div>
+        <button class="side-item" data-screen="security" onclick="showScreen('security')"><svg class="icon"><use href="#i-shield"/></svg><span class="lbl">Settings</span></button>
+        <button class="side-item" data-screen="errors" onclick="showScreen('errors')"><svg class="icon"><use href="#i-alert-tri"/></svg><span class="lbl">Error States</span></button>
+      </div>
+    </nav>
+
+    <div class="side-footer">
+      <div class="side-avatar">AB</div>
+      <div>
+        <div class="side-user-name">Ankita Bagwe</div>
+        <div class="side-user-role">Product Manager · Meridian Wealth</div>
+      </div>
+      <div class="side-footer-icon"><svg class="icon"><use href="#i-settings"/></svg></div>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN COLUMN ===== -->
+  <div class="main-col">
+    <header class="topbar">
+      <span class="topbar-title" id="topbarTitle">AI Data Workspace</span>
+      <span class="topbar-crumb" id="topbarCrumb"></span>
+      <div class="topbar-spacer"></div>
+      <div class="sec-pill"><svg class="icon" viewBox="0 0 24 24"><use href="#i-lock"/></svg>Read-only access</div>
+      <button class="icon-btn tooltip" data-tip="Search"><svg class="icon"><use href="#i-search"/></svg></button>
+      <button class="icon-btn tooltip" data-tip="Notifications"><svg class="icon"><use href="#i-bell"/></svg><span class="notif-dot"></span></button>
+      <div class="side-avatar" style="width:30px;height:30px;font-size:11px;">AB</div>
+    </header>
+
+    <main class="canvas">
+
+      <!-- ======================================================= SCREEN: NEW QUERY ======================================================= -->
+      <section class="screen active" id="screen-newquery">
+        <div class="page-head">
+          <h1 class="page-title">AI Data Workspace</h1>
+          <p class="page-sub">Ask questions about your company's data in natural language.</p>
+        </div>
+
+        <div class="source-row">
+          <div class="env-pill" style="padding-right:6px;">
+            <span class="env-dot" id="sourceModeDot"></span>Connected Source:
+            <select id="sourceModeSelect" onchange="onSourceModeChange()" style="border:none;background:none;color:var(--ink);font-weight:700;font-size:12.6px;font-family:inherit;outline:none;cursor:pointer;">
+              <option value="__demo__">Production Analytics (illustrative demo)</option>
+            </select>
+          </div>
+          <div class="pill pill-security"><svg class="icon" style="width:12px;height:12px" viewBox="0 0 24 24"><use href="#i-lock"/></svg>Read-only</div>
+          <div class="pill pill-neutral">Role: Product Manager</div>
+          <div id="sourceModeNote" style="font-size:12px;color:var(--ink-muted);"></div>
+        </div>
+
+        <!-- Pipeline stepper -->
+        <div class="stepper" id="stepper">
+          <button class="step current" data-step="ask" onclick="goToAskStep()"><span class="step-num">1</span><span class="step-label">Ask</span></button>
+          <span class="step-line"></span>
+          <button class="step" data-step="clarify" onclick="setStep('clarify')"><span class="step-num">2</span><span class="step-label">Clarify</span></button>
+          <span class="step-line"></span>
+          <button class="step" data-step="understand" onclick="setStep('understand')"><span class="step-num">3</span><span class="step-label">Understand</span></button>
+          <span class="step-line"></span>
+          <button class="step" data-step="sql" onclick="setStep('sql')"><span class="step-num">4</span><span class="step-label">SQL &amp; Validate</span></button>
+          <span class="step-line"></span>
+          <button class="step" data-step="optimize" onclick="setStep('optimize')"><span class="step-num">5</span><span class="step-label">Optimize</span></button>
+          <span class="step-line"></span>
+          <button class="step" data-step="results" onclick="setStep('results')"><span class="step-num">6</span><span class="step-label">Results</span></button>
+        </div>
+
+        <!-- ===== STEP 1: ASK ===== -->
+        <div class="flowpanel active" data-flow="ask">
+          <div class="ask-card">
+            <div class="ask-input">
+              <textarea class="ask-textarea" rows="1" placeholder="Ask a question about your data…">Show me distributor performance.</textarea>
+              <div class="ask-actions">
+                <button class="icon-btn tooltip" data-tip="Attach context"><svg class="icon"><use href="#i-paperclip"/></svg></button>
+                <button class="icon-btn tooltip" data-tip="Voice input"><svg class="icon"><use href="#i-mic"/></svg></button>
+                <button class="ask-send tooltip" data-tip="Ask DataPilot" onclick="submitAsk()"><svg class="icon" style="width:17px;height:17px;stroke:currentColor"><use href="#i-send"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="suggest-label" id="suggestLabel">Try asking</div>
+          <div class="suggest-row" id="suggestRow">
+            <div class="chip" onclick="useSuggestion(this)">Show monthly revenue for the last 12 months</div>
+            <div class="chip" onclick="useSuggestion(this)">Which distributors had the highest AUM growth?</div>
+            <div class="chip" onclick="useSuggestion(this)">Compare new customers across regions</div>
+            <div class="chip" onclick="useSuggestion(this)">Show failed transactions this week</div>
+          </div>
+
+          <div class="recent-row" id="recentRow">
+            <span style="font-size:11.5px;color:var(--ink-muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em;">Pick up where you left off</span>
+            <span class="recent-item" onclick="useSuggestion(this)"><svg class="icon" style="width:13px;height:13px"><use href="#i-clock"/></svg>Distributor performance in Q1</span>
+            <span class="recent-item" onclick="useSuggestion(this)"><svg class="icon" style="width:13px;height:13px"><use href="#i-clock"/></svg>Active investors by region this year</span>
+          </div>
+        </div>
+
+        <!-- ===== STEP 2: CLARIFY ===== -->
+        <div class="flowpanel" data-flow="clarify">
+          <div class="transcript" id="clarifyDemoContent">
+            <div class="msg-user">Show me distributor performance.</div>
+            <div class="ai-card">
+              <div class="ai-card-head"><span class="badge-ai"><svg class="icon" style="width:11px;height:11px;stroke:var(--ai-ink-on)"><use href="#i-sparkles"/></svg>DataPilot AI</span></div>
+              <div class="ai-q">I can help with that. What do you mean by <em>distributor performance</em>?</div>
+              <div class="opt-grid">
+                <div class="opt picked"><span class="opt-check"><svg class="icon" style="width:10px;height:10px;stroke:var(--ai-ink-on);margin:1.5px"><use href="#i-check"/></svg></span>AUM Growth</div>
+                <div class="opt">Revenue</div>
+                <div class="opt">Number of Customers</div>
+                <div class="opt">Transaction Volume</div>
+                <div class="opt">Other…</div>
+              </div>
+              <div class="ai-q">What time period should I use?</div>
+              <div class="opt-grid" style="margin-bottom:6px;">
+                <div class="opt">This Month</div>
+                <div class="opt picked"><span class="opt-check"><svg class="icon" style="width:10px;height:10px;stroke:var(--ai-ink-on);margin:1.5px"><use href="#i-check"/></svg></span>This Quarter</div>
+                <div class="opt">This Year</div>
+                <div class="opt">Custom…</div>
+              </div>
+              <div class="clarify-actions">
+                <button class="btn btn-ai btn-sm" onclick="setStep('understand')">Continue<svg class="icon" style="width:14px;height:14px;stroke:var(--ai-ink-on)"><use href="#i-chev-right"/></svg></button>
+                <button class="link-btn">Let me type my answer</button>
+              </div>
+            </div>
+          </div>
+          <div class="transcript" id="clarifyRealContent" style="display:none;"></div>
+        </div>
+
+        <!-- ===== STEP 3: UNDERSTAND ===== -->
+        <div class="flowpanel" data-flow="understand">
+          <div class="understand-grid">
+            <div class="card card-pad">
+              <div class="card-title" style="margin-bottom:2px;"><svg class="icon"><use href="#i-sparkles"/></svg>Understanding your request</div>
+              <p style="font-size:12.3px;color:var(--ink-muted);margin-bottom:6px;">Review how DataPilot interpreted your question before we generate SQL.</p>
+              <div class="interp-row"><span class="interp-label">Intent</span><span class="interp-value"><span class="pill pill-ai">Distributor Ranking</span><svg class="icon icon-edit interp-edit"><use href="#i-edit"/></svg></span></div>
+              <div class="interp-row"><span class="interp-label">Metric</span><span class="interp-value">AUM Growth <svg class="icon interp-edit"><use href="#i-edit"/></svg></span></div>
+              <div class="interp-row"><span class="interp-label">Filters</span><span class="interp-value"><span class="filter-chip">Region = Maharashtra <svg class="icon" style="width:11px;height:11px"><use href="#i-x"/></svg></span><svg class="icon interp-edit"><use href="#i-edit"/></svg></span></div>
+              <div class="interp-row"><span class="interp-label">Time Period</span><span class="interp-value">Q2 2026 <svg class="icon interp-edit"><use href="#i-edit"/></svg></span></div>
+              <div class="interp-row"><span class="interp-label">Sort</span><span class="interp-value">Descending <svg class="icon interp-edit"><use href="#i-edit"/></svg></span></div>
+              <div class="interp-row"><span class="interp-label">Limit</span><span class="interp-value">10 <svg class="icon interp-edit"><use href="#i-edit"/></svg></span></div>
+              <div class="confirm-row">
+                <button class="btn btn-primary" onclick="setStep('sql')"><svg class="icon" style="stroke:var(--accent-ink-on)"><use href="#i-check"/></svg>Looks correct</button>
+                <button class="btn btn-secondary">Edit interpretation</button>
+              </div>
+            </div>
+
+            <div class="card card-pad">
+              <div class="src-toggle open" onclick="this.classList.toggle('open'); this.nextElementSibling.classList.toggle('open')">
+                <div class="card-title"><svg class="icon"><use href="#i-layers"/></svg>Data sources used</div>
+                <svg class="icon chev"><use href="#i-chev-down"/></svg>
+              </div>
+              <div class="src-body open">
+                <p style="font-size:12px;color:var(--ink-muted);margin:10px 0 4px;">Database</p>
+                <div class="pill pill-neutral" style="font-size:12.6px;padding:5px 10px;"><svg class="icon" style="width:13px;height:13px"><use href="#i-database"/></svg>Wealth Analytics DB</div>
+                <div class="db-flow">
+                  <div class="tbl-node">
+                    <div class="tbl-node-name"><svg class="icon" style="width:13px;height:13px"><use href="#i-table"/></svg>distributors</div>
+                    <div class="tbl-node-why">Used because it contains distributor AUM information.</div>
+                  </div>
+                  <div class="tbl-arrow"><svg class="icon"><use href="#i-chev-right"/></svg></div>
+                  <div class="tbl-node">
+                    <div class="tbl-node-name"><svg class="icon" style="width:13px;height:13px"><use href="#i-table"/></svg>investors</div>
+                    <div class="tbl-node-why">Links distributors to the investors they serve.</div>
+                  </div>
+                  <div class="tbl-arrow"><svg class="icon"><use href="#i-chev-right"/></svg></div>
+                  <div class="tbl-node">
+                    <div class="tbl-node-name"><svg class="icon" style="width:13px;height:13px"><use href="#i-table"/></svg>investments</div>
+                    <div class="tbl-node-why">Holds current &amp; previous AUM values by investor.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== STEP 4: SQL & VALIDATE ===== -->
+        <div class="flowpanel" data-flow="sql">
+          <div class="sql-grid" id="sqlDemoContent">
+            <div class="code-panel">
+              <div class="code-toolbar">
+                <span class="code-dot" style="background:#e6564d"></span><span class="code-dot" style="background:#e6ac35"></span><span class="code-dot" style="background:#3cae4e"></span>
+                <span style="margin-left:8px;font-size:12px;color:var(--ink-muted);font-weight:600;">generated_query.sql</span>
+                <div class="topbar-spacer"></div>
+                <button class="icon-btn tooltip" data-tip="Copy"><svg class="icon"><use href="#i-copy"/></svg></button>
+              </div>
+              <div class="code-body"><span class="ln">1</span><span class="kw">SELECT</span><br>
+<span class="ln">2</span>&nbsp;&nbsp;d.distributor_name,<br>
+<span class="ln">3</span>&nbsp;&nbsp;d.region,<br>
+<span class="ln">4</span>&nbsp;&nbsp;i.aum_previous,<br>
+<span class="ln">5</span>&nbsp;&nbsp;i.aum_current,<br>
+<span class="ln">6</span>&nbsp;&nbsp;<span class="fn">ROUND</span>((i.aum_current - i.aum_previous) / i.aum_previous * <span class="num">100</span>, <span class="num">1</span>) <span class="kw">AS</span> aum_growth_pct,<br>
+<span class="ln">7</span>&nbsp;&nbsp;d.customer_count<br>
+<span class="ln">8</span><span class="kw">FROM</span> distributors d<br>
+<span class="ln">9</span><span class="kw">JOIN</span> investments i <span class="kw">ON</span> i.distributor_id = d.distributor_id<br>
+<span class="ln">10</span><span class="kw">WHERE</span> i.period = <span class="str">'2026-Q2'</span><br>
+<span class="ln">11</span>&nbsp;&nbsp;<span class="kw">AND</span> d.region = <span class="str">'Maharashtra'</span><br>
+<span class="ln">12</span><span class="kw">ORDER BY</span> aum_growth_pct <span class="kw">DESC</span><br>
+<span class="ln">13</span><span class="kw">LIMIT</span> <span class="num">10</span>;<br>
+<span class="ln">14</span><span class="cm">-- read-only · authorized tables only</span></div>
+            </div>
+
+            <div class="card card-pad">
+              <div class="card-title"><svg class="icon"><use href="#i-sparkles"/></svg>AI Query Analysis</div>
+              <div class="check-row"><svg class="icon"><use href="#i-check-circle"/></svg>Valid SQL syntax</div>
+              <div class="check-row"><svg class="icon"><use href="#i-check-circle"/></svg>Authorized tables only</div>
+              <div class="check-row"><svg class="icon"><use href="#i-check-circle"/></svg>Read-only query</div>
+              <div class="check-row"><svg class="icon"><use href="#i-check-circle"/></svg>Required relationships found</div>
+              <div class="check-row"><svg class="icon"><use href="#i-check-circle"/></svg>No sensitive columns detected</div>
+              <hr class="divider">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span style="font-size:12.8px;font-weight:600;color:var(--ink-secondary);">Execution status</span>
+                <span class="pill pill-success"><span class="dot"></span>Ready to run</span>
+              </div>
+              <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:14px;" onclick="setStep('optimize')"><svg class="icon" style="stroke:var(--accent-ink-on)"><use href="#i-play"/></svg>Run query</button>
+            </div>
+          </div>
+          <div id="sqlRealContent" style="display:none;"></div>
+        </div>
+
+        <!-- ===== STEP 5: OPTIMIZE ===== -->
+        <div class="flowpanel" data-flow="optimize">
+          <div class="card card-pad" style="max-width:640px;">
+            <div class="card-title"><svg class="icon"><use href="#i-sparkles"/></svg>Optimizing query…</div>
+            <div class="opt-progress"><div class="opt-progress-fill"></div></div>
+            <div class="opt-list">
+              <div class="check-row"><svg class="icon"><use href="#i-check-circle"/></svg>Syntax validated</div>
+              <div class="check-row"><svg class="icon"><use href="#i-check-circle"/></svg>Schema validated</div>
+              <div class="check-row"><svg class="icon"><use href="#i-check-circle"/></svg>Permission checked</div>
+              <div class="check-row"><svg class="icon"><use href="#i-check-circle"/></svg>Query plan analyzed</div>
+              <div class="check-row"><svg class="icon"><use href="#i-check-circle"/></svg>Index optimization applied</div>
+            </div>
+            <div class="opt-stat">
+              <div>
+                <div class="stat-label">Estimated execution time</div>
+                <div class="stat-value" style="font-size:20px;">1.2s</div>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="var p=document.getElementById('planDetails'); p.style.display = p.style.display==='block' ? 'none' : 'block';">View optimization details</button>
+            </div>
+            <div id="planDetails" style="display:none;margin-top:14px;">
+              <div class="table-wrap" style="border:1px solid var(--border);">
+                <table class="plan-table">
+                  <thead><tr><th>Step</th><th>Operation</th><th>Est. Rows</th><th>Cost</th></tr></thead>
+                  <tbody>
+                    <tr><td>1</td><td>Index scan · distributors(region)</td><td class="tabular">1,240</td><td class="tabular">0.08</td></tr>
+                    <tr><td>2</td><td>Hash join · investments(distributor_id)</td><td class="tabular">1,240</td><td class="tabular">0.31</td></tr>
+                    <tr><td>3</td><td>Filter · period = '2026-Q2'</td><td class="tabular">248</td><td class="tabular">0.05</td></tr>
+                    <tr><td>4</td><td>Sort + Limit · aum_growth_pct DESC</td><td class="tabular">10</td><td class="tabular">0.02</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px;" onclick="setStep('results')">Continue to results<svg class="icon" style="stroke:var(--accent-ink-on)"><use href="#i-chev-right"/></svg></button>
+          </div>
+        </div>
+
+        <!-- ===== STEP 6: RESULTS ===== -->
+        <div class="flowpanel" data-flow="results">
+          <div id="resultsDemoContent">
+          <div class="meta-strip">
+            <span class="pill pill-success"><span class="dot"></span>Completed</span>
+            <div class="meta-sep"></div>
+            <div class="meta-item"><span class="meta-k">Database</span><span class="meta-v">Wealth Analytics DB</span></div>
+            <div class="meta-item"><span class="meta-k">Execution time</span><span class="meta-v tabular">1.18s</span></div>
+            <div class="meta-item"><span class="meta-k">Rows scanned</span><span class="meta-v tabular">48,210</span></div>
+            <div class="meta-item"><span class="meta-k">Estimated cost</span><span class="meta-v tabular">0.46 units</span></div>
+            <div class="meta-item"><span class="meta-k">Rows returned</span><span class="meta-v tabular">10</span></div>
+          </div>
+
+          <div class="page-head" style="margin-bottom:16px;">
+            <h2 style="font-size:18px;">Top 10 distributors by AUM growth</h2>
+            <p class="page-sub">Maharashtra · Q2 2026 · Ranked by AUM growth, descending</p>
+          </div>
+
+          <div class="grid-4" style="margin-bottom:22px;">
+            <div class="stat-tile"><div class="stat-label">Total Distributors</div><div class="stat-value tabular">248</div></div>
+            <div class="stat-tile"><div class="stat-label">Average AUM Growth</div><div class="stat-value tabular">12.4%</div></div>
+            <div class="stat-tile"><div class="stat-label">Highest Growth</div><div class="stat-value tabular" style="color:var(--success-text);">31.8%</div></div>
+            <div class="stat-tile"><div class="stat-label">Period</div><div class="stat-value">Q2 2026</div></div>
+          </div>
+
+          <div class="tabs">
+            <button class="tab active" data-tab="table" onclick="setResultTab('table')"><svg class="icon"><use href="#i-table"/></svg>Table</button>
+            <button class="tab" data-tab="chart" onclick="setResultTab('chart')"><svg class="icon"><use href="#i-bar"/></svg>Chart</button>
+            <button class="tab" data-tab="sql" onclick="setResultTab('sql')"><svg class="icon"><use href="#i-database"/></svg>SQL</button>
+            <button class="tab" data-tab="explain" onclick="setResultTab('explain')"><svg class="icon"><use href="#i-sparkles"/></svg>Explanation</button>
+          </div>
+
+          <!-- TABLE -->
+          <div class="resulttab active" data-rtab="table">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+              <div class="env-pill" style="cursor:text;"><svg class="icon" style="width:14px;height:14px"><use href="#i-search"/></svg><span style="color:var(--ink-muted)">Search results…</span></div>
+              <button class="btn btn-secondary btn-sm"><svg class="icon"><use href="#i-filter"/></svg>Filter</button>
+              <div class="topbar-spacer"></div>
+              <button class="btn btn-secondary btn-sm"><svg class="icon"><use href="#i-bookmark"/></svg>Save query</button>
+              <button class="btn btn-secondary btn-sm"><svg class="icon"><use href="#i-download"/></svg>Export</button>
+            </div>
+            <div class="table-wrap card">
+              <table>
+                <thead><tr>
+                  <th class="sortable">Rank</th><th class="sortable">Distributor</th><th>Region</th>
+                  <th class="sortable">Previous AUM (₹ Cr)</th><th class="sortable">Current AUM (₹ Cr)</th>
+                  <th class="sortable"><span class="th-sort">Growth % <svg class="icon" style="width:11px;height:11px"><use href="#i-chev-down"/></svg></span></th><th class="sortable">Customers</th>
+                </tr></thead>
+                <tbody>
+                  <tr><td class="tabular">1</td><td style="font-weight:600;">Nirvana Wealth Advisors</td><td>Maharashtra</td><td class="tabular">842</td><td class="tabular">1,110</td><td class="tabular" style="color:var(--success-text);font-weight:700;">▲ 31.8%</td><td class="tabular">3,240</td></tr>
+                  <tr><td class="tabular">2</td><td style="font-weight:600;">Everest Capital Advisors</td><td>Karnataka</td><td class="tabular">915</td><td class="tabular">1,178</td><td class="tabular" style="color:var(--success-text);font-weight:700;">▲ 28.7%</td><td class="tabular">2,890</td></tr>
+                  <tr><td class="tabular">3</td><td style="font-weight:600;">Zenith Advisory Partners</td><td>Delhi NCR</td><td class="tabular">1,204</td><td class="tabular">1,512</td><td class="tabular" style="color:var(--success-text);font-weight:700;">▲ 25.6%</td><td class="tabular">4,120</td></tr>
+                  <tr><td class="tabular">4</td><td style="font-weight:600;">Sundaram Wealth Solutions</td><td>Tamil Nadu</td><td class="tabular">690</td><td class="tabular">852</td><td class="tabular" style="color:var(--success-text);font-weight:700;">▲ 23.5%</td><td class="tabular">2,410</td></tr>
+                  <tr><td class="tabular">5</td><td style="font-weight:600;">Pinnacle Wealth Management</td><td>Gujarat</td><td class="tabular">1,030</td><td class="tabular">1,252</td><td class="tabular" style="color:var(--success-text);font-weight:700;">▲ 21.6%</td><td class="tabular">3,680</td></tr>
+                  <tr><td class="tabular">6</td><td style="font-weight:600;">BlueCrest Financial Services</td><td>Telangana</td><td class="tabular">758</td><td class="tabular">908</td><td class="tabular" style="color:var(--success-text);font-weight:700;">▲ 19.8%</td><td class="tabular">2,150</td></tr>
+                  <tr><td class="tabular">7</td><td style="font-weight:600;">Ashoka Capital Partners</td><td>Maharashtra</td><td class="tabular">1,345</td><td class="tabular">1,598</td><td class="tabular" style="color:var(--success-text);font-weight:700;">▲ 18.8%</td><td class="tabular">5,020</td></tr>
+                  <tr><td class="tabular">8</td><td style="font-weight:600;">Horizon Financial Group</td><td>West Bengal</td><td class="tabular">612</td><td class="tabular">722</td><td class="tabular" style="color:var(--success-text);font-weight:700;">▲ 18.0%</td><td class="tabular">1,890</td></tr>
+                  <tr><td class="tabular">9</td><td style="font-weight:600;">Kedar Financial Consultants</td><td>Rajasthan</td><td class="tabular">889</td><td class="tabular">1,041</td><td class="tabular" style="color:var(--success-text);font-weight:700;">▲ 17.1%</td><td class="tabular">2,640</td></tr>
+                  <tr><td class="tabular">10</td><td style="font-weight:600;">Meridian Investment Group</td><td>Punjab</td><td class="tabular">964</td><td class="tabular">1,104</td><td class="tabular" style="color:var(--success-text);font-weight:700;">▲ 14.5%</td><td class="tabular">3,050</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12.5px;color:var(--ink-muted);">
+              <span>Showing 1–10 of 10</span>
+              <div style="display:flex;gap:4px;">
+                <button class="btn btn-ghost btn-sm" disabled>Prev</button>
+                <button class="btn btn-ghost btn-sm" disabled>Next</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CHART -->
+          <div class="resulttab" data-rtab="chart">
+            <div class="card card-pad">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:10px;">
+                <span class="pill pill-ai"><svg class="icon" style="width:12px;height:12px"><use href="#i-sparkles"/></svg>Recommended visualization: Bar chart</span>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn btn-secondary btn-sm" style="background:var(--accent-wash);border-color:var(--accent);color:var(--accent-strong);"><svg class="icon"><use href="#i-bar"/></svg>Bar</button>
+                  <button class="btn btn-ghost btn-sm"><svg class="icon"><use href="#i-activity"/></svg>Line</button>
+                  <button class="btn btn-ghost btn-sm"><svg class="icon"><use href="#i-table"/></svg>Table</button>
+                </div>
+              </div>
+              <div style="margin-top:18px;">
+                <div class="bar-row"><span class="bar-label">Nirvana Wealth Advisors</span><div class="bar-track"><div class="bar-fill" style="width:99.4%"><span class="bar-val">31.8%</span></div></div></div>
+                <div class="bar-row"><span class="bar-label">Everest Capital Advisors</span><div class="bar-track"><div class="bar-fill" style="width:89.7%"><span class="bar-val">28.7%</span></div></div></div>
+                <div class="bar-row"><span class="bar-label">Zenith Advisory Partners</span><div class="bar-track"><div class="bar-fill" style="width:80.5%"><span class="bar-val">25.6%</span></div></div></div>
+                <div class="bar-row"><span class="bar-label">Sundaram Wealth Solutions</span><div class="bar-track"><div class="bar-fill" style="width:73.9%"><span class="bar-val">23.5%</span></div></div></div>
+                <div class="bar-row"><span class="bar-label">Pinnacle Wealth Management</span><div class="bar-track"><div class="bar-fill" style="width:67.9%"><span class="bar-val">21.6%</span></div></div></div>
+                <div class="bar-row"><span class="bar-label">BlueCrest Financial Services</span><div class="bar-track"><div class="bar-fill" style="width:62.3%"><span class="bar-val">19.8%</span></div></div></div>
+                <div class="bar-row"><span class="bar-label">Ashoka Capital Partners</span><div class="bar-track"><div class="bar-fill" style="width:59.1%"><span class="bar-val">18.8%</span></div></div></div>
+                <div class="bar-row"><span class="bar-label">Horizon Financial Group</span><div class="bar-track"><div class="bar-fill" style="width:56.6%"><span class="bar-val">18.0%</span></div></div></div>
+                <div class="bar-row"><span class="bar-label">Kedar Financial Consultants</span><div class="bar-track"><div class="bar-fill" style="width:53.8%"><span class="bar-val">17.1%</span></div></div></div>
+                <div class="bar-row"><span class="bar-label">Meridian Investment Group</span><div class="bar-track"><div class="bar-fill" style="width:45.6%"><span class="bar-val">14.5%</span></div></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SQL -->
+          <div class="resulttab" data-rtab="sql">
+            <div class="warn-banner"><svg class="icon"><use href="#i-alert-tri"/></svg>Editing SQL manually may change the original interpretation.</div>
+            <div class="code-panel">
+              <div class="code-toolbar">
+                <span style="font-size:12px;color:var(--ink-muted);font-weight:600;">generated_query.sql</span>
+                <div class="topbar-spacer"></div>
+                <button class="btn btn-ghost btn-sm"><svg class="icon"><use href="#i-copy"/></svg>Copy</button>
+                <button class="btn btn-ghost btn-sm"><svg class="icon"><use href="#i-edit"/></svg>Edit</button>
+                <button class="btn btn-ghost btn-sm"><svg class="icon"><use href="#i-sparkles"/></svg>Explain</button>
+                <button class="btn btn-ghost btn-sm"><svg class="icon"><use href="#i-refresh"/></svg>Optimize</button>
+                <button class="btn btn-primary btn-sm"><svg class="icon" style="stroke:var(--accent-ink-on)"><use href="#i-play"/></svg>Run</button>
+              </div>
+              <div class="code-body"><span class="ln">1</span><span class="kw">SELECT</span> d.distributor_name, d.region, i.aum_previous, i.aum_current,<br>
+<span class="ln">2</span>&nbsp;&nbsp;<span class="fn">ROUND</span>((i.aum_current - i.aum_previous)/i.aum_previous*<span class="num">100</span>,<span class="num">1</span>) <span class="kw">AS</span> aum_growth_pct, d.customer_count<br>
+<span class="ln">3</span><span class="kw">FROM</span> distributors d <span class="kw">JOIN</span> investments i <span class="kw">ON</span> i.distributor_id = d.distributor_id<br>
+<span class="ln">4</span><span class="kw">WHERE</span> i.period = <span class="str">'2026-Q2'</span> <span class="kw">AND</span> d.region = <span class="str">'Maharashtra'</span><br>
+<span class="ln">5</span><span class="kw">ORDER BY</span> aum_growth_pct <span class="kw">DESC LIMIT</span> <span class="num">10</span>;</div>
+            </div>
+          </div>
+
+          <!-- EXPLANATION -->
+          <div class="resulttab" data-rtab="explain">
+            <div class="explain-card">
+              <div class="ai-card-head"><span class="badge-ai"><svg class="icon" style="width:11px;height:11px;stroke:var(--ai-ink-on)"><use href="#i-sparkles"/></svg>AI Explanation</span></div>
+              <p style="font-size:14.5px;line-height:1.65;">Top-performing distributors grew primarily because of increased equity and mutual fund assets during Q2 2026. Nirvana Wealth Advisors led the ranking, growing AUM by 31.8% on strong new-investor acquisition in Maharashtra, while mid-table distributors saw steadier, more diversified growth across existing accounts.</p>
+              <div class="calc-box">
+                <div style="font-weight:700;font-size:12.8px;margin-bottom:8px;display:flex;align-items:center;gap:7px;"><svg class="icon" style="color:var(--ai)"><use href="#i-help"/></svg>How was this calculated?</div>
+                <p style="font-size:12.8px;color:var(--ink-secondary);line-height:1.6;">AUM Growth is the percentage change in a distributor's assets under management between the start and end of the selected period.</p>
+                <p class="mono" style="font-size:12.5px;background:var(--surface-sunken);padding:9px 11px;border-radius:8px;margin-top:9px;">AUM Growth % = (Current AUM − Previous AUM) / Previous AUM × 100</p>
+              </div>
+            </div>
+          </div>
+          </div><!-- /resultsDemoContent -->
+          <div id="resultsRealContent" style="display:none;"></div>
+        </div>
+      </section>
+
+      <!-- ======================================================= SCREEN: QUERY HISTORY ======================================================= -->
+      <section class="screen" id="screen-history">
+        <div class="page-head">
+          <h1 class="page-title">Query History</h1>
+          <p class="page-sub">Every question asked across your team, with execution details and status.</p>
+        </div>
+
+        <div class="side-label" style="margin-bottom:12px;">Your queries · retailmart_demo</div>
+        <div id="realHistoryWrap" style="margin-bottom:26px;"></div>
+
+        <div class="side-label" style="margin-bottom:12px;">Team activity <span style="text-transform:none;font-weight:500;color:var(--ink-muted);">(illustrative example)</span></div>
+        <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+          <div class="env-pill" style="cursor:text;"><svg class="icon" style="width:14px;height:14px"><use href="#i-search"/></svg><span style="color:var(--ink-muted)">Search query history…</span></div>
+          <button class="btn btn-secondary btn-sm"><svg class="icon"><use href="#i-clock"/></svg>Last 7 days</button>
+          <button class="btn btn-secondary btn-sm"><svg class="icon"><use href="#i-filter"/></svg>All statuses</button>
+          <button class="btn btn-secondary btn-sm"><svg class="icon"><use href="#i-database"/></svg>All databases</button>
+        </div>
+        <div class="table-wrap card">
+          <table>
+            <thead><tr><th>Question</th><th>Database</th><th>Date / Time</th><th>Execution</th><th>Status</th><th>Rows</th><th></th></tr></thead>
+            <tbody>
+              <tr><td style="font-weight:600;max-width:280px;">Show distributors with AUM growth &gt; 15%</td><td>Wealth Analytics DB</td><td class="tabular">2026-08-18 09:42</td><td class="tabular">1.4s</td><td><span class="pill pill-success">Completed</span></td><td class="tabular">34</td><td><svg class="icon" style="color:var(--ai)"><use href="#i-bookmark"/></svg></td></tr>
+              <tr><td style="font-weight:600;">Top 10 distributors by AUM growth this quarter</td><td>Wealth Analytics DB</td><td class="tabular">2026-08-18 09:15</td><td class="tabular">1.2s</td><td><span class="pill pill-success">Completed</span></td><td class="tabular">10</td><td><svg class="icon" style="color:var(--ai)"><use href="#i-bookmark"/></svg></td></tr>
+              <tr><td style="font-weight:600;">Monthly revenue for the last 12 months</td><td>Transactions DB</td><td class="tabular">2026-08-17 16:03</td><td class="tabular">2.1s</td><td><span class="pill pill-success">Completed</span></td><td class="tabular">12</td><td><svg class="icon" style="color:var(--ink-muted)"><use href="#i-bookmark"/></svg></td></tr>
+              <tr><td style="font-weight:600;">Compare new customers across regions</td><td>Customer DB</td><td class="tabular">2026-08-17 11:27</td><td class="tabular">0.9s</td><td><span class="pill pill-success">Completed</span></td><td class="tabular">8</td><td><svg class="icon" style="color:var(--ink-muted)"><use href="#i-bookmark"/></svg></td></tr>
+              <tr><td style="font-weight:600;">Failed transactions this week</td><td>Transactions DB</td><td class="tabular">2026-08-16 14:50</td><td class="tabular">3.4s</td><td><span class="pill pill-success">Completed</span></td><td class="tabular">156</td><td><svg class="icon" style="color:var(--ink-muted)"><use href="#i-bookmark"/></svg></td></tr>
+              <tr><td style="font-weight:600;">Customer churn rate by segment</td><td>Customer DB</td><td class="tabular">2026-08-16 10:05</td><td class="tabular">—</td><td><span class="pill pill-critical">Failed</span></td><td class="tabular">—</td><td><svg class="icon" style="color:var(--ink-muted)"><use href="#i-bookmark"/></svg></td></tr>
+              <tr><td style="font-weight:600;">Distributor performance in Q1</td><td>Wealth Analytics DB</td><td class="tabular">2026-08-15 17:40</td><td class="tabular">1.8s</td><td><span class="pill pill-success">Completed</span></td><td class="tabular">42</td><td><svg class="icon" style="color:var(--ai)"><use href="#i-bookmark"/></svg></td></tr>
+              <tr><td style="font-weight:600;">Active investors by region this year</td><td>CRM DB</td><td class="tabular">2026-08-15 09:12</td><td class="tabular">—</td><td><span class="pill pill-warning"><span class="dot dot-pulse"></span>Running</span></td><td class="tabular">—</td><td><svg class="icon" style="color:var(--ink-muted)"><use href="#i-bookmark"/></svg></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ======================================================= SCREEN: SAVED QUERIES ======================================================= -->
+      <section class="screen" id="screen-saved">
+        <div class="page-head">
+          <h1 class="page-title">Saved Queries</h1>
+          <p class="page-sub">Reusable questions your team comes back to often.</p>
+        </div>
+
+        <div class="side-label" style="margin-bottom:12px;">Your saved queries</div>
+        <div id="realSavedGrid" class="grid-3" style="margin-bottom:28px;"></div>
+
+        <div class="side-label" style="margin-bottom:12px;">Illustrative example <span style="text-transform:none;font-weight:500;color:var(--ink-muted);">(not tied to a real connection)</span></div>
+        <div class="grid-3">
+          <div class="card card-pad">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;"><span class="pill pill-neutral">Wealth Analytics DB</span><svg class="icon" style="color:var(--ai)"><use href="#i-bookmark"/></svg></div>
+            <div style="font-weight:700;font-size:14.5px;margin-top:10px;">Top 10 distributors by AUM growth this quarter</div>
+            <p style="font-size:12.3px;color:var(--ink-muted);margin-top:6px;">Last run 2026-08-18 · 10 rows · 1.2s</p>
+            <button class="btn btn-secondary btn-sm" style="margin-top:14px;width:100%;justify-content:center;" onclick="startNewQuery()"><svg class="icon"><use href="#i-play"/></svg>Run again</button>
+          </div>
+          <div class="card card-pad">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;"><span class="pill pill-neutral">Wealth Analytics DB</span><svg class="icon" style="color:var(--ai)"><use href="#i-bookmark"/></svg></div>
+            <div style="font-weight:700;font-size:14.5px;margin-top:10px;">Show distributors with AUM growth &gt; 15%</div>
+            <p style="font-size:12.3px;color:var(--ink-muted);margin-top:6px;">Last run 2026-08-18 · 34 rows · 1.4s</p>
+            <button class="btn btn-secondary btn-sm" style="margin-top:14px;width:100%;justify-content:center;" onclick="startNewQuery()"><svg class="icon"><use href="#i-play"/></svg>Run again</button>
+          </div>
+          <div class="card card-pad">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;"><span class="pill pill-neutral">Wealth Analytics DB</span><svg class="icon" style="color:var(--ai)"><use href="#i-bookmark"/></svg></div>
+            <div style="font-weight:700;font-size:14.5px;margin-top:10px;">Distributor performance in Q1</div>
+            <p style="font-size:12.3px;color:var(--ink-muted);margin-top:6px;">Last run 2026-08-15 · 42 rows · 1.8s</p>
+            <button class="btn btn-secondary btn-sm" style="margin-top:14px;width:100%;justify-content:center;" onclick="startNewQuery()"><svg class="icon"><use href="#i-play"/></svg>Run again</button>
+          </div>
+          <div class="card card-pad">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;"><span class="pill pill-neutral">Transactions DB</span><svg class="icon" style="color:var(--ai)"><use href="#i-bookmark"/></svg></div>
+            <div style="font-weight:700;font-size:14.5px;margin-top:10px;">Monthly revenue trend, last 12 months</div>
+            <p style="font-size:12.3px;color:var(--ink-muted);margin-top:6px;">Last run 2026-08-17 · 12 rows · 2.1s</p>
+            <button class="btn btn-secondary btn-sm" style="margin-top:14px;width:100%;justify-content:center;" onclick="startNewQuery()"><svg class="icon"><use href="#i-play"/></svg>Run again</button>
+          </div>
+          <div class="card card-pad">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;"><span class="pill pill-neutral">Customer DB</span><svg class="icon" style="color:var(--ai)"><use href="#i-bookmark"/></svg></div>
+            <div style="font-weight:700;font-size:14.5px;margin-top:10px;">New customers by region, month over month</div>
+            <p style="font-size:12.3px;color:var(--ink-muted);margin-top:6px;">Last run 2026-08-17 · 8 rows · 0.9s</p>
+            <button class="btn btn-secondary btn-sm" style="margin-top:14px;width:100%;justify-content:center;" onclick="startNewQuery()"><svg class="icon"><use href="#i-play"/></svg>Run again</button>
+          </div>
+          <div class="card card-pad">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;"><span class="pill pill-neutral">CRM DB</span><svg class="icon" style="color:var(--ai)"><use href="#i-bookmark"/></svg></div>
+            <div style="font-weight:700;font-size:14.5px;margin-top:10px;">Active investors by region, YTD</div>
+            <p style="font-size:12.3px;color:var(--ink-muted);margin-top:6px;">Last run 2026-08-15 · running · —</p>
+            <button class="btn btn-secondary btn-sm" style="margin-top:14px;width:100%;justify-content:center;" onclick="startNewQuery()"><svg class="icon"><use href="#i-play"/></svg>Run again</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= SCREEN: DATA EXPLORER ======================================================= -->
+      <section class="screen" id="screen-explorer">
+        <div class="page-head">
+          <h1 class="page-title">Data Explorer</h1>
+          <p class="page-sub">Authorized company data sources. You only see what your role can access.</p>
+        </div>
+
+        <div class="side-label" style="margin-bottom:12px;">Your connections</div>
+        <div id="explorerRealGrid" class="grid-2" style="margin-bottom:26px;"></div>
+
+        <div class="side-label" style="margin-bottom:12px;">Production <span style="text-transform:none;font-weight:500;color:var(--ink-muted);">(illustrative example)</span></div>
+        <div class="grid-2">
+          <div class="db-card">
+            <div class="db-card-top">
+              <div class="db-icon"><svg class="icon icon-lg"><use href="#i-database"/></svg></div>
+              <div style="flex:1;">
+                <div style="display:flex;align-items:center;gap:8px;"><span style="font-weight:700;font-size:14.5px;">Wealth Analytics DB</span><span class="pill pill-success"><svg class="icon" style="width:11px;height:11px"><use href="#i-check"/></svg>Full access</span></div>
+                <p style="font-size:12.5px;color:var(--ink-muted);margin-top:4px;">Distributor, investor and AUM data used for wealth-management reporting.</p>
+              </div>
+            </div>
+            <div class="db-meta-row"><span class="k">Tables</span><span>12</span></div>
+            <div class="db-meta-row"><span class="k">Data owner</span><span>Data Platform Team</span></div>
+            <div class="db-meta-row"><span class="k">Last updated</span><span>2 hours ago</span></div>
+            <button class="btn btn-secondary btn-sm" style="width:100%;justify-content:center;margin-top:14px;" onclick="viewDemoSchema()">View schema<svg class="icon"><use href="#i-chev-right"/></svg></button>
+          </div>
+          <div class="db-card">
+            <div class="db-card-top">
+              <div class="db-icon"><svg class="icon icon-lg"><use href="#i-database"/></svg></div>
+              <div style="flex:1;">
+                <div style="display:flex;align-items:center;gap:8px;"><span style="font-weight:700;font-size:14.5px;">Customer DB</span><span class="pill pill-success"><svg class="icon" style="width:11px;height:11px"><use href="#i-check"/></svg>Full access</span></div>
+                <p style="font-size:12.5px;color:var(--ink-muted);margin-top:4px;">Customer profiles, segmentation and lifecycle status.</p>
+              </div>
+            </div>
+            <div class="db-meta-row"><span class="k">Tables</span><span>18</span></div>
+            <div class="db-meta-row"><span class="k">Data owner</span><span>CRM Team</span></div>
+            <div class="db-meta-row"><span class="k">Last updated</span><span>1 day ago</span></div>
+            <button class="btn btn-secondary btn-sm" style="width:100%;justify-content:center;margin-top:14px;">View schema<svg class="icon"><use href="#i-chev-right"/></svg></button>
+          </div>
+          <div class="db-card">
+            <div class="db-card-top">
+              <div class="db-icon"><svg class="icon icon-lg"><use href="#i-database"/></svg></div>
+              <div style="flex:1;">
+                <div style="display:flex;align-items:center;gap:8px;"><span style="font-weight:700;font-size:14.5px;">Transactions DB</span><span class="pill pill-security"><svg class="icon" style="width:11px;height:11px"><use href="#i-lock"/></svg>Read-only</span></div>
+                <p style="font-size:12.5px;color:var(--ink-muted);margin-top:4px;">Transaction and settlement records across all products.</p>
+              </div>
+            </div>
+            <div class="db-meta-row"><span class="k">Tables</span><span>24</span></div>
+            <div class="db-meta-row"><span class="k">Data owner</span><span>Payments Team</span></div>
+            <div class="db-meta-row"><span class="k">Last updated</span><span>30 min ago</span></div>
+            <button class="btn btn-secondary btn-sm" style="width:100%;justify-content:center;margin-top:14px;">View schema<svg class="icon"><use href="#i-chev-right"/></svg></button>
+          </div>
+          <div class="db-card" style="opacity:.8;">
+            <div class="db-card-top">
+              <div class="db-icon" style="background:var(--security-wash);color:var(--security);"><svg class="icon icon-lg"><use href="#i-database"/></svg></div>
+              <div style="flex:1;">
+                <div style="display:flex;align-items:center;gap:8px;"><span style="font-weight:700;font-size:14.5px;">CRM DB</span><span class="pill pill-security"><svg class="icon" style="width:11px;height:11px"><use href="#i-lock"/></svg>Restricted</span></div>
+                <p style="font-size:12.5px;color:var(--ink-muted);margin-top:4px;">Sales and relationship data. Some columns require elevated access.</p>
+              </div>
+            </div>
+            <div class="db-meta-row"><span class="k">Tables</span><span>15</span></div>
+            <div class="db-meta-row"><span class="k">Data owner</span><span>Sales Ops</span></div>
+            <div class="db-meta-row"><span class="k">Last updated</span><span>4 hours ago</span></div>
+            <button class="btn btn-secondary btn-sm" style="width:100%;justify-content:center;margin-top:14px;">Request full access<svg class="icon"><use href="#i-chev-right"/></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= SCREEN: DATABASES (SCHEMA DETAIL) ======================================================= -->
+      <section class="screen" id="screen-databases">
+        <div class="page-head">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h1 class="page-title" id="dbSourceTitle">Databases</h1>
+          </div>
+          <p class="page-sub" id="dbSourcePageSub">Owner: Data Platform Team · Last updated 2 hours ago · 12 tables</p>
+        </div>
+
+        <div id="dbRealError"></div>
+
+        <div class="schema-grid" id="dbDemoView">
+          <div class="card card-pad" style="padding:12px;">
+            <div class="side-label" style="padding:0 6px;">Tables</div>
+            <div class="tbl-list-item active" onclick="setTable(this,'distributors')"><svg class="icon"><use href="#i-table"/></svg>distributors</div>
+            <div class="tbl-list-item" onclick="setTable(this,'investors')"><svg class="icon"><use href="#i-table"/></svg>investors</div>
+            <div class="tbl-list-item" onclick="setTable(this,'investments')"><svg class="icon"><use href="#i-table"/></svg>investments</div>
+            <div class="tbl-list-item" onclick="setTable(this,'transactions')"><svg class="icon"><use href="#i-table"/></svg>transactions</div>
+          </div>
+
+          <div>
+            <div class="db-flow" style="margin-bottom:16px;margin-top:0;">
+              <div class="tbl-node" style="background:var(--accent-wash);border-color:var(--accent);"><div class="tbl-node-name">distributors</div></div>
+              <div class="tbl-arrow"><svg class="icon"><use href="#i-chev-right"/></svg></div>
+              <div class="tbl-node"><div class="tbl-node-name">investors</div></div>
+              <div class="tbl-arrow"><svg class="icon"><use href="#i-chev-right"/></svg></div>
+              <div class="tbl-node"><div class="tbl-node-name">investments</div></div>
+              <div class="tbl-arrow"><svg class="icon"><use href="#i-chev-right"/></svg></div>
+              <div class="tbl-node"><div class="tbl-node-name">transactions</div></div>
+            </div>
+
+            <div class="card card-pad" id="tableDetail">
+              <div class="card-title" style="margin-bottom:4px;"><svg class="icon"><use href="#i-table"/></svg><span id="tblDetailName">distributors</span></div>
+              <p style="font-size:12.5px;color:var(--ink-muted);margin-bottom:14px;" id="tblDetailDesc">One row per licensed distributor authorized to sell investment products.</p>
+              <div class="table-wrap">
+                <table id="tblDetailBody">
+                  <thead><tr><th>Column</th><th>Type</th><th>Business definition</th><th>Sample value</th><th>Sensitivity</th></tr></thead>
+                  <tbody>
+                    <tr><td class="mono">distributor_id</td><td class="mono" style="color:var(--ink-muted)">uuid · PK</td><td>Unique identifier for a distributor</td><td class="mono">8f3a…c21</td><td><span class="pill pill-neutral">Internal</span></td></tr>
+                    <tr><td class="mono">distributor_name</td><td class="mono" style="color:var(--ink-muted)">varchar</td><td>Legal / registered name of the distributor</td><td>Nirvana Wealth Advisors</td><td><span class="pill pill-neutral">Internal</span></td></tr>
+                    <tr><td class="mono">region</td><td class="mono" style="color:var(--ink-muted)">varchar</td><td>Operating region of the distributor</td><td>Maharashtra</td><td><span class="pill pill-neutral">Internal</span></td></tr>
+                    <tr><td class="mono">aum_current</td><td class="mono" style="color:var(--ink-muted)">numeric</td><td>Current assets under management, in ₹ Cr</td><td class="tabular">1,110</td><td><span class="pill pill-neutral">Internal</span></td></tr>
+                    <tr><td class="mono">aum_previous</td><td class="mono" style="color:var(--ink-muted)">numeric</td><td>AUM at the start of the prior period, in ₹ Cr</td><td class="tabular">842</td><td><span class="pill pill-neutral">Internal</span></td></tr>
+                    <tr><td class="mono">relationship_manager_id</td><td class="mono" style="color:var(--ink-muted)">uuid · FK</td><td>Links to employees.employee_id</td><td class="mono">2c1a…9f0</td><td><span class="pill pill-neutral">Internal</span></td></tr>
+                    <tr><td class="mono">pan_number</td><td class="mono" style="color:var(--ink-muted)">varchar</td><td>Distributor's PAN (tax identifier)</td><td class="mono">••••••••</td><td><span class="col-restricted"><svg class="icon" style="width:12px;height:12px"><use href="#i-lock"/></svg>Restricted</span></td></tr>
+                    <tr><td class="mono">bank_account_number</td><td class="mono" style="color:var(--ink-muted)">varchar</td><td>Settlement bank account for commission payouts</td><td class="mono">••••••••</td><td><span class="col-restricted"><svg class="icon" style="width:12px;height:12px"><use href="#i-lock"/></svg>Restricted</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div><!-- /dbDemoView -->
+
+        <div class="schema-grid" id="dbRealView" style="display:none;">
+          <div class="card card-pad" style="padding:12px;">
+            <div class="side-label" style="padding:0 6px;">Tables</div>
+            <div id="dbRealTblList"></div>
+          </div>
+          <div>
+            <div class="card card-pad" id="dbRealDetail"></div>
+          </div>
+        </div><!-- /dbRealView -->
+      </section>
+
+      <!-- ======================================================= SCREEN: BUSINESS GLOSSARY ======================================================= -->
+      <section class="screen" id="screen-glossary">
+        <div class="page-head">
+          <h1 class="page-title">Business Glossary</h1>
+          <p class="page-sub">The shared vocabulary DataPilot uses to understand your questions — real terms actually shape how the AI writes SQL for the selected data source.</p>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+          <select id="glossConnSelect" class="form-select" style="width:auto;" onchange="loadRealGlossary()"></select>
+          <button class="btn btn-primary btn-sm" onclick="openGlossModal()"><svg class="icon" style="stroke:var(--accent-ink-on)"><use href="#i-plus-circle"/></svg>Add term</button>
+        </div>
+        <div id="glossRealError"></div>
+        <div class="grid-3" id="glossRealGrid" style="margin-bottom:28px;"></div>
+
+        <div class="side-label" style="margin-bottom:12px;">Wealth management example <span style="text-transform:none;font-weight:500;color:var(--ink-muted);">(illustrative — not tied to a real connection)</span></div>
+        <div style="display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;">
+          <div class="env-pill" style="cursor:text;flex:1;max-width:340px;"><svg class="icon" style="width:14px;height:14px"><use href="#i-search"/></svg><input id="glossSearch" oninput="filterGlossary()" placeholder="Search terms…" style="border:none;background:none;outline:none;color:var(--ink);font-size:12.8px;width:100%;"></div>
+          <div class="chip selected">All</div><div class="chip">Metrics</div><div class="chip">Entities</div>
+        </div>
+        <div class="grid-3" id="glossGrid">
+          <div class="gloss-card gloss-item">
+            <div class="gloss-term">AUM</div>
+            <div class="gloss-def">Assets Under Management — the total market value of investments a distributor or investor manages on behalf of clients, as of a given date.</div>
+            <div class="gloss-row">Related tables</div><div class="chip" style="cursor:default;">distributors</div> <div class="chip" style="cursor:default;">investments</div>
+            <div class="gloss-row">Related columns</div><span class="mono" style="font-size:12px;color:var(--ink-secondary)">aum_current, aum_previous</span>
+            <div class="gloss-example">"Show total AUM by region"</div>
+          </div>
+          <div class="gloss-card gloss-item">
+            <div class="gloss-term">AUM Growth</div>
+            <div class="gloss-def">The percentage change in AUM between two periods: (Current AUM − Previous AUM) / Previous AUM × 100.</div>
+            <div class="gloss-row">Related tables</div><div class="chip" style="cursor:default;">distributors</div> <div class="chip" style="cursor:default;">investments</div>
+            <div class="gloss-row">Related columns</div><span class="mono" style="font-size:12px;color:var(--ink-secondary)">aum_current, aum_previous</span>
+            <div class="gloss-example">"Which distributors had the highest AUM growth?"</div>
+          </div>
+          <div class="gloss-card gloss-item">
+            <div class="gloss-term">Distributor</div>
+            <div class="gloss-def">A licensed third-party entity authorized to sell investment products on behalf of the company.</div>
+            <div class="gloss-row">Related tables</div><div class="chip" style="cursor:default;">distributors</div>
+            <div class="gloss-row">Related columns</div><span class="mono" style="font-size:12px;color:var(--ink-secondary)">distributor_id, distributor_name, region</span>
+            <div class="gloss-example">"List distributors onboarded this year"</div>
+          </div>
+          <div class="gloss-card gloss-item">
+            <div class="gloss-term">Investor</div>
+            <div class="gloss-def">An individual or institutional client who holds one or more investments through a distributor.</div>
+            <div class="gloss-row">Related tables</div><div class="chip" style="cursor:default;">investors</div>
+            <div class="gloss-row">Related columns</div><span class="mono" style="font-size:12px;color:var(--ink-secondary)">investor_id, investor_type, kyc_status</span>
+            <div class="gloss-example">"Show new investors by region"</div>
+          </div>
+          <div class="gloss-card gloss-item">
+            <div class="gloss-term">Transaction</div>
+            <div class="gloss-def">A single buy, sell, redemption or transfer event recorded against an investment.</div>
+            <div class="gloss-row">Related tables</div><div class="chip" style="cursor:default;">transactions</div>
+            <div class="gloss-row">Related columns</div><span class="mono" style="font-size:12px;color:var(--ink-secondary)">transaction_id, transaction_type, amount, status</span>
+            <div class="gloss-example">"Show failed transactions this week"</div>
+          </div>
+          <div class="gloss-card gloss-item">
+            <div class="gloss-term">Active Customer</div>
+            <div class="gloss-def">A customer who has completed at least one transaction in the last 90 days.</div>
+            <div class="gloss-row">Related tables</div><div class="chip" style="cursor:default;">customers</div> <div class="chip" style="cursor:default;">transactions</div>
+            <div class="gloss-row">Related columns</div><span class="mono" style="font-size:12px;color:var(--ink-secondary)">last_transaction_date, status</span>
+            <div class="gloss-example">"How many active customers do we have this month?"</div>
+          </div>
+          <div class="gloss-card gloss-item">
+            <div class="gloss-term">Net Revenue</div>
+            <div class="gloss-def">Gross revenue minus refunds, chargebacks and distributor commissions.</div>
+            <div class="gloss-row">Related tables</div><div class="chip" style="cursor:default;">transactions</div> <div class="chip" style="cursor:default;">commissions</div>
+            <div class="gloss-row">Related columns</div><span class="mono" style="font-size:12px;color:var(--ink-secondary)">gross_amount, commission_amount, refund_amount</span>
+            <div class="gloss-example">"What was our net revenue last quarter?"</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= SCREEN: SECURITY & PERMISSIONS ======================================================= -->
+      <section class="screen" id="screen-security">
+        <div class="page-head">
+          <h1 class="page-title">Settings</h1>
+          <p class="page-sub">Manage connected data sources and what DataPilot AI can see and do on your behalf.</p>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-stabbtn="security" onclick="setSettingsTab('security')"><svg class="icon"><use href="#i-shield"/></svg>Security &amp; Permissions</button>
+          <button class="tab" data-stabbtn="datasources" onclick="setSettingsTab('datasources')"><svg class="icon"><use href="#i-server"/></svg>Data Sources</button>
+        </div>
+
+        <div class="stab active" data-stab="security">
+
+        <div class="card card-pad" style="margin-bottom:16px;display:flex;align-items:center;gap:16px;">
+          <div class="db-icon" style="width:46px;height:46px;"><svg class="icon icon-lg"><use href="#i-users"/></svg></div>
+          <div>
+            <div style="font-size:15px;font-weight:700;">Ankita Bagwe</div>
+            <div style="font-size:12.6px;color:var(--ink-muted);">Current role: <strong style="color:var(--ink-secondary)">Product Manager</strong> · Meridian Wealth Partners</div>
+          </div>
+          <div class="topbar-spacer"></div>
+          <span class="pill pill-security"><svg class="icon" style="width:12px;height:12px"><use href="#i-lock"/></svg>Read-only mode</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="card card-pad">
+            <div class="card-title" style="color:var(--success-text);"><svg class="icon" style="color:var(--success)"><use href="#i-check-circle"/></svg>Granted access</div>
+            <div class="access-col">
+              <div class="access-row"><svg class="icon" style="color:var(--success)"><use href="#i-check"/></svg>Analytics Database</div>
+              <div class="access-row"><svg class="icon" style="color:var(--success)"><use href="#i-check"/></svg>Product Database</div>
+              <div class="access-row"><svg class="icon" style="color:var(--success)"><use href="#i-check"/></svg>Business Glossary (all terms)</div>
+            </div>
+          </div>
+          <div class="card card-pad">
+            <div class="card-title" style="color:var(--security);"><svg class="icon" style="color:var(--security)"><use href="#i-lock"/></svg>Restricted access</div>
+            <div class="access-col">
+              <div class="access-row"><svg class="icon" style="color:var(--security)"><use href="#i-lock"/></svg>Customer PII</div>
+              <div class="access-row"><svg class="icon" style="color:var(--security)"><use href="#i-lock"/></svg>Financial credentials</div>
+              <div class="access-row"><svg class="icon" style="color:var(--security)"><use href="#i-lock"/></svg>CRM DB — full table access</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-pad">
+          <div class="card-title" style="margin-bottom:6px;"><svg class="icon"><use href="#i-shield"/></svg>Access controls</div>
+          <div class="setting-row">
+            <div><div class="setting-name">Row-level access</div><div class="setting-desc">Query results are automatically filtered to your assigned region and business unit.</div></div>
+            <span class="pill pill-success">Enforced</span>
+          </div>
+          <div class="setting-row">
+            <div><div class="setting-name">Column-level access</div><div class="setting-desc">Sensitive columns (PAN, bank details, PII) are masked or excluded from generated SQL.</div></div>
+            <span class="pill pill-success">Enforced</span>
+          </div>
+          <div class="setting-row">
+            <div><div class="setting-name">Read-only mode</div><div class="setting-desc">DataPilot can query data but cannot insert, update or delete records.</div></div>
+            <div class="toggle"></div>
+          </div>
+          <div class="setting-row">
+            <div><div class="setting-name">Authentication</div><div class="setting-desc">Single sign-on via corporate identity provider, with multi-factor authentication.</div></div>
+            <span class="pill pill-neutral">SSO + MFA</span>
+          </div>
+          <div class="setting-row">
+            <div><div class="setting-name">Audit logging</div><div class="setting-desc">Every question, generated query and result set is logged for compliance review.</div></div>
+            <button class="btn btn-secondary btn-sm">View audit log<svg class="icon"><use href="#i-ext-link"/></svg></button>
+          </div>
+        </div>
+
+        </div><!-- /stab security -->
+
+        <div class="stab" data-stab="datasources">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+            <p style="font-size:12.8px; color:var(--ink-muted); max-width:520px;">Real connections — each card below is read live from the DataPilot backend (<span class="mono">localhost:4000</span>), which actually opens a MySQL connection. Nothing here is scripted.</p>
+            <button class="btn btn-primary" onclick="openDSModal()"><svg class="icon" style="stroke:var(--accent-ink-on)"><use href="#i-plus-circle"/></svg>Connect data source</button>
+          </div>
+
+          <div id="dsApiOffline" class="warn-banner" style="display:none;"><svg class="icon"><use href="#i-alert-tri"/></svg>Can't reach the backend at localhost:4000. Run <span class="mono">npm start</span> in the <span class="mono">datapilot-live</span> folder, then reload this page.</div>
+          <div class="grid-2" id="dsRealGrid"></div>
+          <p style="font-size:12px;color:var(--ink-muted);margin-top:16px;">The New Query pipeline on this page is still the scripted concept demo. For real natural-language questions answered against a connected database, use the <a href="http://localhost:4000/ask-live.html" target="_blank" style="color:var(--accent);font-weight:600;">live Ask flow</a>.</p>
+        </div><!-- /stab datasources -->
+      </section>
+
+      <!-- ======================================================= SCREEN: ADMIN / OBSERVABILITY ======================================================= -->
+      <section class="screen" id="screen-analytics">
+        <div class="page-head">
+          <h1 class="page-title">AI Observability</h1>
+          <p class="page-sub">How DataPilot AI is performing across the organization today.</p>
+        </div>
+
+        <div class="side-label" style="margin-bottom:12px;">Your real usage</div>
+        <div id="realStatsWrap" style="margin-bottom:28px;"></div>
+
+        <div class="side-label" style="margin-bottom:12px;">Organization-wide example <span style="text-transform:none;font-weight:500;color:var(--ink-muted);">(illustrative)</span></div>
+        <div class="grid-4" style="margin-bottom:14px;">
+          <div class="stat-tile"><div class="stat-label">Queries today</div><div class="stat-value tabular">1,284</div><div class="stat-delta up"><svg class="icon" style="width:12px;height:12px"><use href="#i-arrow-up-r"/></svg>8% vs yesterday</div></div>
+          <div class="stat-tile"><div class="stat-label">Successful queries</div><div class="stat-value tabular" style="color:var(--success-text)">93.1%</div><div class="stat-delta up"><svg class="icon" style="width:12px;height:12px"><use href="#i-arrow-up-r"/></svg>1,196 queries</div></div>
+          <div class="stat-tile"><div class="stat-label">Failed queries</div><div class="stat-value tabular" style="color:var(--critical-text)">6.9%</div><div class="stat-delta down"><svg class="icon" style="width:12px;height:12px"><use href="#i-arrow-down-r"/></svg>88 queries</div></div>
+          <div class="stat-tile"><div class="stat-label">Avg execution time</div><div class="stat-value tabular">1.8s</div><div class="stat-delta up"><svg class="icon" style="width:12px;height:12px"><use href="#i-arrow-down-r"/></svg>0.3s faster</div></div>
+        </div>
+        <div class="grid-4" style="margin-bottom:22px;">
+          <div class="stat-tile"><div class="stat-label">Clarification rate</div><div class="stat-value tabular">34%</div></div>
+          <div class="stat-tile"><div class="stat-label">SQL accuracy</div><div class="stat-value tabular">97.2%</div></div>
+          <div class="stat-tile"><div class="stat-label">Query optimization rate</div><div class="stat-value tabular">99.4%</div></div>
+          <div class="stat-tile"><div class="stat-label">Permission-denied</div><div class="stat-value tabular">12</div></div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;align-items:stretch;">
+          <div class="card card-pad">
+            <div class="card-title"><svg class="icon"><use href="#i-activity"/></svg>Query volume, last 14 days</div>
+            <svg class="trend-svg" viewBox="0 0 600 180" role="img" aria-label="Query volume trend rising from 780 to 1284 over 14 days">
+              <line x1="40" y1="150" x2="560" y2="150" stroke="var(--border-strong)" stroke-width="1"/>
+              <line x1="40" y1="20" x2="40" y2="150" stroke="var(--border-strong)" stroke-width="1"/>
+              <polygon points="40,150 40,150 80,141.8 120,146.1 160,129.4 200,117.8 240,121.6 280,108.7 320,101.0 360,88.1 400,94.6 440,72.6 480,54.6 520,39.1 560,20.0 560,150" fill="var(--accent)" opacity="0.10"/>
+              <polyline points="40,150 80,141.8 120,146.1 160,129.4 200,117.8 240,121.6 280,108.7 320,101.0 360,88.1 400,94.6 440,72.6 480,54.6 520,39.1 560,20.0" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+              <circle cx="560" cy="20.0" r="4.5" fill="var(--accent)"/>
+              <text x="500" y="14" font-size="12" font-weight="700" fill="var(--ink)" font-family="IBM Plex Mono, monospace">1,284</text>
+              <text x="30" y="165" font-size="10.5" fill="var(--ink-muted)">Aug 5</text>
+              <text x="530" y="165" font-size="10.5" fill="var(--ink-muted)">Aug 18</text>
+            </svg>
+          </div>
+
+          <div class="card card-pad">
+            <div class="card-title"><svg class="icon"><use href="#i-bar"/></svg>Most-used databases</div>
+            <div style="margin-top:14px;">
+              <div class="bar-row"><span class="bar-label" style="width:150px;">Wealth Analytics DB</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--cat-1);"><span class="bar-val">42%</span></div></div></div>
+              <div class="bar-row"><span class="bar-label" style="width:150px;">Transactions DB</span><div class="bar-track"><div class="bar-fill" style="width:67%;background:var(--cat-2);"><span class="bar-val">28%</span></div></div></div>
+              <div class="bar-row"><span class="bar-label" style="width:150px;">Customer DB</span><div class="bar-track"><div class="bar-fill" style="width:45%;background:var(--cat-3);"><span class="bar-val">19%</span></div></div></div>
+              <div class="bar-row"><span class="bar-label" style="width:150px;">CRM DB</span><div class="bar-track"><div class="bar-fill" style="width:26%;background:var(--cat-4);"><span class="bar-val">11%</span></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items:stretch;">
+          <div class="card card-pad">
+            <div class="card-title"><svg class="icon"><use href="#i-check-circle"/></svg>Success vs. failure rate, last 7 days</div>
+            <svg class="trend-svg" viewBox="0 0 300 120" role="img" aria-label="Success rate steady around 93 percent, failure rate steady around 7 percent">
+              <line x1="20" y1="108" x2="280" y2="108" stroke="var(--border-strong)" stroke-width="1"/>
+              <polyline points="20,19 60,18 100,17 140,16 180,18 220,17 260,16.9" fill="none" stroke="var(--success)" stroke-width="2" stroke-linecap="round"/>
+              <polyline points="20,101 60,102 100,103 140,104 180,102 220,103 260,103.1" fill="none" stroke="var(--critical)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="260" cy="16.9" r="3.5" fill="var(--success)"/>
+              <circle cx="260" cy="103.1" r="3.5" fill="var(--critical)"/>
+              <text x="266" y="20" font-size="11" font-weight="700" fill="var(--success-text)">93.1%</text>
+              <text x="266" y="107" font-size="11" font-weight="700" fill="var(--critical-text)">6.9%</text>
+            </svg>
+            <div class="legend-row"><span><span class="legend-sw" style="background:var(--success)"></span>Success rate</span><span><span class="legend-sw" style="background:var(--critical)"></span>Failure rate</span></div>
+          </div>
+
+          <div class="card card-pad">
+            <div class="card-title"><svg class="icon"><use href="#i-table"/></svg>Most-used tables</div>
+            <div class="rank-list" style="margin-top:8px;">
+              <div class="rank-item"><span class="rank-num">01</span><span class="mono" style="flex:1;">distributors</span><span class="tabular" style="color:var(--ink-muted);">1,842 queries</span></div>
+              <div class="rank-item"><span class="rank-num">02</span><span class="mono" style="flex:1;">transactions</span><span class="tabular" style="color:var(--ink-muted);">1,510 queries</span></div>
+              <div class="rank-item"><span class="rank-num">03</span><span class="mono" style="flex:1;">investments</span><span class="tabular" style="color:var(--ink-muted);">1,204 queries</span></div>
+              <div class="rank-item"><span class="rank-num">04</span><span class="mono" style="flex:1;">customers</span><span class="tabular" style="color:var(--ink-muted);">968 queries</span></div>
+              <div class="rank-item"><span class="rank-num">05</span><span class="mono" style="flex:1;">investors</span><span class="tabular" style="color:var(--ink-muted);">742 queries</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= SCREEN: ERROR STATES ======================================================= -->
+      <section class="screen" id="screen-errors">
+        <div class="page-head">
+          <h1 class="page-title">Error &amp; Empty States</h1>
+          <p class="page-sub">Every failure mode communicates what happened and offers a clear next action.</p>
+        </div>
+        <div class="grid-3">
+          <div class="err-card">
+            <div class="err-icon" style="background:var(--ai-wash);color:var(--ai);"><svg class="icon-lg"><use href="#i-help"/></svg></div>
+            <div class="err-title">Ambiguous question</div>
+            <div class="err-desc">"I'm not sure which metric you mean by <em>performance</em>." DataPilot needs one more detail before it can generate SQL.</div>
+            <div class="err-actions"><button class="btn btn-ai btn-sm">Clarify now</button></div>
+          </div>
+          <div class="err-card">
+            <div class="err-icon" style="background:var(--security-wash);color:var(--security);"><svg class="icon-lg"><use href="#i-lock"/></svg></div>
+            <div class="err-title">No database access</div>
+            <div class="err-desc">"You don't have permission to access this data." CRM DB requires elevated access to view full customer records.</div>
+            <div class="err-actions"><button class="btn btn-secondary btn-sm">Request access</button></div>
+          </div>
+          <div class="err-card">
+            <div class="err-icon" style="background:var(--critical-wash);color:var(--critical);"><svg class="icon-lg"><use href="#i-alert-tri"/></svg></div>
+            <div class="err-title">SQL generation failure</div>
+            <div class="err-desc">"I couldn't generate a reliable query for this question." The schema doesn't contain a clear match for one of your terms.</div>
+            <div class="err-actions"><button class="btn btn-secondary btn-sm">Rephrase question</button><button class="btn btn-ghost btn-sm">Contact data team</button></div>
+          </div>
+          <div class="err-card">
+            <div class="err-icon" style="background:var(--warning-wash);color:var(--warning-text);"><svg class="icon-lg"><use href="#i-timeout"/></svg></div>
+            <div class="err-title">Query timeout</div>
+            <div class="err-desc">"This query is taking longer than expected." It's scanning more rows than usual — you can keep waiting or run it in the background.</div>
+            <div class="err-actions"><button class="btn btn-secondary btn-sm">Run in background</button><button class="btn btn-ghost btn-sm">Cancel</button></div>
+          </div>
+          <div class="err-card">
+            <div class="err-icon" style="background:var(--surface-sunken);color:var(--ink-muted);"><svg class="icon-lg"><use href="#i-empty"/></svg></div>
+            <div class="err-title">No results</div>
+            <div class="err-desc">"No records matched your criteria." Try widening the time period or removing a filter.</div>
+            <div class="err-actions"><button class="btn btn-secondary btn-sm">Adjust filters</button></div>
+          </div>
+          <div class="err-card">
+            <div class="err-icon" style="background:var(--security-wash);color:var(--security);"><svg class="icon-lg"><use href="#i-shield"/></svg></div>
+            <div class="err-title">Sensitive data request</div>
+            <div class="err-desc">"This request contains restricted data." PAN numbers and bank details can't be returned at your access level.</div>
+            <div class="err-actions"><button class="btn btn-secondary btn-sm">Modify query</button><button class="btn btn-ghost btn-sm">Request elevated access</button></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===== MODAL: Connect data source ===== -->
+<div class="modal-overlay" id="dsModal" onclick="if(event.target===this) closeDSModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title"><svg class="icon icon-lg" style="color:var(--accent)"><use href="#i-plug"/></svg>Connect a data source</div>
+      <button class="icon-btn" onclick="closeDSModal()"><svg class="icon"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div id="dsModalMsg"></div>
+      <div class="form-row">
+        <label class="form-label">Connection name</label>
+        <input class="form-input" id="dsName" placeholder="e.g. Local demo DB">
+      </div>
+      <div class="form-row">
+        <label class="form-label">Database type</label>
+        <select class="form-select" id="dsType">
+          <option value="mysql">MySQL</option>
+        </select>
+        <p class="form-hint">Only MySQL is wired up to a real driver right now — other engines are on the roadmap.</p>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label class="form-label">Host</label>
+          <input class="form-input mono" id="dsHost" value="127.0.0.1">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Port</label>
+          <input class="form-input mono" id="dsPort" value="3306">
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label class="form-label">User</label>
+          <input class="form-input mono" id="dsUser" value="root">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Password</label>
+          <input class="form-input mono" id="dsPass" type="password">
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Database / schema name</label>
+        <input class="form-input mono" id="dsDb" placeholder="e.g. retailmart_demo">
+      </div>
+      <hr class="divider" style="margin:16px 0;">
+      <div class="form-toggle-row">
+        <div><div class="setting-name" style="font-size:13px;">Read-only access</div><div class="setting-desc">Enforced by the backend on every query — INSERT/UPDATE/DELETE/DDL and multi-statement SQL are rejected before they reach the database.</div></div>
+        <span class="pill pill-security"><svg class="icon" style="width:11px;height:11px"><use href="#i-lock"/></svg>Always enforced</span>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" id="dsTestBtn" onclick="testDSConnection(this)"><svg class="icon"><use href="#i-refresh"/></svg>Test connection</button>
+      <button class="btn btn-ghost" onclick="closeDSModal()">Cancel</button>
+      <button class="btn btn-primary" id="dsConnectBtn" onclick="connectDS(this)"><svg class="icon" style="stroke:var(--accent-ink-on)"><use href="#i-check"/></svg>Connect</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: Add glossary term ===== -->
+<div class="modal-overlay" id="glossModal" onclick="if(event.target===this) closeGlossModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title"><svg class="icon icon-lg" style="color:var(--accent)"><use href="#i-sparkles"/></svg>Add a business term</div>
+      <button class="icon-btn" onclick="closeGlossModal()"><svg class="icon"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div id="glossModalMsg"></div>
+      <div class="form-row">
+        <label class="form-label">Term</label>
+        <input class="form-input" id="gTerm" placeholder="e.g. Active Customer">
+      </div>
+      <div class="form-row">
+        <label class="form-label">Definition</label>
+        <textarea class="form-input" id="gDef" rows="3" placeholder="Plain-language definition the AI should use whenever this term comes up."></textarea>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label class="form-label">Related tables</label>
+          <input class="form-input mono" id="gTables" placeholder="customers, orders">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Related columns</label>
+          <input class="form-input mono" id="gColumns" placeholder="customer_status">
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Example question</label>
+        <input class="form-input" id="gExample" placeholder="How many active customers do we have?">
+        <p class="form-hint">DataPilot will use this definition instead of guessing from column names whenever a question uses this term.</p>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeGlossModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveGlossTerm(this)"><svg class="icon" style="stroke:var(--accent-ink-on)"><use href="#i-check"/></svg>Add term</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
+  document.getElementById('screen-'+name).classList.add('active');
+  var navName = name === 'databases' ? 'explorer' : name; // Databases is reached via Data Explorer, no nav entry of its own
+  document.querySelectorAll('.side-item').forEach(function(b){ b.classList.toggle('active', b.dataset.screen===navName); });
+  document.querySelector('.side-new').classList.toggle('current', name === 'newquery');
+  var titles = {
+    newquery:['AI Data Workspace',''], history:['Query History','Workspace'], saved:['Saved Queries','Workspace'],
+    explorer:['Data Explorer','Data'], databases:['Databases','Data · Wealth Analytics DB'], glossary:['Business Glossary','Data'],
+    analytics:['AI Observability','Insights'], security:['Settings','System'], errors:['Error & Empty States','System']
+  };
+  var t = titles[name] || [name,''];
+  document.getElementById('topbarTitle').textContent = t[0];
+  document.getElementById('topbarCrumb').textContent = t[1];
+  document.querySelector('.canvas').scrollTop = 0;
+  window.scrollTo(0,0);
+}
+
+var stepOrder = ['ask','clarify','understand','sql','optimize','results'];
+function setStep(name){
+  var idx = stepOrder.indexOf(name);
+  document.querySelectorAll('.step').forEach(function(s){
+    var i = stepOrder.indexOf(s.dataset.step);
+    s.classList.remove('current','done');
+    if(i < idx) s.classList.add('done');
+    else if(i === idx) s.classList.add('current');
+  });
+  document.querySelectorAll('.step-line').forEach(function(l,i){
+    l.classList.toggle('done', i < idx);
+  });
+  document.querySelectorAll('.flowpanel').forEach(function(p){
+    p.classList.toggle('active', p.dataset.flow===name);
+  });
+}
+
+function setResultTab(name){
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab===name); });
+  document.querySelectorAll('.resulttab').forEach(function(t){ t.classList.toggle('active', t.dataset.rtab===name); });
+}
+
+// clarify option picking
+document.addEventListener('click', function(e){
+  var opt = e.target.closest('.opt');
+  if(opt){
+    var group = opt.parentElement;
+    group.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('picked'); o.innerHTML = o.innerHTML.replace(/^<span class="opt-check">.*?<\/span>/,''); });
+    opt.classList.add('picked');
+    opt.innerHTML = '<span class="opt-check"><svg class="icon" style="width:10px;height:10px;stroke:var(--ai-ink-on);margin:1.5px"><use href="#i-check"/></svg></span>' + opt.innerHTML;
+  }
+});
+
+var tableData = {
+  distributors: {
+    desc: "One row per licensed distributor authorized to sell investment products.",
+    rows: [
+      ["distributor_id","uuid · PK","Unique identifier for a distributor","8f3a…c21","Internal"],
+      ["distributor_name","varchar","Legal / registered name of the distributor","Nirvana Wealth Advisors","Internal"],
+      ["region","varchar","Operating region of the distributor","Maharashtra","Internal"],
+      ["aum_current","numeric","Current assets under management, in ₹ Cr","1,110","Internal"],
+      ["aum_previous","numeric","AUM at the start of the prior period, in ₹ Cr","842","Internal"],
+      ["relationship_manager_id","uuid · FK","Links to employees.employee_id","2c1a…9f0","Internal"],
+      ["pan_number","varchar","Distributor's PAN (tax identifier)","••••••••","Restricted"],
+      ["bank_account_number","varchar","Settlement bank account for commission payouts","••••••••","Restricted"]
+    ]
+  },
+  investors: {
+    desc: "One row per individual or institutional investor served by a distributor.",
+    rows: [
+      ["investor_id","uuid · PK","Unique identifier for an investor","4b1e…77d","Internal"],
+      ["distributor_id","uuid · FK","Links to distributors.distributor_id","8f3a…c21","Internal"],
+      ["investor_type","varchar","Individual, HUF, or Institutional","Individual","Internal"],
+      ["kyc_status","varchar","Know-your-customer verification status","Verified","Internal"],
+      ["onboarded_date","date","Date the investor was onboarded","2023-04-11","Internal"],
+      ["pan_number","varchar","Investor's PAN (tax identifier)","••••••••","Restricted"],
+      ["aadhaar_number","varchar","Investor's national ID number","••••••••","Restricted"]
+    ]
+  },
+  investments: {
+    desc: "Period-level snapshot of AUM held per distributor, used to compute growth.",
+    rows: [
+      ["investment_id","uuid · PK","Unique identifier for the snapshot row","9a2d…015","Internal"],
+      ["distributor_id","uuid · FK","Links to distributors.distributor_id","8f3a…c21","Internal"],
+      ["period","varchar","Reporting period, e.g. 2026-Q2","2026-Q2","Internal"],
+      ["aum_previous","numeric","AUM at period start, in ₹ Cr","842","Internal"],
+      ["aum_current","numeric","AUM at period end, in ₹ Cr","1,110","Internal"],
+      ["asset_mix","jsonb","Breakdown by equity / debt / hybrid","{"+String.fromCharCode(8230)+"}","Internal"]
+    ]
+  },
+  transactions: {
+    desc: "One row per buy, sell, redemption or transfer event.",
+    rows: [
+      ["transaction_id","uuid · PK","Unique identifier for the transaction","c81f…4e2","Internal"],
+      ["investor_id","uuid · FK","Links to investors.investor_id","4b1e…77d","Internal"],
+      ["transaction_type","varchar","Buy, Sell, Redemption, or Transfer","Buy","Internal"],
+      ["amount","numeric","Transaction value, in ₹","250,000","Internal"],
+      ["status","varchar","Completed, Failed, or Pending","Completed","Internal"],
+      ["settlement_account","varchar","Bank account used for settlement","••••••••","Restricted"]
+    ]
+  }
+};
+function setTable(el, name){
+  document.querySelectorAll('.tbl-list-item').forEach(function(i){ i.classList.remove('active'); });
+  el.classList.add('active');
+  var d = tableData[name];
+  document.getElementById('tblDetailName').textContent = name;
+  document.getElementById('tblDetailDesc').textContent = d.desc;
+  var tbody = document.querySelector('#tblDetailBody tbody');
+  tbody.innerHTML = d.rows.map(function(r){
+    var sens = r[4]==='Restricted'
+      ? '<span class="col-restricted"><svg class="icon" style="width:12px;height:12px"><use href="#i-lock"/></svg>Restricted</span>'
+      : '<span class="pill pill-neutral">Internal</span>';
+    return '<tr><td class="mono">'+r[0]+'</td><td class="mono" style="color:var(--ink-muted)">'+r[1]+'</td><td>'+r[2]+'</td><td class="mono">'+r[3]+'</td><td>'+sens+'</td></tr>';
+  }).join('');
+}
+
+function setSettingsTab(name){
+  document.querySelectorAll('[data-stabbtn]').forEach(function(b){ b.classList.toggle('active', b.dataset.stabbtn===name); });
+  document.querySelectorAll('.stab').forEach(function(s){ s.classList.toggle('active', s.dataset.stab===name); });
+}
+function openDSModal(){
+  document.getElementById('dsModalMsg').innerHTML = '';
+  document.getElementById('dsModal').classList.add('open');
+}
+function closeDSModal(){ document.getElementById('dsModal').classList.remove('open'); }
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeDSModal(); });
+
+function esc(s){
+  return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function(m){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+  });
+}
+
+// ============================= REAL BACKEND WIRING =============================
+// Everything below calls the actual DataPilot backend (datapilot-live/server) —
+// a real MySQL driver and a real Claude call, not scripted demo data.
+const API_BASE = 'http://localhost:4000';
+
+async function apiFetch(path, opts){
+  let res;
+  try{
+    res = await fetch(API_BASE + path, opts);
+  }catch(networkErr){
+    throw new Error('Cannot reach the DataPilot backend at ' + API_BASE + '. Run "npm start" in the datapilot-live folder, then reload this page.');
+  }
+  const data = await res.json().catch(function(){ return {}; });
+  if(!res.ok) throw new Error(data.error || 'Request failed.');
+  return data;
+}
+
+function dsForm(){
+  return {
+    name: document.getElementById('dsName').value || 'Untitled connection',
+    type: 'mysql',
+    host: document.getElementById('dsHost').value,
+    port: document.getElementById('dsPort').value,
+    user: document.getElementById('dsUser').value,
+    password: document.getElementById('dsPass').value,
+    database: document.getElementById('dsDb').value,
+  };
+}
+
+// Required fields aren't marked required= on the <input> itself because the
+// modal is reused for "test" (which shouldn't block on name) — validate here instead.
+function validateDsForm(form){
+  const dbField = document.getElementById('dsDb');
+  dbField.style.borderColor = '';
+  if(!form.host.trim()) return 'Host is required.';
+  if(!form.database.trim()){
+    dbField.style.borderColor = 'var(--critical)';
+    return 'Database / schema name is required — this is the actual database on the server, not the connection name above.';
+  }
+  return null;
+}
+
+async function testDSConnection(btn){
+  const orig = btn.innerHTML;
+  const msg = document.getElementById('dsModalMsg');
+  msg.innerHTML = '';
+  const form = dsForm();
+  const err = validateDsForm(form);
+  if(err){ msg.innerHTML = '<div class="warn-banner" style="background:var(--critical-wash);color:var(--critical-text);margin-bottom:14px;"><svg class="icon"><use href="#i-alert-tri"/></svg>' + esc(err) + '</div>'; return; }
+  btn.disabled = true;
+  btn.innerHTML = '<svg class="icon"><use href="#i-refresh"/></svg>Testing…';
+  try{
+    await apiFetch('/api/connections/test', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(form)});
+    msg.innerHTML = '<div class="pill pill-success" style="margin-bottom:14px;"><svg class="icon" style="width:11px;height:11px"><use href="#i-check"/></svg>Connection successful</div>';
+  }catch(e){
+    msg.innerHTML = '<div class="warn-banner" style="background:var(--critical-wash);color:var(--critical-text);margin-bottom:14px;"><svg class="icon"><use href="#i-alert-tri"/></svg>' + esc(e.message) + '</div>';
+  }finally{
+    btn.disabled = false;
+    btn.innerHTML = orig;
+  }
+}
+
+async function connectDS(btn){
+  const orig = btn.innerHTML;
+  const msg = document.getElementById('dsModalMsg');
+  msg.innerHTML = '';
+  const form = dsForm();
+  const err = validateDsForm(form);
+  if(err){ msg.innerHTML = '<div class="warn-banner" style="background:var(--critical-wash);color:var(--critical-text);margin-bottom:14px;"><svg class="icon"><use href="#i-alert-tri"/></svg>' + esc(err) + '</div>'; return; }
+  btn.disabled = true;
+  btn.innerHTML = '<svg class="icon" style="stroke:var(--accent-ink-on)"><use href="#i-refresh"/></svg>Connecting…';
+  try{
+    await apiFetch('/api/connections', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(form)});
+    await loadRealConnections();
+    closeDSModal();
+  }catch(e){
+    msg.innerHTML = '<div class="warn-banner" style="background:var(--critical-wash);color:var(--critical-text);margin-bottom:14px;"><svg class="icon"><use href="#i-alert-tri"/></svg>' + esc(e.message) + '</div>';
+  }finally{
+    btn.disabled = false;
+    btn.innerHTML = orig;
+  }
+}
+
+async function deleteRealConnection(id){
+  try{
+    await apiFetch('/api/connections/' + id, {method:'DELETE'});
+    await loadRealConnections();
+  }catch(e){
+    alert(e.message);
+  }
+}
+
+let dsConnections = [];
+
+async function loadRealConnections(){
+  const offline = document.getElementById('dsApiOffline');
+  try{
+    dsConnections = await apiFetch('/api/connections');
+    offline.style.display = 'none';
+  }catch(e){
+    dsConnections = [];
+    offline.style.display = 'flex';
+  }
+  renderDSCards();
+  renderExplorerCards();
+  populateSourceModeSelect();
+  populateGlossConnSelect();
+}
+
+function populateSourceModeSelect(){
+  const sel = document.getElementById('sourceModeSelect');
+  const current = sel.value;
+  sel.innerHTML = '<option value="__demo__">Production Analytics (illustrative demo)</option>' +
+    dsConnections.map(function(c){ return `<option value="${c.id}">${esc(c.name)} (${esc(c.database)}) — ${c.restricted ? 'restricted' : 'live'}</option>`; }).join('');
+  sel.value = dsConnections.some(function(c){ return c.id === current; }) ? current : '__demo__';
+  onSourceModeChange();
+}
+
+function renderDSCards(){
+  const grid = document.getElementById('dsRealGrid');
+  if(!grid) return;
+  if(!dsConnections.length){
+    grid.innerHTML = '<p style="grid-column:1/-1;color:var(--ink-muted);font-size:13px;padding:20px 4px;">No real connections yet — click "Connect data source" to add one.</p>';
+    return;
+  }
+  grid.innerHTML = dsConnections.map(function(c){
+    const ok = c.lastStatus === 'connected';
+    return `<div class="db-card">
+      <div class="db-card-top">
+        <div class="db-icon"><svg class="icon icon-lg"><use href="#i-server"/></svg></div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span style="font-weight:700;font-size:14.5px;">${esc(c.name)}</span><span class="pill ${ok ? 'pill-success' : 'pill-critical'}"><span class="dot"></span>${ok ? 'Connected' : 'Error'}</span></div>
+          <p style="font-size:12.3px;color:var(--ink-muted);margin-top:4px;" class="mono">MySQL · ${esc(c.host)}:${esc(c.port)} / ${esc(c.database)}</p>
+        </div>
+      </div>
+      <div class="db-meta-row"><span class="k">Last tested</span><span>${new Date(c.lastTestedAt).toLocaleString()}</span></div>
+      <div class="db-meta-row"><span class="k">Write access</span><span class="pill pill-security" style="padding:2px 8px;"><svg class="icon" style="width:10px;height:10px"><use href="#i-lock"/></svg>Read-only</span></div>
+      <div class="db-meta-row"><span class="k">Query access</span>${c.restricted
+        ? '<span class="pill pill-critical"><svg class="icon" style="width:10px;height:10px"><use href="#i-lock"/></svg>Restricted</span>'
+        : '<span class="pill pill-success"><svg class="icon" style="width:10px;height:10px"><use href="#i-check"/></svg>Full access</span>'}</div>
+      <div style="display:flex; gap:8px; margin-top:14px;">
+        <button class="btn btn-secondary btn-sm" style="flex:1;justify-content:center;" onclick="viewRealSchema('${c.id}')"><svg class="icon"><use href="#i-table"/></svg>View schema</button>
+        <button class="btn btn-ghost btn-sm" onclick="toggleConnAccess('${c.id}', ${!c.restricted})">${c.restricted ? 'Unrestrict' : 'Restrict'}</button>
+        <button class="btn btn-ghost btn-sm" onclick="deleteRealConnection('${c.id}')"><svg class="icon"><use href="#i-x"/></svg>Remove</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function toggleConnAccess(id, restricted){
+  try{
+    await apiFetch('/api/connections/' + id + '/access', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({restricted: restricted})});
+    await loadRealConnections();
+  }catch(e){ alert(e.message); }
+}
+
+async function loadRealHistory(){
+  const wrap = document.getElementById('realHistoryWrap');
+  if(!wrap) return;
+  wrap.innerHTML = '<p class="hint" style="padding:8px 0;">Loading…</p>';
+  let items;
+  try{
+    items = await apiFetch('/api/history');
+  }catch(e){
+    wrap.innerHTML = '<div class="warn-banner" style="background:var(--critical-wash);color:var(--critical-text);"><svg class="icon"><use href="#i-alert-tri"/></svg>' + esc(e.message) + '</div>';
+    return;
+  }
+  if(!items.length){
+    wrap.innerHTML = '<div class="card card-pad" style="color:var(--ink-muted);font-size:13px;">No real queries run yet — ask something in New Query against a real data source and it will show up here.</div>';
+    return;
+  }
+  const rows = items.map(function(h, i){
+    const dt = new Date(h.createdAt);
+    const dtStr = dt.toLocaleDateString() + ' ' + dt.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    const statusPill = h.status === 'completed'
+      ? '<span class="pill pill-success">Completed' + (h.repaired ? ' · auto-fixed' : '') + '</span>'
+      : '<span class="pill pill-critical">Failed</span>';
+    const rowId = 'hist_' + i;
+    return `<tr style="cursor:pointer;" onclick="toggleHistoryRow('${rowId}')">
+        <td style="font-weight:600;max-width:280px;">${esc(h.question) || '<span class="mono" style="color:var(--ink-muted)">(no question text)</span>'}</td>
+        <td>${esc(h.database)}</td>
+        <td class="tabular">${esc(dtStr)}</td>
+        <td class="tabular">${h.ms != null ? h.ms + 'ms' : '—'}</td>
+        <td>${statusPill}</td>
+        <td class="tabular">${h.rowCount != null ? h.rowCount : '—'}</td>
+        <td style="display:flex;align-items:center;gap:8px;">
+          <button class="icon-btn tooltip" data-tip="${h.saved ? 'Unsave' : 'Save'}" onclick="event.stopPropagation(); toggleSavedFromHistory('${h.id}', this)"><svg class="icon" style="color:${h.saved ? 'var(--ai)' : 'var(--ink-muted)'}"><use href="#i-bookmark"/></svg></button>
+          <svg class="icon" style="color:var(--ink-muted)"><use href="#i-chev-right"/></svg>
+        </td>
+      </tr>
+      <tr id="${rowId}" style="display:none;">
+        <td colspan="7" style="padding:0;">
+          <div style="padding:14px 18px;background:var(--surface-sunken);">
+            <div class="code-panel"><div class="code-body mono" style="white-space:pre-wrap;font-size:12px;">${esc(h.sql || '(no SQL captured)')}</div></div>
+            ${h.error ? '<div class="warn-banner" style="background:var(--critical-wash);color:var(--critical-text);margin-top:10px;"><svg class="icon"><use href="#i-alert-tri"/></svg>' + esc(h.error) + '</div>' : ''}
+          </div>
+        </td>
+      </tr>`;
+  }).join('');
+  wrap.innerHTML = `<div class="table-wrap card">
+    <table>
+      <thead><tr><th>Question</th><th>Database</th><th>Date / Time</th><th>Execution</th><th>Status</th><th>Rows</th><th></th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </div>`;
+}
+
+function toggleHistoryRow(id){
+  const row = document.getElementById(id);
+  if(row) row.style.display = row.style.display === 'none' ? '' : 'none';
+}
+
+let savedQueriesCache = [];
+
+async function loadRealStats(){
+  const wrap = document.getElementById('realStatsWrap');
+  if(!wrap) return;
+  wrap.innerHTML = '<p class="hint" style="padding:8px 0;">Loading…</p>';
+  let s;
+  try{
+    s = await apiFetch('/api/history/stats');
+  }catch(e){
+    wrap.innerHTML = '<div class="warn-banner" style="background:var(--critical-wash);color:var(--critical-text);"><svg class="icon"><use href="#i-alert-tri"/></svg>' + esc(e.message) + '</div>';
+    return;
+  }
+  if(!s.totalQueries){
+    wrap.innerHTML = '<div class="card card-pad" style="color:var(--ink-muted);font-size:13px;">No real queries run yet — ask something in New Query and these numbers will fill in.</div>';
+    return;
+  }
+
+  const maxDay = Math.max(1, ...s.byDay.map(function(d){ return d.count; }));
+  const dayBars = s.byDay.map(function(d){
+    const h = Math.round((d.count / maxDay) * 64) || 2;
+    const label = new Date(d.date).toLocaleDateString(undefined, {month:'short', day:'numeric'});
+    return `<div class="tooltip" data-tip="${label}: ${d.count}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;">
+      <div style="width:100%;max-width:20px;height:64px;display:flex;align-items:flex-end;">
+        <div style="width:100%;height:${h}px;background:${d.count ? 'var(--accent)' : 'var(--border)'};border-radius:3px 3px 0 0;"></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const maxDb = Math.max(1, ...s.byDatabase.map(function(d){ return d.count; }));
+  const dbBars = s.byDatabase.length ? s.byDatabase.map(function(d, i){
+    const pct = Math.round((d.count / maxDb) * 100);
+    return `<div class="bar-row"><span class="bar-label mono" style="width:150px;">${esc(d.name)}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:var(--cat-${(i%4)+1});"><span class="bar-val">${d.count}</span></div></div></div>`;
+  }).join('') : '<p class="hint">No data yet.</p>';
+
+  const tableRanks = s.byTable.length ? s.byTable.map(function(t, i){
+    return `<div class="rank-item"><span class="rank-num">${String(i+1).padStart(2,'0')}</span><span class="mono" style="flex:1;">${esc(t.name)}</span><span class="tabular" style="color:var(--ink-muted);">${t.count} ${t.count===1?'query':'queries'}</span></div>`;
+  }).join('') : '<p class="hint">No data yet.</p>';
+
+  wrap.innerHTML = `
+    <div class="grid-4" style="margin-bottom:14px;">
+      <div class="stat-tile"><div class="stat-label">Queries today</div><div class="stat-value tabular">${s.queriesToday}</div></div>
+      <div class="stat-tile"><div class="stat-label">Success rate</div><div class="stat-value tabular" style="color:var(--success-text)">${s.successRate}%</div><div class="stat-delta" style="color:var(--ink-muted);">${s.successCount} of ${s.totalQueries}</div></div>
+      <div class="stat-tile"><div class="stat-label">Avg execution time</div><div class="stat-value tabular">${s.avgMs != null ? s.avgMs + 'ms' : '—'}</div></div>
+      <div class="stat-tile"><div class="stat-label">SQL accuracy</div><div class="stat-value tabular">${s.sqlAccuracyRate != null ? s.sqlAccuracyRate + '%' : '—'}</div><div class="stat-delta" style="color:var(--ink-muted);">ran correctly first try</div></div>
+      <div class="stat-tile"><div class="stat-label">Permission-denied</div><div class="stat-value tabular" style="color:${s.deniedCount ? 'var(--critical-text)' : 'inherit'}">${s.deniedCount}</div><div class="stat-delta" style="color:var(--ink-muted);">restricted or sensitive-data blocks</div></div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px;align-items:stretch;">
+      <div class="card card-pad">
+        <div class="card-title"><svg class="icon"><use href="#i-activity"/></svg>Query volume, last 14 days</div>
+        <div style="display:flex;align-items:flex-end;gap:4px;margin-top:14px;">${dayBars}</div>
+      </div>
+      <div class="card card-pad">
+        <div class="card-title"><svg class="icon"><use href="#i-bar"/></svg>Databases queried</div>
+        <div style="margin-top:14px;">${dbBars}</div>
+      </div>
+    </div>
+
+    <div class="card card-pad">
+      <div class="card-title"><svg class="icon"><use href="#i-table"/></svg>Most-referenced tables</div>
+      <div class="rank-list" style="margin-top:8px;">${tableRanks}</div>
+    </div>`;
+}
+
+async function loadRealSaved(){
+  const grid = document.getElementById('realSavedGrid');
+  if(!grid) return;
+  grid.innerHTML = '<p class="hint" style="padding:8px 0;">Loading…</p>';
+  try{
+    const all = await apiFetch('/api/history');
+    savedQueriesCache = all.filter(function(h){ return h.saved; });
+  }catch(e){
+    grid.innerHTML = '<div class="warn-banner" style="background:var(--critical-wash);color:var(--critical-text);"><svg class="icon"><use href="#i-alert-tri"/></svg>' + esc(e.message) + '</div>';
+    return;
+  }
+  if(!savedQueriesCache.length){
+    grid.innerHTML = '<div class="card card-pad" style="grid-column:1/-1;color:var(--ink-muted);font-size:13px;">Nothing saved yet — click the bookmark icon on a result or a Query History row to save it here.</div>';
+    return;
+  }
+  grid.innerHTML = savedQueriesCache.map(function(h){
+    const dt = new Date(h.createdAt);
+    return `<div class="card card-pad">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <span class="pill pill-neutral">${esc(h.database)}</span>
+        <button class="icon-btn tooltip" data-tip="Unsave" onclick="unsaveFromGrid('${h.id}')"><svg class="icon" style="color:var(--ai)"><use href="#i-bookmark"/></svg></button>
+      </div>
+      <div style="font-weight:700;font-size:14.5px;margin-top:10px;">${esc(h.question) || '<span class="mono">(no question text)</span>'}</div>
+      <p style="font-size:12.3px;color:var(--ink-muted);margin-top:6px;">Last run ${dt.toLocaleDateString()} · ${h.rowCount != null ? h.rowCount + ' rows' : '—'} · ${h.ms != null ? h.ms + 'ms' : '—'}</p>
+      <button class="btn btn-secondary btn-sm" style="margin-top:14px;width:100%;justify-content:center;" onclick="runSavedQuery('${h.id}')"><svg class="icon"><use href="#i-play"/></svg>Run again</button>
+    </div>`;
+  }).join('');
+}
+
+async function unsaveFromGrid(id){
+  try{
+    await apiFetch('/api/history/' + id + '/save', {method:'POST'});
+    await loadRealSaved();
+  }catch(e){ alert(e.message); }
+}
+
+function runSavedQuery(id){
+  const entry = savedQueriesCache.find(function(h){ return h.id === id; });
+  if(!entry) return;
+  if(!dsConnections.some(function(c){ return c.id === entry.connectionId; })){
+    alert('The original connection for this saved query no longer exists.');
+    return;
+  }
+  document.getElementById('sourceModeSelect').value = entry.connectionId;
+  showScreen('newquery');
+  resetAskFlow();
+  onSourceModeChange();
+  document.querySelector('.ask-textarea').value = entry.question;
+  realBaseQuestion = entry.question;
+  setFlowMode(true);
+  renderRealSql({ sql: entry.sql, explanation: 'Saved query — click "Run query" to get fresh results.' });
+  setStep('sql');
+}
+
+async function toggleSavedFromHistory(id, btn){
+  btn.disabled = true;
+  try{
+    const updated = await apiFetch('/api/history/' + id + '/save', {method:'POST'});
+    btn.querySelector('svg').style.color = updated.saved ? 'var(--ai)' : 'var(--ink-muted)';
+    btn.dataset.tip = updated.saved ? 'Unsave' : 'Save';
+  }catch(e){
+    alert(e.message);
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+// ============================= BUSINESS GLOSSARY — REAL MODE =============================
+
+function populateGlossConnSelect(){
+  const sel = document.getElementById('glossConnSelect');
+  if(!sel) return;
+  const current = sel.value;
+  sel.innerHTML = dsConnections.map(function(c){ return `<option value="${c.id}">${esc(c.name)} (${esc(c.database)})</option>`; }).join('');
+  if(dsConnections.some(function(c){ return c.id === current; })) sel.value = current;
+}
+
+async function loadRealGlossary(){
+  const grid = document.getElementById('glossRealGrid');
+  const errBox = document.getElementById('glossRealError');
+  if(!grid) return;
+  errBox.innerHTML = '';
+  if(!dsConnections.length){
+    grid.innerHTML = `<div class="card card-pad" style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+      <div>
+        <div style="font-weight:600;font-size:13.5px;">No real connections yet</div>
+        <div style="font-size:12.5px;color:var(--ink-muted);margin-top:3px;">Connect a database in Settings to define real business terms for it.</div>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="showScreen('security'); setSettingsTab('datasources');"><svg class="icon" style="stroke:var(--accent-ink-on)"><use href="#i-plus-circle"/></svg>Connect data source</button>
+    </div>`;
+    return;
+  }
+  const connectionId = document.getElementById('glossConnSelect').value;
+  grid.innerHTML = '<p class="hint" style="padding:8px 0;">Loading…</p>';
+  try{
+    const items = await apiFetch('/api/glossary?connectionId=' + encodeURIComponent(connectionId));
+    if(!items.length){
+      grid.innerHTML = '<div class="card card-pad" style="grid-column:1/-1;color:var(--ink-muted);font-size:13px;">No terms defined yet for this data source. Click "Add term" to teach DataPilot your business vocabulary.</div>';
+      return;
+    }
+    grid.innerHTML = items.map(function(g){
+      const tables = (g.relatedTables||[]).map(function(t){ return `<div class="chip" style="cursor:default;">${esc(t)}</div>`; }).join(' ');
+      return `<div class="gloss-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+          <div class="gloss-term">${esc(g.term)}</div>
+          <button class="icon-btn tooltip" data-tip="Delete" onclick="deleteGlossTerm('${g.id}')"><svg class="icon" style="width:15px;height:15px"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="gloss-def">${esc(g.definition)}</div>
+        ${tables ? '<div class="gloss-row">Related tables</div>' + tables : ''}
+        ${(g.relatedColumns||[]).length ? '<div class="gloss-row">Related columns</div><span class="mono" style="font-size:12px;color:var(--ink-secondary)">' + esc(g.relatedColumns.join(', ')) + '</span>' : ''}
+        ${g.exampleQuestion ? '<div class="gloss-example">"' + esc(g.exampleQuestion) + '"</div>' : ''}
+      </div>`;
+    }).join('');
+  }catch(e){
+    grid.innerHTML = '';
+    errBox.innerHTML = '<div class="warn-banner" style="background:var(--critical-wash);color:var(--critical-text);"><svg class="icon"><use href="#i-alert-tri"/></svg>' + esc(e.message) + '</div>';
+  }
+}
+
+function openGlossModal(){
+  if(!dsConnections.length){ alert('Connect a real data source first (Settings > Data Sources).'); return; }
+  document.getElementById('glossModalMsg').innerHTML = '';
+  document.getElementById('gTerm').value = '';
+  document.getElementById('gDef').value = '';
+  document.getElementById('gTables').value = '';
+  document.getElementById('gColumns').value = '';
+  document.getElementById('gExample').value = '';
+  document.getElementById('glossModal').classList.add('open');
+}
+function closeGlossModal(){ document.getElementById('glossModal').classList.remove('open'); }
+
+async function saveGlossTerm(btn){
+  const msg = document.getElementById('glossModalMsg');
+  msg.innerHTML = '';
+  const term = document.getElementById('gTerm').value.trim();
+  const definition = document.getElementById('gDef').value.trim();
+  if(!term || !definition){
+    msg.innerHTML = '<div class="warn-banner" style="background:var(--critical-wash);color:var(--critical-text);margin-bottom:14px;"><svg class="icon"><use href="#i-alert-tri"/></svg>Term and definition are both required.</div>';
+    return;
+  }
+  const body = {
+    connectionId: document.getElementById('glossConnSelect').value,
+    term: term,
+    definition: definition,
+    relatedTables: document.getElementById('gTables').value.split(',').map(function(s){ return s.trim(); }).filter(Boolean),
+    relatedColumns: document.getElementById('gColumns').value.split(',').map(function(s){ return s.trim(); }).filter(Boolean),
+    exampleQuestion: document.getElementById('gExample').value.trim(),
+  };
+  const orig = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<svg class="icon" style="stroke:var(--accent-ink-on)"><use href="#i-refresh"/></svg>Adding…';
+  try{
+    await apiFetch('/api/glossary', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+    closeGlossModal();
+    await loadRealGlossary();
+  }catch(e){
+    msg.innerHTML = '<div class="warn-banner" style="background:var(--critical-wash);color:var(--critical-text);margin-bottom:14px;"><svg class="icon"><use href="#i-alert-tri"/></svg>' + esc(e.message) + '</div>';
+  }finally{
+    btn.disabled = false;
+    btn.innerHTML = orig;
+  }
+}
+
+async function deleteGlossTerm(id){
+  try{
+    await apiFetch('/api/glossary/' + id, {method:'DELETE'});
+    await loadRealGlossary();
+  }catch(e){
+    alert(e.message);
+  }
+}
+
+function renderExplorerCards(){
+  const grid = document.getElementById('explorerRealGrid');
+  if(!grid) return;
+  if(!dsConnections.length){
+    grid.innerHTML = `<div class="card card-pad" style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+      <div>
+        <div style="font-weight:600;font-size:13.5px;">No real connections yet</div>
+        <div style="font-size:12.5px;color:var(--ink-muted);margin-top:3px;">Connect a database in Settings to see it here alongside the illustrative examples below.</div>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="showScreen('security'); setSettingsTab('datasources');"><svg class="icon" style="stroke:var(--accent-ink-on)"><use href="#i-plus-circle"/></svg>Connect data source</button>
+    </div>`;
+    return;
+  }
+  grid.innerHTML = dsConnections.map(function(c){
+    const ok = c.lastStatus === 'connected';
+    return `<div class="db-card">
+      <div class="db-card-top">
+        <div class="db-icon"><svg class="icon icon-lg"><use href="#i-server"/></svg></div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span style="font-weight:700;font-size:14.5px;">${esc(c.name)}</span><span class="pill ${ok ? 'pill-success' : 'pill-critical'}"><span class="dot"></span>${ok ? 'Connected · live' : 'Error'}</span></div>
+          <p style="font-size:12.5px;color:var(--ink-muted);margin-top:4px;" class="mono">MySQL · ${esc(c.host)}:${esc(c.port)} / ${esc(c.database)}</p>
+        </div>
+      </div>
+      <div class="db-meta-row"><span class="k">Last tested</span><span>${new Date(c.lastTestedAt).toLocaleString()}</span></div>
+      <div class="db-meta-row"><span class="k">Write access</span><span class="pill pill-security" style="padding:2px 8px;"><svg class="icon" style="width:10px;height:10px"><use href="#i-lock"/></svg>Read-only</span></div>
+      <button class="btn btn-secondary btn-sm" style="width:100%;justify-content:center;margin-top:14px;" onclick="viewRealSchema('${c.id}')">View schema<svg class="icon"><use href="#i-chev-right"/></svg></button>
+    </div>`;
+  }).join('');
+}
+
+function viewRealSchema(id){
+  showScreen('databases');
+  loadDbView(id);
+}
+
+function viewDemoSchema(){
+  showScreen('databases');
+  loadDbView('__demo__');
+}
+
+let dbRealSchema = [];
+let dbRealSensitive = [];
+let dbRealConnId = null;
+
+async function loadDbView(id){
+  const demoView = document.getElementById('dbDemoView');
+  const realView = document.getElementById('dbRealView');
+  const errBox = document.getElementById('dbRealError');
+  const sub = document.getElementById('dbSourcePageSub');
+  const title = document.getElementById('dbSourceTitle');
+  errBox.innerHTML = '';
+  if(id === '__demo__'){
+    title.textContent = 'Wealth Analytics DB';
+    demoView.style.display = '';
+    realView.style.display = 'none';
+    sub.textContent = 'Owner: Data Platform Team · Last updated 2 hours ago · 12 tables · illustrative example, not backed by a real database';
+    return;
+  }
+  demoView.style.display = 'none';
+  realView.style.display = '';
+  dbRealConnId = id;
+  const conn = dsConnections.find(function(c){ return c.id === id; });
+  title.textContent = conn ? conn.name : 'Database';
+  sub.textContent = conn ? `MySQL · ${conn.host}:${conn.port} / ${conn.database} · live schema` : 'Live schema';
+  document.getElementById('dbRealTblList').innerHTML = '<p class="hint" style="padding:8px;">Loading…</p>';
+  document.getElementById('dbRealDetail').innerHTML = '';
+  try{
+    const data = await apiFetch('/api/connections/' + id + '/schema');
+    dbRealSchema = data.tables;
+    try{ dbRealSensitive = await apiFetch('/api/sensitivity?connectionId=' + id); }catch(e){ dbRealSensitive = []; }
+    if(!dbRealSchema.length){
+      document.getElementById('dbRealTblList').innerHTML = '<p class="hint" style="padding:8px;">This database has no tables.</p>';
+      return;
+    }
+    document.getElementById('dbRealTblList').innerHTML = dbRealSchema.map(function(t, i){
+      return `<div class="tbl-list-item ${i===0?'active':''}" onclick="showRealTable(${i}, this)"><svg class="icon"><use href="#i-table"/></svg>${esc(t.name)}</div>`;
+    }).join('');
+    showRealTable(0, document.querySelector('#dbRealTblList .tbl-list-item'));
+  }catch(e){
+    errBox.innerHTML = '<div class="warn-banner" style="background:var(--critical-wash);color:var(--critical-text);"><svg class="icon"><use href="#i-alert-tri"/></svg>' + esc(e.message) + '</div>';
+    document.getElementById('dbRealTblList').innerHTML = '';
+  }
+}
+
+let dbRealTableIdx = 0;
+
+function showRealTable(i, el){
+  dbRealTableIdx = i;
+  document.querySelectorAll('#dbRealTblList .tbl-list-item').forEach(function(x){ x.classList.remove('active'); });
+  if(el) el.classList.add('active');
+  const t = dbRealSchema[i];
+  const rows = t.columns.map(function(c){
+    const sensEntry = dbRealSensitive.find(function(s){ return s.table === t.name && s.column === c.name; });
+    const notes = c.key === 'PRI'
+      ? '<span class="pill pill-neutral">Primary key</span>'
+      : (c.nullable ? '<span class="pill pill-neutral">Nullable</span>' : '<span class="pill pill-neutral">Not null</span>');
+    const sensCell = sensEntry
+      ? `<span class="col-restricted"><svg class="icon" style="width:12px;height:12px"><use href="#i-lock"/></svg>Restricted</span> <button class="icon-btn tooltip" data-tip="Unmark" onclick="toggleColumnSensitive('${t.name}', '${esc(c.name)}', '${sensEntry.id}')"><svg class="icon" style="width:13px;height:13px"><use href="#i-x"/></svg></button>`
+      : `<button class="icon-btn tooltip" data-tip="Mark as sensitive" onclick="toggleColumnSensitive('${t.name}', '${esc(c.name)}', null)"><svg class="icon" style="width:13px;height:13px;color:var(--ink-muted)"><use href="#i-lock"/></svg></button>`;
+    return `<tr><td class="mono">${esc(c.name)}</td><td class="mono" style="color:var(--ink-muted)">${esc(c.type)}</td><td>${notes}</td><td>${sensCell}</td></tr>`;
+  }).join('');
+  document.getElementById('dbRealDetail').innerHTML = `
+    <div class="card-title" style="margin-bottom:4px;"><svg class="icon"><use href="#i-table"/></svg><span class="mono">${esc(t.name)}</span></div>
+    <p style="font-size:12.5px;color:var(--ink-muted);margin-bottom:14px;">${t.rowEstimate != null ? Number(t.rowEstimate).toLocaleString() + ' rows (estimate, from INFORMATION_SCHEMA)' : ''} Mark a column sensitive to block DataPilot from ever querying it.</p>
+    <div class="table-wrap"><table><thead><tr><th>Column</th><th>Type</th><th>Notes</th><th>Sensitivity</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+async function toggleColumnSensitive(table, column, existingId){
+  try{
+    if(existingId){
+      await apiFetch('/api/sensitivity/' + existingId, {method:'DELETE'});
+    }else{
+      await apiFetch('/api/sensitivity', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({connectionId: dbRealConnId, table: table, column: column})});
+    }
+    dbRealSensitive = await apiFetch('/api/sensitivity?connectionId=' + dbRealConnId);
+    showRealTable(dbRealTableIdx, document.querySelector('#dbRealTblList .tbl-list-item.active'));
+  }catch(e){ alert(e.message); }
+}
+
+function filterGlossary(){
+  var q = document.getElementById('glossSearch').value.toLowerCase();
+  document.querySelectorAll('.gloss-item').forEach(function(card){
+    card.style.display = card.textContent.toLowerCase().indexOf(q) > -1 ? '' : 'none';
+  });
+}
+
+// ============================= NEW QUERY — REAL MODE =============================
+// When a real data source is selected above, the Ask/Clarify/SQL/Results steps
+// call the actual backend (Claude + your database) instead of the scripted demo.
+// "Understand" and "Optimize" are skipped in real mode — the backend goes
+// straight from a question to either a clarifying question or runnable SQL.
+let activeRealConnectionId = null;
+let realBaseQuestion = '';
+let realClarifyLog = [];
+let lastRealClarify = null;
+
+function onSourceModeChange(){
+  const v = document.getElementById('sourceModeSelect').value;
+  activeRealConnectionId = v === '__demo__' ? null : v;
+  const note = document.getElementById('sourceModeNote');
+  const conn = dsConnections.find(function(c){ return c.id === activeRealConnectionId; });
+  if(conn && conn.restricted){
+    note.innerHTML = '<span style="color:var(--critical-text);font-weight:600;">Restricted — you don\'t have permission to query this source. Lift the restriction in Settings &gt; Data Sources.</span>';
+  }else{
+    note.textContent = conn ? `Live — questions run against ${conn.database} on ${conn.host}.` : '';
+  }
+  updateAskSuggestions();
+}
+
+function useSuggestion(el){
+  const ta = document.querySelector('.ask-textarea');
+  ta.value = el.textContent.trim();
+  ta.focus();
+}
+
+const DEMO_SUGGEST_HTML = `
+    <div class="chip" onclick="useSuggestion(this)">Show monthly revenue for the last 12 months</div>
+    <div class="chip" onclick="useSuggestion(this)">Which distributors had the highest AUM growth?</div>
+    <div class="chip" onclick="useSuggestion(this)">Compare new customers across regions</div>
+    <div class="chip" onclick="useSuggestion(this)">Show failed transactions this week</div>`;
+const DEMO_RECENT_HTML = `
+    <span style="font-size:11.5px;color:var(--ink-muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em;">Pick up where you left off</span>
+    <span class="recent-item" onclick="useSuggestion(this)"><svg class="icon" style="width:13px;height:13px"><use href="#i-clock"/></svg>Distributor performance in Q1</span>
+    <span class="recent-item" onclick="useSuggestion(this)"><svg class="icon" style="width:13px;height:13px"><use href="#i-clock"/></svg>Active investors by region this year</span>`;
+
+async function updateAskSuggestions(){
+  const label = document.getElementById('suggestLabel');
+  const row = document.getElementById('suggestRow');
+  const recentRow = document.getElementById('recentRow');
+
+  if(!activeRealConnectionId){
+    label.textContent = 'Try asking';
+    row.innerHTML = DEMO_SUGGEST_HTML;
+    recentRow.style.display = '';
+    recentRow.innerHTML = DEMO_RECENT_HTML;
+    return;
+  }
+
+  const conn = dsConnections.find(function(c){ return c.id === activeRealConnectionId; });
+  label.textContent = `Try asking · ${conn ? conn.database : 'this database'}`;
+  row.innerHTML = '<p class="hint">Loading suggestions…</p>';
+  recentRow.style.display = 'none';
+
+  let examples = [];
+  try{
+    const glossary = await apiFetch('/api/glossary?connectionId=' + activeRealConnectionId);
+    examples = glossary.map(function(g){ return g.exampleQuestion; }).filter(Boolean);
+  }catch(e){ /* fall through to schema-based suggestions */ }
+
+  if(examples.length < 4){
+    try{
+      const schemaData = await apiFetch('/api/connections/' + activeRealConnectionId + '/schema');
+      const tableNames = schemaData.tables.map(function(t){ return t.name; });
+      for(const name of tableNames){
+        if(examples.length >= 4) break;
+        const q = `How many ${name.replace(/_/g, ' ')} are there?`;
+        if(!examples.includes(q)) examples.push(q);
+      }
+    }catch(e){ /* ignore — use whatever we have */ }
+  }
+
+  row.innerHTML = examples.length
+    ? examples.slice(0,4).map(function(q){ return `<div class="chip" onclick="useSuggestion(this)">${esc(q)}</div>`; }).join('')
+    : '<p class="hint">No suggestions available — just type a question below.</p>';
+
+  try{
+    const history = (await apiFetch('/api/history')).filter(function(h){ return h.connectionId === activeRealConnectionId && h.question; });
+    const recentQuestions = [...new Set(history.map(function(h){ return h.question.split('\n\n')[0]; }))].slice(0,2);
+    if(recentQuestions.length){
+      recentRow.style.display = '';
+      recentRow.innerHTML = '<span style="font-size:11.5px;color:var(--ink-muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em;">Pick up where you left off</span>' +
+        recentQuestions.map(function(q){ return `<span class="recent-item" onclick="useSuggestion(this)"><svg class="icon" style="width:13px;height:13px"><use href="#i-clock"/></svg>${esc(q)}</span>`; }).join('');
+    }
+  }catch(e){ /* no history yet — leave hidden */ }
+}
+
+function setFlowMode(isReal){
+  document.getElementById('clarifyDemoContent').style.display = isReal ? 'none' : '';
+  document.getElementById('clarifyRealContent').style.display = isReal ? '' : 'none';
+  document.getElementById('sqlDemoContent').style.display = isReal ? 'none' : '';
+  document.getElementById('sqlRealContent').style.display = isReal ? '' : 'none';
+  document.getElementById('resultsDemoContent').style.display = isReal ? 'none' : '';
+  document.getElementById('resultsRealContent').style.display = isReal ? '' : 'none';
+}
+
+function resetAskFlow(){
+  document.querySelector('.ask-textarea').value = '';
+  realBaseQuestion = '';
+  realClarifyLog = [];
+  lastRealClarify = null;
+  document.getElementById('clarifyRealContent').innerHTML = '';
+  document.getElementById('sqlRealContent').innerHTML = '';
+  document.getElementById('resultsRealContent').innerHTML = '';
+  setFlowMode(!!activeRealConnectionId);
+}
+
+function goToAskStep(){
+  resetAskFlow();
+  setStep('ask');
+}
+
+function startNewQuery(){
+  showScreen('newquery');
+  goToAskStep();
+}
+
+function submitAsk(){
+  const q = document.querySelector('.ask-textarea').value.trim();
+  if(!q) return;
+  setFlowMode(!!activeRealConnectionId);
+  setStep('clarify');
+  if(activeRealConnectionId){
+    realBaseQuestion = q;
+    realClarifyLog = [];
+    document.getElementById('clarifyRealContent').innerHTML = '<div class="msg-user">' + esc(q) + '</div>';
+    realAskStep();
+  }
+}
+
+function buildRealQuestion(){
+  let q = realBaseQuestion;
+  if(realClarifyLog.length) q += '\n\n' + realClarifyLog.join('\n');
+  return q;
+}
+
+async function realAskStep(){
+  const box = document.getElementById('clarifyRealContent');
+  const thinkId = 'think_' + Date.now();
+  box.insertAdjacentHTML('beforeend', `<div class="ai-card" id="${thinkId}"><div class="ai-card-head"><span class="badge-ai"><svg class="icon" style="width:11px;height:11px;stroke:var(--ai-ink-on)"><use href="#i-sparkles"/></svg>DataPilot AI</span></div><div class="ai-q">Thinking…</div></div>`);
+  try{
+    const data = await apiFetch('/api/query/ask', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({connectionId: activeRealConnectionId, question: buildRealQuestion()})});
+    document.getElementById(thinkId).remove();
+    if(data.type === 'clarify') renderRealClarify(data);
+    else { renderRealSql(data); setStep('sql'); }
+  }catch(e){
+    document.getElementById(thinkId).remove();
+    box.insertAdjacentHTML('beforeend', '<div class="warn-banner" style="background:var(--critical-wash);color:var(--critical-text);"><svg class="icon"><use href="#i-alert-tri"/></svg>' + esc(e.message) + '</div>');
+  }
+}
+
+function renderRealClarify(data){
+  lastRealClarify = data;
+  const box = document.getElementById('clarifyRealContent');
+  const opts = data.options.map(function(o, i){ return `<div class="opt" onclick="pickRealOption(${i})">${esc(o)}</div>`; }).join('');
+  box.insertAdjacentHTML('beforeend', `<div class="ai-card"><div class="ai-card-head"><span class="badge-ai"><svg class="icon" style="width:11px;height:11px;stroke:var(--ai-ink-on)"><use href="#i-sparkles"/></svg>DataPilot AI</span></div><div class="ai-q">${esc(data.question)}</div><div class="opt-grid">${opts}</div></div>`);
+}
+
+function pickRealOption(i){
+  const opt = lastRealClarify.options[i];
+  realClarifyLog.push(lastRealClarify.question + ' -> ' + opt);
+  document.getElementById('clarifyRealContent').insertAdjacentHTML('beforeend', '<div class="msg-user">' + esc(opt) + '</div>');
+  realAskStep();
+}
+
+function renderRealSql(data){
+  document.getElementById('sqlRealContent').innerHTML = `
+    <div class="sql-grid">
+      <div class="code-panel">
+        <div class="code-toolbar">
+          <span class="code-dot" style="background:#e6564d"></span><span class="code-dot" style="background:#e6ac35"></span><span class="code-dot" style="background:#3cae4e"></span>
+          <span style="margin-left:8px;font-size:12px;color:var(--ink-muted);font-weight:600;">generated_query.sql · live</span>
+        </div>
+        <div class="code-body mono" id="realSqlEditor" contenteditable="true" style="white-space:pre-wrap;">${esc(data.sql)}</div>
+      </div>
+      <div class="card card-pad">
+        <div class="card-title"><svg class="icon"><use href="#i-sparkles"/></svg>What this returns</div>
+        <p style="font-size:13px;color:var(--ink-secondary);line-height:1.6;">${esc(data.explanation)}</p>
+        <hr class="divider">
+        <div class="check-row"><svg class="icon"><use href="#i-check-circle"/></svg>Read-only enforced by backend</div>
+        <div id="realSqlErr"></div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:14px;" onclick="runRealQuery()"><svg class="icon" style="stroke:var(--accent-ink-on)"><use href="#i-play"/></svg>Run query</button>
+      </div>
+    </div>`;
+}
+
+async function runRealQuery(){
+  const sql = document.getElementById('realSqlEditor').innerText;
+  const errBox = document.getElementById('realSqlErr');
+  errBox.innerHTML = '';
+  setStep('results');
+  const box = document.getElementById('resultsRealContent');
+  box.innerHTML = '<p style="padding:30px 4px;color:var(--ink-muted);">Running query…</p>';
+  try{
+    const data = await apiFetch('/api/query/run', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({connectionId: activeRealConnectionId, sql: sql, question: buildRealQuestion()})});
+    renderRealResults(data, sql);
+  }catch(e){
+    box.innerHTML = '<div class="warn-banner" style="background:var(--critical-wash);color:var(--critical-text);"><svg class="icon"><use href="#i-alert-tri"/></svg>' + esc(e.message) + '</div>';
+  }
+}
+
+function renderRealResults(data, sql){
+  const box = document.getElementById('resultsRealContent');
+  const finalSql = data.repaired ? data.repaired.to : sql;
+  const head = data.columns.map(function(c){ return `<th>${esc(c)}</th>`; }).join('');
+  const rows = data.rows.map(function(r){
+    return '<tr>' + data.columns.map(function(c){ return `<td>${esc(r[c])}</td>`; }).join('') + '</tr>';
+  }).join('');
+  const repairNotice = data.repaired ? `
+    <div class="warn-banner" style="align-items:flex-start;">
+      <svg class="icon" style="flex:none;margin-top:2px;"><use href="#i-refresh"/></svg>
+      <div>The first query DataPilot wrote failed (<span class="mono">${esc(data.repaired.reason)}</span>) — it was automatically corrected and re-run. See the SQL tab for what actually ran.</div>
+    </div>` : '';
+  box.innerHTML = `
+    ${repairNotice}
+    <div class="meta-strip">
+      <span class="pill pill-success"><span class="dot"></span>Completed${data.repaired ? ' · auto-corrected' : ''}</span>
+      <div class="meta-sep"></div>
+      <div class="meta-item"><span class="meta-k">Execution time</span><span class="meta-v tabular">${data.ms}ms</span></div>
+      <div class="meta-item"><span class="meta-k">Rows returned</span><span class="meta-v tabular">${data.rows.length}</span></div>
+      ${data.historyId ? `<button class="btn btn-secondary btn-sm" style="margin-left:auto;" id="saveBtn_${data.historyId}" onclick="toggleSavedQuery('${data.historyId}', this)"><svg class="icon"><use href="#i-bookmark"/></svg>Save query</button>` : ''}
+    </div>
+    <div class="tabs" id="realResultTabs">
+      <button class="tab active" data-rrtab="table" onclick="setResultTabReal('table')"><svg class="icon"><use href="#i-table"/></svg>Table</button>
+      <button class="tab" data-rrtab="sql" onclick="setResultTabReal('sql')"><svg class="icon"><use href="#i-database"/></svg>SQL</button>
+      <button class="tab" data-rrtab="explain" onclick="setResultTabReal('explain')"><svg class="icon"><use href="#i-sparkles"/></svg>Explanation</button>
+    </div>
+    <div class="rrtab" data-rrtab-panel="table">
+      <div class="table-wrap card">
+        <table><thead><tr>${head}</tr></thead><tbody>${rows || '<tr><td style="padding:20px;color:var(--ink-muted);">No rows returned.</td></tr>'}</tbody></table>
+      </div>
+    </div>
+    <div class="rrtab" data-rrtab-panel="sql" style="display:none;">
+      <div class="code-panel"><div class="code-body mono" style="white-space:pre-wrap;">${esc(finalSql)}</div></div>
+    </div>
+    <div class="rrtab" data-rrtab-panel="explain" style="display:none;">
+      <div class="explain-card">
+        <div class="ai-card-head"><span class="badge-ai"><svg class="icon" style="width:11px;height:11px;stroke:var(--ai-ink-on)"><use href="#i-sparkles"/></svg>AI Explanation</span></div>
+        <p style="font-size:14px;line-height:1.6;">${esc(data.explanation || 'No explanation available.')}</p>
+      </div>
+    </div>`;
+}
+
+function setResultTabReal(name){
+  document.querySelectorAll('#realResultTabs .tab').forEach(function(t){ t.classList.toggle('active', t.dataset.rrtab === name); });
+  document.querySelectorAll('.rrtab').forEach(function(t){ t.style.display = t.dataset.rrtabPanel === name ? '' : 'none'; });
+}
+
+async function toggleSavedQuery(id, btn){
+  const orig = btn.innerHTML;
+  btn.disabled = true;
+  try{
+    const updated = await apiFetch('/api/history/' + id + '/save', {method:'POST'});
+    setSaveBtnState(btn, updated.saved);
+  }catch(e){
+    btn.innerHTML = orig;
+    alert(e.message);
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+function setSaveBtnState(btn, saved){
+  btn.className = saved ? 'btn btn-ai btn-sm' : 'btn btn-secondary btn-sm';
+  btn.style.marginLeft = 'auto';
+  btn.innerHTML = saved
+    ? '<svg class="icon" style="stroke:var(--ai-ink-on)"><use href="#i-bookmark"/></svg>Saved'
+    : '<svg class="icon"><use href="#i-bookmark"/></svg>Save query';
+}
+
+loadRealConnections();
+</script>

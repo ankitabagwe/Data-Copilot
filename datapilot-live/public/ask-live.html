@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataPilot AI — Live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f5f6f9; --surface:#fff; --surface-sunken:#eef0f4; --border:rgba(17,24,39,.10); --border-strong:rgba(17,24,39,.18);
+  --ink:#12141a; --ink-secondary:#565c68; --ink-muted:#8b90a0;
+  --accent:#2955c9; --accent-wash:#eaf0fd; --ai:#6e56cf; --ai-wash:#f2effc;
+  --success:#0ca30c; --success-text:#046b04; --success-wash:#e6f7e3;
+  --critical:#d03b3b; --critical-text:#b32828; --critical-wash:#fbeaea;
+  --radius:10px; --shadow:0 4px 16px rgba(16,24,40,.08);
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:14px;line-height:1.5;}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;}
+header{display:flex;align-items:center;gap:16px;padding:14px 24px;background:var(--ink);color:#fff;}
+header .brand{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;}
+header .brand small{font-weight:500;color:#9aa1b5;font-size:11px;text-transform:uppercase;letter-spacing:.06em;}
+header select{margin-left:auto;background:#1e212b;color:#fff;border:1px solid #333749;border-radius:8px;padding:7px 10px;font-size:13px;}
+header a.back{color:#9aa1b5;font-size:12.5px;text-decoration:none;}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;}
+nav{display:flex;gap:4px;padding:0 24px;background:var(--surface);border-bottom:1px solid var(--border);}
+nav button{background:none;border:none;padding:12px 16px;font-size:13.5px;font-weight:600;color:var(--ink-muted);cursor:pointer;border-bottom:2px solid transparent;}
+nav button.active{color:var(--accent);border-bottom-color:var(--accent);}
+main{max-width:980px;margin:0 auto;padding:28px 24px 80px;}
+.view{display:none;}
+.view.active{display:block;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:16px;}
+h1{font-size:20px;margin:0 0 4px;}
+h2{font-size:15px;margin:0 0 12px;}
+p.sub{color:var(--ink-secondary);margin:0 0 20px;font-size:13.3px;}
+label{display:block;font-size:11.5px;font-weight:600;color:var(--ink-secondary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px;}
+input,textarea,select{width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-sunken);color:var(--ink);font-family:inherit;font-size:13px;}
+.row{margin-bottom:13px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+button.btn{display:inline-flex;align-items:center;gap:7px;border:none;border-radius:8px;padding:9px 15px;font-size:13px;font-weight:600;cursor:pointer;}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-secondary{background:var(--surface-sunken);color:var(--ink);border:1px solid var(--border-strong);}
+.btn-ai{background:var(--ai);color:#fff;}
+button.btn:disabled{opacity:.5;cursor:not-allowed;}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:20px;font-size:11.5px;font-weight:600;}
+.pill-success{background:var(--success-wash);color:var(--success-text);}
+.pill-critical{background:var(--critical-wash);color:var(--critical-text);}
+.conn-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;margin-top:8px;}
+.conn-item .meta{flex:1;}
+.conn-item .name{font-weight:600;font-size:13.3px;}
+.conn-item .detail{font-size:11.8px;color:var(--ink-muted);}
+.msg{margin-bottom:16px;}
+.msg-user{background:var(--accent);color:#fff;padding:10px 14px;border-radius:12px 12px 3px 12px;display:inline-block;max-width:80%;}
+.msg-ai{background:var(--ai-wash);border:1px solid rgba(110,86,207,.25);border-radius:12px 12px 12px 3px;padding:14px 16px;}
+.opt-btn{display:inline-flex;margin:4px 6px 0 0;padding:7px 13px;border-radius:8px;border:1.5px solid var(--border-strong);background:#fff;font-size:12.8px;font-weight:500;cursor:pointer;}
+.opt-btn:hover{border-color:var(--ai);}
+code.sql{display:block;white-space:pre-wrap;background:#12151c;color:#e7e8ee;padding:14px 16px;border-radius:8px;font-size:12.6px;line-height:1.7;}
+table{width:100%;border-collapse:collapse;font-size:12.8px;margin-top:10px;}
+th,td{padding:7px 10px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap;}
+th{color:var(--ink-muted);font-size:10.8px;text-transform:uppercase;background:var(--surface-sunken);}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;}
+.schema-grid{display:grid;grid-template-columns:200px 1fr;gap:16px;}
+.tbl-item{padding:8px 10px;border-radius:7px;cursor:pointer;font-size:13px;font-family:"IBM Plex Mono",monospace;}
+.tbl-item:hover{background:var(--surface-sunken);}
+.tbl-item.active{background:var(--accent-wash);color:var(--accent);font-weight:600;}
+.hint{font-size:12px;color:var(--ink-muted);margin-top:4px;}
+.err{background:var(--critical-wash);color:var(--critical-text);padding:10px 14px;border-radius:8px;font-size:12.8px;font-weight:600;margin-bottom:14px;}
+.empty{color:var(--ink-muted);font-size:13px;padding:30px 0;text-align:center;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><span>DataPilot AI</span><small>Live</small></div>
+  <a class="back" href="/">&larr; Main app</a>
+  <select id="connSelect" onchange="onSelectConnection()"><option value="">No data source connected</option></select>
+  <span id="connDot" class="dot" style="background:#565c68"></span>
+</header>
+
+<nav>
+  <button class="active" data-view="connect" onclick="setView('connect')">Connect</button>
+  <button data-view="schema" onclick="setView('schema')">Schema</button>
+  <button data-view="ask" onclick="setView('ask')">Ask</button>
+</nav>
+
+<main>
+
+  <!-- ===== CONNECT ===== -->
+  <section class="view active" id="view-connect">
+    <div class="card">
+      <h1>Connect a data source</h1>
+      <p class="sub">Real connection — this talks to an actual MySQL database via a local backend. Only MySQL is wired up right now.</p>
+      <div id="connectErr"></div>
+      <div class="row"><label>Connection name</label><input id="f-name" placeholder="e.g. Local demo DB"></div>
+      <div class="grid2">
+        <div class="row"><label>Host</label><input id="f-host" class="mono" value="127.0.0.1"></div>
+        <div class="row"><label>Port</label><input id="f-port" class="mono" value="3306"></div>
+      </div>
+      <div class="grid2">
+        <div class="row"><label>User</label><input id="f-user" class="mono" value="root"></div>
+        <div class="row"><label>Password</label><input id="f-pass" type="password" class="mono"></div>
+      </div>
+      <div class="row"><label>Database name</label><input id="f-db" class="mono" placeholder="e.g. retailmart_demo"></div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-secondary" onclick="testConn()">Test connection</button>
+        <button class="btn btn-primary" onclick="saveConn()">Connect &amp; save</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Saved connections</h2>
+      <div id="connList"><p class="empty">No connections yet.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== SCHEMA ===== -->
+  <section class="view" id="view-schema">
+    <div class="card">
+      <h1>Schema</h1>
+      <p class="sub">Live table and column list, read directly from <code class="mono">INFORMATION_SCHEMA</code> on the selected connection.</p>
+      <div id="schemaBody"><p class="empty">Select a data source above.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== ASK ===== -->
+  <section class="view" id="view-ask">
+    <div class="card">
+      <h1>Ask a question</h1>
+      <p class="sub">Claude reads the live schema, asks for clarification if needed, and writes a real SQL SELECT — which you can then run against the database.</p>
+      <div class="row"><textarea id="askInput" rows="2" placeholder="e.g. Show total sales by region"></textarea></div>
+      <button class="btn btn-ai" id="askBtn" onclick="startAsk()">Ask DataPilot</button>
+    </div>
+    <div id="conversation"></div>
+  </section>
+
+</main>
+
+<script>
+let connections = [];
+let activeId = "";
+let schemaCache = null;
+let baseQuestion = "";
+let clarifyLog = [];
+
+function setView(name){
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
+  if(name === "schema") loadSchema();
+}
+
+async function api(path, opts){
+  const res = await fetch(path, opts);
+  const data = await res.json().catch(() => ({}));
+  if(!res.ok) throw new Error(data.error || "Request failed.");
+  return data;
+}
+
+function currentForm(){
+  return {
+    name: document.getElementById("f-name").value || "Untitled connection",
+    type: "mysql",
+    host: document.getElementById("f-host").value,
+    port: document.getElementById("f-port").value,
+    user: document.getElementById("f-user").value,
+    password: document.getElementById("f-pass").value,
+    database: document.getElementById("f-db").value,
+  };
+}
+
+function validateForm(form){
+  document.getElementById("f-db").style.borderColor = "";
+  if(!form.host.trim()) return "Host is required.";
+  if(!form.database.trim()){
+    document.getElementById("f-db").style.borderColor = "var(--critical)";
+    return "Database name is required — this is the actual database on the server, not the connection name above.";
+  }
+  return null;
+}
+
+async function testConn(){
+  const errBox = document.getElementById("connectErr");
+  errBox.innerHTML = "";
+  const form = currentForm();
+  const err = validateForm(form);
+  if(err){ errBox.innerHTML = '<div class="err">'+ escapeHtml(err) +'</div>'; return; }
+  try{
+    await api("/api/connections/test", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(form)});
+    errBox.innerHTML = '<div class="pill pill-success" style="margin-bottom:14px;">Connection successful</div>';
+  }catch(e){
+    errBox.innerHTML = '<div class="err">'+ escapeHtml(e.message) +'</div>';
+  }
+}
+
+async function saveConn(){
+  const errBox = document.getElementById("connectErr");
+  errBox.innerHTML = "";
+  const form = currentForm();
+  const err = validateForm(form);
+  if(err){ errBox.innerHTML = '<div class="err">'+ escapeHtml(err) +'</div>'; return; }
+  try{
+    const saved = await api("/api/connections", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(form)});
+    await refreshConnections();
+    activeId = saved.id;
+    document.getElementById("connSelect").value = activeId;
+    onSelectConnection();
+  }catch(e){
+    errBox.innerHTML = '<div class="err">'+ escapeHtml(e.message) +'</div>';
+  }
+}
+
+async function deleteConn(id){
+  await api("/api/connections/" + id, {method:"DELETE"});
+  if(activeId === id){ activeId = ""; schemaCache = null; }
+  await refreshConnections();
+}
+
+async function refreshConnections(){
+  connections = await api("/api/connections");
+  const sel = document.getElementById("connSelect");
+  sel.innerHTML = '<option value="">No data source connected</option>' +
+    connections.map(c => `<option value="${c.id}">${escapeHtml(c.name)} (${escapeHtml(c.database)})</option>`).join("");
+  sel.value = activeId;
+
+  const list = document.getElementById("connList");
+  list.innerHTML = connections.length ? connections.map(c => `
+    <div class="conn-item">
+      <span class="dot" style="background:${c.lastStatus === 'connected' ? 'var(--success)' : 'var(--critical)'}"></span>
+      <div class="meta">
+        <div class="name">${escapeHtml(c.name)}</div>
+        <div class="detail mono">${escapeHtml(c.host)}:${escapeHtml(String(c.port))} / ${escapeHtml(c.database)}</div>
+      </div>
+      <button class="btn btn-secondary" onclick="deleteConn('${c.id}')">Remove</button>
+    </div>`).join("") : '<p class="empty">No connections yet.</p>';
+}
+
+function onSelectConnection(){
+  activeId = document.getElementById("connSelect").value;
+  schemaCache = null;
+  const dot = document.getElementById("connDot");
+  const c = connections.find(x => x.id === activeId);
+  dot.style.background = c ? (c.lastStatus === "connected" ? "var(--success)" : "var(--critical)") : "#565c68";
+}
+
+async function loadSchema(){
+  const body = document.getElementById("schemaBody");
+  if(!activeId){ body.innerHTML = '<p class="empty">Select a data source above.</p>'; return; }
+  body.innerHTML = '<p class="empty">Loading schema…</p>';
+  try{
+    if(!schemaCache) schemaCache = (await api("/api/connections/" + activeId + "/schema")).tables;
+    if(!schemaCache.length){ body.innerHTML = '<p class="empty">This database has no tables.</p>'; return; }
+    body.innerHTML = `
+      <div class="schema-grid">
+        <div id="tblList"></div>
+        <div id="tblDetail"></div>
+      </div>`;
+    const tblList = document.getElementById("tblList");
+    tblList.innerHTML = schemaCache.map((t,i) => `<div class="tbl-item ${i===0?'active':''}" onclick="showTable(${i}, this)">${escapeHtml(t.name)}</div>`).join("");
+    showTable(0, tblList.querySelector(".tbl-item"));
+  }catch(e){
+    body.innerHTML = '<div class="err">'+ escapeHtml(e.message) +'</div>';
+  }
+}
+
+function showTable(i, el){
+  document.querySelectorAll("#tblList .tbl-item").forEach(x => x.classList.remove("active"));
+  if(el) el.classList.add("active");
+  const t = schemaCache[i];
+  const rows = t.columns.map(c => `<tr><td class="mono">${escapeHtml(c.name)}</td><td class="mono">${escapeHtml(c.type)}</td><td>${c.key === "PRI" ? "Primary key" : c.nullable ? "Nullable" : ""}</td></tr>`).join("");
+  document.getElementById("tblDetail").innerHTML = `
+    <h2 class="mono">${escapeHtml(t.name)}</h2>
+    <p class="hint">${t.rowEstimate != null ? t.rowEstimate.toLocaleString() + " rows (estimate)" : ""}</p>
+    <div class="table-wrap"><table><thead><tr><th>Column</th><th>Type</th><th>Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function escapeHtml(s){
+  return String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+}
+
+// ---- Ask flow ----
+
+function buildFullQuestion(){
+  let q = baseQuestion;
+  if(clarifyLog.length) q += "\n\n" + clarifyLog.join("\n");
+  return q;
+}
+
+function appendMsg(html){
+  const conv = document.getElementById("conversation");
+  const div = document.createElement("div");
+  div.className = "msg";
+  div.innerHTML = html;
+  conv.appendChild(div);
+  return div;
+}
+
+async function startAsk(){
+  if(!activeId){ appendMsg('<div class="err">Select a data source in the Connect tab first.</div>'); return; }
+  const input = document.getElementById("askInput");
+  const q = input.value.trim();
+  if(!q) return;
+  document.getElementById("conversation").innerHTML = "";
+  baseQuestion = q; clarifyLog = [];
+  appendMsg('<div class="msg-user">'+ escapeHtml(q) +'</div>');
+  await askStep();
+}
+
+async function askStep(){
+  const btn = document.getElementById("askBtn");
+  btn.disabled = true;
+  const thinking = appendMsg('<div class="msg-ai">Thinking…</div>');
+  try{
+    const data = await api("/api/query/ask", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({connectionId: activeId, question: buildFullQuestion()})});
+    thinking.remove();
+    if(data.type === "clarify") renderClarify(data);
+    else renderSql(data);
+  }catch(e){
+    thinking.remove();
+    appendMsg('<div class="err">'+ escapeHtml(e.message) +'</div>');
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+function renderClarify(data){
+  const opts = data.options.map(o => `<button class="opt-btn" onclick="pickOption(${JSON.stringify(data.question)}, ${JSON.stringify(o)})">${escapeHtml(o)}</button>`).join("");
+  appendMsg(`<div class="msg-ai">
+    <div style="font-weight:600;margin-bottom:8px;">${escapeHtml(data.question)}</div>
+    <div>${opts}</div>
+  </div>`);
+}
+
+function pickOption(q, opt){
+  clarifyLog.push(q + " -> " + opt);
+  appendMsg('<div class="msg-user">'+ escapeHtml(opt) +'</div>');
+  askStep();
+}
+
+function renderSql(data){
+  const id = "sql_" + Math.random().toString(36).slice(2);
+  appendMsg(`<div class="msg-ai">
+    <div style="margin-bottom:10px;">${escapeHtml(data.explanation)}</div>
+    <code class="sql" id="${id}" contenteditable="true">${escapeHtml(data.sql)}</code>
+    <div style="margin-top:10px;"><button class="btn btn-primary" onclick="runSql('${id}')">Run query</button></div>
+    <div id="${id}_results"></div>
+  </div>`);
+}
+
+async function runSql(id){
+  const sql = document.getElementById(id).innerText;
+  const resultsBox = document.getElementById(id + "_results");
+  resultsBox.innerHTML = '<p class="hint">Running…</p>';
+  try{
+    const data = await api("/api/query/run", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({connectionId: activeId, sql, question: buildFullQuestion()})});
+    const head = data.columns.map(c => `<th>${escapeHtml(c)}</th>`).join("");
+    const body = data.rows.map(r => "<tr>" + data.columns.map(c => `<td>${escapeHtml(r[c])}</td>`).join("") + "</tr>").join("");
+    resultsBox.innerHTML = `
+      <p class="hint">${data.rows.length} rows · ${data.ms}ms</p>
+      <div class="table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>
+      ${data.explanation ? '<div style="margin-top:12px;">'+ escapeHtml(data.explanation) +'</div>' : ""}`;
+  }catch(e){
+    resultsBox.innerHTML = '<div class="err">'+ escapeHtml(e.message) +'</div>';
+  }
+}
+
+refreshConnections();
+</script>
+</body>
+</html>

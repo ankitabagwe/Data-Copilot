@@ -1,0 +1,401 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Query Understanding - DataPilot AI</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Google Fonts: Inter & JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#909097",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "on-secondary-fixed-variant": "#2f2ebe",
+                        "inverse-on-surface": "#263143",
+                        "inverse-surface": "#d8e3fb",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-secondary-container": "#b0b2ff",
+                        "tertiary": "#4edea3",
+                        "on-secondary-fixed": "#07006c",
+                        "outline-variant": "#45464d",
+                        "on-primary-container": "#798098",
+                        "surface-container": "#152031",
+                        "surface-container-high": "#1f2a3c",
+                        "primary-container": "#0f172a",
+                        "background": "#081425",
+                        "error": "#ffb4ab",
+                        "secondary-fixed": "#e1e0ff",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "surface-container-low": "#111c2d",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-bright": "#2f3a4c",
+                        "tertiary-fixed": "#6ffbbe",
+                        "secondary-fixed-dim": "#c0c1ff",
+                        "on-tertiary-fixed": "#002113",
+                        "inverse-primary": "#565e74",
+                        "surface-container-highest": "#2a3548",
+                        "on-surface-variant": "#c6c6cd",
+                        "surface-dim": "#081425",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-background": "#d8e3fb",
+                        "on-secondary": "#1000a9",
+                        "error-container": "#93000a",
+                        "surface-tint": "#bec6e0",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#dae2fd",
+                        "on-tertiary": "#003824",
+                        "surface-variant": "#2a3548",
+                        "on-tertiary-container": "#009365",
+                        "secondary-container": "#3131c0",
+                        "primary": "#bec6e0",
+                        "on-error": "#690005",
+                        "on-surface": "#d8e3fb",
+                        "tertiary-container": "#001c10",
+                        "secondary": "#c0c1ff",
+                        "surface-container-lowest": "#040e1f",
+                        "on-primary": "#283044",
+                        "surface": "#081425"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xs": "4px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "xl": "40px",
+                        "sidebar-width": "240px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "code-md": ["JetBrains Mono"],
+                        "label-caps": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "code-md": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .ai-gradient-text {
+            background: linear-gradient(135deg, #bec6e0 0%, #c0c1ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .ai-gradient-bg {
+            background: linear-gradient(135deg, #152031 0%, #1f2a3c 100%);
+        }
+        /* Custom scrollbar for dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #081425; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a3548; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #45464d; 
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface h-screen w-screen overflow-hidden flex font-body-md">
+<!-- SideNavBar -->
+<nav class="bg-surface-container dark:bg-surface-container text-primary dark:text-primary font-body-md text-body-md docked left-0 h-full w-sidebar-width border-r border-outline-variant flat no shadows flex flex-col h-screen fixed left-0 top-0 z-20">
+<!-- Header -->
+<div class="p-gutter border-b border-outline-variant flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[20px]">explore</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface text-[16px] leading-tight">DataPilot AI</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[11px]">Enterprise Workspace</p>
+</div>
+</div>
+<!-- CTA -->
+<div class="p-4">
+<button class="w-full bg-primary text-on-primary font-headline-sm text-headline-sm text-[13px] py-2 rounded-lg flex items-center justify-center gap-2 hover:bg-surface-tint transition-colors opacity-80 hover:opacity-100">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Analysis
+            </button>
+</div>
+<!-- Tabs -->
+<div class="flex-1 overflow-y-auto py-2">
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-gutter py-2 text-primary font-semibold border-r-2 border-primary bg-surface-container-high dark:bg-surface-container-high transition-colors opacity-80 hover:opacity-100" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+                New Query
+            </a>
+<!-- Inactive Tabs -->
+<a class="flex items-center gap-3 px-gutter py-2 text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">history</span>
+                History
+            </a>
+<a class="flex items-center gap-3 px-gutter py-2 text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+                Saved Queries
+            </a>
+<a class="flex items-center gap-3 px-gutter py-2 text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">explore</span>
+                Data Explorer
+            </a>
+<a class="flex items-center gap-3 px-gutter py-2 text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">database</span>
+                Databases
+            </a>
+<a class="flex items-center gap-3 px-gutter py-2 text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">dictionary</span>
+                Glossary
+            </a>
+<a class="flex items-center gap-3 px-gutter py-2 text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+                Analytics
+            </a>
+<a class="flex items-center gap-3 px-gutter py-2 text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+                Settings
+            </a>
+</div>
+<!-- Footer Profile -->
+<div class="border-t border-outline-variant p-gutter hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface text-[18px]">person</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<div class="font-body-md text-body-md text-on-surface font-medium truncate">Ankita Bagwe</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 truncate">
+<span class="material-symbols-outlined text-[12px] text-tertiary">verified_user</span>
+                        Product Manager
+                    </div>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-sidebar-width flex flex-col h-full overflow-hidden relative">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface text-primary dark:text-primary font-label-caps text-label-caps font-headline-sm text-headline-sm font-bold text-on-surface docked top-0 full-width border-b border-outline-variant flat no shadows flex justify-between items-center h-12 px-gutter w-full z-10">
+<div class="flex items-center gap-6 h-full">
+<!-- Search Bar Placeholder -->
+<div class="relative w-64 group">
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-[16px] text-on-surface-variant group-hover:text-primary transition-colors">search</span>
+<input class="w-full bg-surface-container border border-outline-variant rounded pl-8 pr-3 py-1 font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Search resources..." type="text">
+</div>
+<!-- Nav Links -->
+<nav class="flex h-full gap-6">
+<a class="flex items-center h-full text-on-surface-variant hover:text-on-surface transition-colors" href="#">Dev Environment</a>
+<a class="flex items-center h-full text-primary border-b-2 border-primary pb-1" href="#">Production</a>
+<a class="flex items-center h-full text-on-surface-variant hover:text-on-surface transition-colors" href="#">Staging</a>
+</nav>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 bg-surface-container-low px-2 py-1 rounded border border-outline-variant">
+<span class="material-symbols-outlined text-tertiary text-[14px]">shield</span>
+<span class="font-label-caps text-label-caps text-tertiary">Security Verified</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors scale-95 duration-100 flex items-center">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors scale-95 duration-100 flex items-center">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="w-7 h-7 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A macro photograph of a serene, glowing geometric sphere reflecting neon blue and indigo light against a pitch-black background, symbolizing an abstract user avatar in a modern minimalist UI style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4DQA3oY_tsvkhJM6JQ8E3yBYeyvprboGs619m88rxnZB5q6NilLHIu_6gKHIW7B1iFrrwfUsQSBuS8MUswm5lApjOWhUwW9IK2DhxC_QbBeTJU608zwDuGG81caIlkuUT2uZ9xFxVkbvNhj0nFkJdMis-OaTG0ajYnerXx2kJTNuiNp4xMPs9ayTQHCSGqV6PztK2JFEAu02ay1td6NExOXLTFEETlJ4TsnSlF5vpZgrsg2GFaS9CyA">
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 overflow-hidden flex flex-col p-lg lg:flex-row gap-lg bg-background">
+<!-- Left Column: Understanding Interpretation (Master) -->
+<div class="flex-1 flex flex-col overflow-y-auto pr-2 pb-12">
+<!-- Header Section -->
+<div class="mb-lg flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl ai-gradient-bg border border-outline-variant flex items-center justify-center shadow-[0_0_15px_rgba(190,198,224,0.1)]">
+<span class="material-symbols-outlined text-primary text-[24px]">psychology</span>
+</div>
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface mb-2">Understanding your request</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+                            The AI has parsed your natural language query into structured analytical parameters. Review the interpretation below. Click any parameter to modify its value before executing the analysis.
+                        </p>
+</div>
+</div>
+<!-- Parameters Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 mb-xl">
+<!-- Intent -->
+<div class="group bg-surface-container rounded-xl border border-outline-variant p-4 hover:border-primary hover:shadow-[0_0_0_2px_rgba(190,198,224,0.2)] transition-all cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-tertiary"></div>
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Intent</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant opacity-0 group-hover:opacity-100 group-hover:text-primary transition-all">edit</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">Distributor Ranking</div>
+</div>
+<!-- Metric -->
+<div class="group bg-surface-container rounded-xl border border-outline-variant p-4 hover:border-primary hover:shadow-[0_0_0_2px_rgba(190,198,224,0.2)] transition-all cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-secondary"></div>
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Metric</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant opacity-0 group-hover:opacity-100 group-hover:text-primary transition-all">edit</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">AUM Growth</div>
+</div>
+<!-- Filters -->
+<div class="group bg-surface-container rounded-xl border border-outline-variant p-4 hover:border-primary hover:shadow-[0_0_0_2px_rgba(190,198,224,0.2)] transition-all cursor-pointer relative overflow-hidden md:col-span-2 xl:col-span-1">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary-fixed-dim"></div>
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Filters</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant opacity-0 group-hover:opacity-100 group-hover:text-primary transition-all">edit</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="bg-surface-container-high px-2 py-1 rounded border border-outline-variant font-code-md text-code-md text-primary">Region</span>
+<span class="text-on-surface-variant font-code-md text-code-md">=</span>
+<span class="bg-surface-container-high px-2 py-1 rounded border border-outline-variant font-code-md text-code-md text-secondary">Maharashtra</span>
+</div>
+</div>
+<!-- Time Period -->
+<div class="group bg-surface-container rounded-xl border border-outline-variant p-4 hover:border-primary hover:shadow-[0_0_0_2px_rgba(190,198,224,0.2)] transition-all cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-outline"></div>
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Time Period</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant opacity-0 group-hover:opacity-100 group-hover:text-primary transition-all">edit</span>
+</div>
+<div class="flex items-center gap-2 font-headline-sm text-headline-sm text-on-surface">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">calendar_month</span>
+                            Q2 2026
+                        </div>
+</div>
+<!-- Sort -->
+<div class="group bg-surface-container rounded-xl border border-outline-variant p-4 hover:border-primary hover:shadow-[0_0_0_2px_rgba(190,198,224,0.2)] transition-all cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-outline"></div>
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Sort</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant opacity-0 group-hover:opacity-100 group-hover:text-primary transition-all">edit</span>
+</div>
+<div class="flex items-center gap-2 font-headline-sm text-headline-sm text-on-surface">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">arrow_downward</span>
+                            Descending
+                        </div>
+</div>
+<!-- Limit -->
+<div class="group bg-surface-container rounded-xl border border-outline-variant p-4 hover:border-primary hover:shadow-[0_0_0_2px_rgba(190,198,224,0.2)] transition-all cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-outline"></div>
+<div class="flex justify-between items-start mb-3">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Limit</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant opacity-0 group-hover:opacity-100 group-hover:text-primary transition-all">edit</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">10 Results</div>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="flex items-center gap-4 mt-auto">
+<button class="bg-primary text-on-primary px-6 py-3 rounded-lg font-headline-sm text-headline-sm text-[14px] hover:opacity-90 transition-opacity flex items-center gap-2 shadow-[0_4px_14px_rgba(190,198,224,0.15)]">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                        Looks correct
+                    </button>
+<button class="border border-outline-variant text-on-surface bg-surface px-6 py-3 rounded-lg font-headline-sm text-headline-sm text-[14px] hover:bg-surface-container-high transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+                        Edit interpretation
+                    </button>
+</div>
+</div>
+<!-- Right Column: Context/Data Sources (Detail) -->
+<div class="w-full lg:w-80 xl:w-96 flex-shrink-0">
+<div class="bg-surface-container-low rounded-xl border border-outline-variant flex flex-col h-[calc(100vh-100px)]">
+<!-- Panel Header -->
+<div class="p-6 border-b border-outline-variant flex justify-between items-center bg-surface-container/50 rounded-t-xl cursor-pointer hover:bg-surface-container transition-colors group">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">account_tree</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface text-[15px]">Data sources used</h3>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface transition-colors">expand_less</span>
+</div>
+<!-- Panel Content -->
+<div class="p-6 flex-1 overflow-y-auto">
+<!-- Database Info -->
+<div class="mb-8 p-4 bg-surface-container rounded-lg border border-outline-variant">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded bg-primary-container border border-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[18px]">database</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-[14px] text-on-surface">Wealth Analytics DB</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant ml-11">
+                                Primary enterprise data warehouse. Validated schema up to Q1 2026.
+                            </p>
+</div>
+<!-- Graph/Relationship Visualization -->
+<div>
+<h4 class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-6 tracking-widest">Entity Relationship Path</h4>
+<div class="relative pl-6 ml-2 border-l-2 border-outline-variant/30 space-y-8">
+<!-- Node 1 -->
+<div class="relative group">
+<div class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-surface border-2 border-primary group-hover:bg-primary transition-colors flex items-center justify-center">
+<div class="w-1.5 h-1.5 rounded-full bg-primary group-hover:bg-surface transition-colors"></div>
+</div>
+<div class="bg-surface-container px-3 py-2 rounded border border-outline-variant inline-block group-hover:border-primary transition-colors">
+<div class="font-code-md text-code-md text-on-surface">distributors</div>
+</div>
+<div class="text-[11px] text-on-surface-variant mt-1 font-body-sm">Source of ranking logic</div>
+</div>
+<!-- Node 2 -->
+<div class="relative group">
+<div class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-surface border-2 border-secondary group-hover:bg-secondary transition-colors flex items-center justify-center">
+<div class="w-1.5 h-1.5 rounded-full bg-secondary group-hover:bg-surface transition-colors"></div>
+</div>
+<div class="bg-surface-container px-3 py-2 rounded border border-outline-variant inline-block group-hover:border-secondary transition-colors">
+<div class="font-code-md text-code-md text-on-surface">investors</div>
+</div>
+<div class="text-[11px] text-on-surface-variant mt-1 font-body-sm">Intermediate mapping table</div>
+</div>
+<!-- Node 3 -->
+<div class="relative group">
+<div class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-surface border-2 border-tertiary group-hover:bg-tertiary transition-colors flex items-center justify-center">
+<div class="w-1.5 h-1.5 rounded-full bg-tertiary group-hover:bg-surface transition-colors"></div>
+</div>
+<div class="bg-surface-container px-3 py-2 rounded border border-outline-variant inline-block group-hover:border-tertiary transition-colors">
+<div class="font-code-md text-code-md text-on-surface">investments</div>
+</div>
+<div class="text-[11px] text-on-surface-variant mt-1 font-body-sm">AUM calculation source</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

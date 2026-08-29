@@ -1,0 +1,400 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Query History - DataPilot AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#909097",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "on-secondary-fixed-variant": "#2f2ebe",
+                        "inverse-on-surface": "#263143",
+                        "inverse-surface": "#d8e3fb",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-secondary-container": "#b0b2ff",
+                        "tertiary": "#4edea3",
+                        "on-secondary-fixed": "#07006c",
+                        "outline-variant": "#45464d",
+                        "on-primary-container": "#798098",
+                        "surface-container": "#152031",
+                        "surface-container-high": "#1f2a3c",
+                        "primary-container": "#0f172a",
+                        "background": "#081425",
+                        "error": "#ffb4ab",
+                        "secondary-fixed": "#e1e0ff",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "surface-container-low": "#111c2d",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-bright": "#2f3a4c",
+                        "tertiary-fixed": "#6ffbbe",
+                        "secondary-fixed-dim": "#c0c1ff",
+                        "on-tertiary-fixed": "#002113",
+                        "inverse-primary": "#565e74",
+                        "surface-container-highest": "#2a3548",
+                        "on-surface-variant": "#c6c6cd",
+                        "surface-dim": "#081425",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-background": "#d8e3fb",
+                        "on-secondary": "#1000a9",
+                        "error-container": "#93000a",
+                        "surface-tint": "#bec6e0",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#dae2fd",
+                        "on-tertiary": "#003824",
+                        "surface-variant": "#2a3548",
+                        "on-tertiary-container": "#009365",
+                        "secondary-container": "#3131c0",
+                        "primary": "#bec6e0",
+                        "on-error": "#690005",
+                        "on-surface": "#d8e3fb",
+                        "tertiary-container": "#001c10",
+                        "secondary": "#c0c1ff",
+                        "surface-container-lowest": "#040e1f",
+                        "on-primary": "#283044",
+                        "surface": "#081425"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xs": "4px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "xl": "40px",
+                        "sidebar-width": "240px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "code-md": ["JetBrains Mono"],
+                        "label-caps": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "code-md": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .pulse-dot {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(78, 222, 163, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 4px rgba(78, 222, 163, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(78, 222, 163, 0); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased h-screen overflow-hidden flex flex-col selection:bg-primary-container selection:text-primary">
+<!-- Top App Bar -->
+<header class="bg-surface dark:bg-surface text-primary dark:text-primary font-label-caps text-label-caps docked top-0 full-width border-b border-outline-variant flat no shadows flex justify-between items-center h-12 px-gutter ml-sidebar-width w-[calc(100%-240px)] z-20 absolute top-0 right-0">
+<div class="flex items-center gap-4">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">DataPilot AI</span>
+<nav class="flex gap-4 ml-6 hidden md:flex">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Dev Environment</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Production</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Staging</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-tertiary-fixed-dim bg-surface-container-high px-2 py-1 rounded border border-outline-variant">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+                Security Verified
+            </div>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors flex items-center justify-center h-8 w-8 rounded-full hover:bg-surface-container-high click:scale-95 duration-100">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors flex items-center justify-center h-8 w-8 rounded-full hover:bg-surface-container-high click:scale-95 duration-100">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<img alt="User Avatar" class="h-8 w-8 rounded-full border border-outline-variant object-cover" data-alt="A small, circular avatar portrait of a professional in a modern corporate setting. The lighting is studio quality with a cool, tech-focused dark background. The image should convey reliability and technical competence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgQWz3msK6Kc5lGcPAiLIkzs9_LIUsibOthoxNn3Y3G-r3XIAJFgajAnkunF_3Yr-qqQDjZhqxS7ccqR5AUzh3ERexAv0Wi5_zPbIF7Mran-spr02xAUfwN-H7HO07QX1Ei8RQqj2ZXqPb0XQwwXhixWZLnd561RsiRdTXEaaLvuSxJWKZA0ep5jG5-JgupnDAdMUs_xYSmSwBnlgfssObkDxSjSytWhR5DjXO48buWWtsKzrpGA4LBw">
+</div>
+</header>
+<div class="flex flex-1 h-full pt-12">
+<!-- Side Nav Bar -->
+<aside class="bg-surface-container dark:bg-surface-container text-primary dark:text-primary font-body-md text-body-md docked left-0 h-full w-sidebar-width border-r border-outline-variant flat no shadows flex flex-col fixed left-0 top-0 z-30 pt-12 pb-4">
+<div class="px-4 py-6 border-b border-outline-variant mb-4">
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface mb-1">DataPilot AI</h2>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Enterprise Workspace</p>
+</div>
+<div class="px-4 mb-6">
+<button class="w-full bg-primary-container text-primary border border-primary hover:bg-surface-container-high transition-colors rounded py-2 flex items-center justify-center gap-2 font-medium">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    New Analysis
+                </button>
+</div>
+<nav class="flex-1 overflow-y-auto flex flex-col gap-1 px-2">
+<a class="text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors flex items-center gap-3 px-3 py-2 rounded" href="#">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+                    New Query
+                </a>
+<a class="text-primary font-semibold border-r-2 border-primary bg-surface-container-high dark:hover:bg-surface-container-high transition-colors flex items-center gap-3 px-3 py-2 rounded Active: opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">history</span>
+                    History
+                </a>
+<a class="text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors flex items-center gap-3 px-3 py-2 rounded" href="#">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+                    Saved Queries
+                </a>
+<a class="text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors flex items-center gap-3 px-3 py-2 rounded" href="#">
+<span class="material-symbols-outlined text-[20px]">explore</span>
+                    Data Explorer
+                </a>
+<a class="text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors flex items-center gap-3 px-3 py-2 rounded" href="#">
+<span class="material-symbols-outlined text-[20px]">database</span>
+                    Databases
+                </a>
+<a class="text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors flex items-center gap-3 px-3 py-2 rounded" href="#">
+<span class="material-symbols-outlined text-[20px]">dictionary</span>
+                    Glossary
+                </a>
+<a class="text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors flex items-center gap-3 px-3 py-2 rounded" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+                    Analytics
+                </a>
+<a class="text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors flex items-center gap-3 px-3 py-2 rounded" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+                    Settings
+                </a>
+</nav>
+<div class="mt-auto px-4 pt-4 border-t border-outline-variant flex items-center gap-3">
+<img alt="Ankita Bagwe Avatar" class="h-8 w-8 rounded-full border border-outline-variant object-cover" data-alt="A small avatar of a product manager named Ankita Bagwe in a professional, modern corporate style. The background should be a subtle, dark tech gradient." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXBjAmejZDzR9VsEwoYELdLKnqSXyIgURuGLY9AG6dbsnlAIOFVQIzidEdjHdGHVUdYp7XIEVnmUlph56ds20uGp1Zjv2N2ujeYFus6LZEkQZ7IXViovD6Lil3bOfL94qXfRy0DxP3WuR8dP7utL6Id-DgXYDVnyAGPzoefOYJhv6slHKLF8UdUSefgR6pSG62WkeyzW77k7dXAD094UbdTYthzZ6SlYwDi_gDsBU0Tk6xbnlwIeslqg">
+<div class="flex flex-col">
+<span class="font-medium text-on-surface text-body-sm">Ankita Bagwe</span>
+<span class="text-on-surface-variant text-[11px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">verified_user</span>
+                        Product Manager
+                    </span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-sidebar-width bg-background p-gutter overflow-y-auto">
+<div class="max-w-7xl mx-auto flex flex-col gap-6 h-full">
+<!-- Page Header & Actions -->
+<div class="flex justify-between items-end pb-4 border-b border-outline-variant/50">
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface mb-1">Query History</h1>
+<p class="text-on-surface-variant text-body-sm font-body-sm">Review past executions, database interactions, and computational metrics.</p>
+</div>
+<div class="flex gap-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="bg-surface-container border border-outline-variant rounded pl-9 pr-3 py-1.5 text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary w-64 transition-all" placeholder="Search queries..." type="text">
+</div>
+<button class="bg-surface-container border border-outline-variant hover:bg-surface-container-high text-on-surface rounded px-3 py-1.5 flex items-center gap-2 text-body-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                            Filter
+                        </button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="bg-surface-container-low rounded-lg border border-outline-variant overflow-hidden flex-1 flex flex-col">
+<div class="overflow-x-auto flex-1">
+<table class="w-full text-left border-collapse min-w-[1000px]">
+<thead class="bg-surface-container-highest border-b border-outline-variant sticky top-0 z-10">
+<tr>
+<th class="py-2 px-3 font-label-caps text-label-caps text-on-surface-variant w-[40%]">User Question / Query</th>
+<th class="py-2 px-3 font-label-caps text-label-caps text-on-surface-variant w-[12%]">Date &amp; Time</th>
+<th class="py-2 px-3 font-label-caps text-label-caps text-on-surface-variant w-[12%]">Database</th>
+<th class="py-2 px-3 font-label-caps text-label-caps text-on-surface-variant w-[10%] text-right">Exec Time</th>
+<th class="py-2 px-3 font-label-caps text-label-caps text-on-surface-variant w-[8%] text-right">Rows</th>
+<th class="py-2 px-3 font-label-caps text-label-caps text-on-surface-variant w-[10%]">Status</th>
+<th class="py-2 px-3 font-label-caps text-label-caps text-on-surface-variant w-[8%] text-center">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface divide-y divide-outline-variant/30">
+<!-- Row 1 (Example from prompt) -->
+<tr class="hover:bg-surface-container-high transition-colors group">
+<td class="py-3 px-3">
+<div class="flex flex-col gap-1">
+<span class="font-medium text-primary">Show distributors with AUM growth &gt; 15%</span>
+<code class="font-code-md text-code-md text-on-surface-variant text-[11px] truncate block w-full max-w-sm">SELECT name, aum FROM distributors WHERE aum_growth &gt; 0.15;</code>
+</div>
+</td>
+<td class="py-3 px-3 text-on-surface-variant text-body-sm">
+                                        2023-10-27<br><span class="text-[11px]">14:32:05 UTC</span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-primary-fixed-dim">database</span>
+<span class="text-body-sm">Finance_DW</span>
+</div>
+</td>
+<td class="py-3 px-3 text-right text-code-md text-body-sm text-on-surface-variant">1.42s</td>
+<td class="py-3 px-3 text-right text-code-md text-body-sm text-on-surface-variant">128</td>
+<td class="py-3 px-3">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-tertiary-container border border-tertiary/20">
+<div class="w-1.5 h-1.5 rounded-full bg-tertiary"></div>
+<span class="text-[11px] font-medium text-tertiary">Completed</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex justify-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1" title="Open">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1" title="Duplicate">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1" title="Save">
+<span class="material-symbols-outlined text-[18px]">bookmark_add</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-high transition-colors group">
+<td class="py-3 px-3">
+<div class="flex flex-col gap-1">
+<span class="font-medium text-primary">Monthly active users trend for Q3</span>
+<code class="font-code-md text-code-md text-on-surface-variant text-[11px] truncate block w-full max-w-sm">SELECT date_trunc('month', date) as m, count(distinct user_id) FROM events WHERE quarter = 'Q3' GROUP BY m;</code>
+</div>
+</td>
+<td class="py-3 px-3 text-on-surface-variant text-body-sm">
+                                        2023-10-27<br><span class="text-[11px]">11:15:22 UTC</span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-primary-fixed-dim">database</span>
+<span class="text-body-sm">Product_Analytics</span>
+</div>
+</td>
+<td class="py-3 px-3 text-right text-code-md text-body-sm text-on-surface-variant">4.10s</td>
+<td class="py-3 px-3 text-right text-code-md text-body-sm text-on-surface-variant">3</td>
+<td class="py-3 px-3">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-tertiary-container border border-tertiary/20">
+<div class="w-1.5 h-1.5 rounded-full bg-tertiary"></div>
+<span class="text-[11px] font-medium text-tertiary">Completed</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex justify-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1" title="Open">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1" title="Duplicate">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1" title="Save">
+<span class="material-symbols-outlined text-[18px]">bookmark_add</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 (Failed) -->
+<tr class="hover:bg-surface-container-high transition-colors group">
+<td class="py-3 px-3">
+<div class="flex flex-col gap-1">
+<span class="font-medium text-error">Revenue by region excluding unassigned</span>
+<code class="font-code-md text-code-md text-on-surface-variant text-[11px] truncate block w-full max-w-sm">SELECT region, SUM(revenue) FROM sales WHERE region != NULL GROUP BY region; -- Syntax Error</code>
+</div>
+</td>
+<td class="py-3 px-3 text-on-surface-variant text-body-sm">
+                                        2023-10-27<br><span class="text-[11px]">09:45:01 UTC</span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-primary-fixed-dim">database</span>
+<span class="text-body-sm">Finance_DW</span>
+</div>
+</td>
+<td class="py-3 px-3 text-right text-code-md text-body-sm text-on-surface-variant">0.05s</td>
+<td class="py-3 px-3 text-right text-code-md text-body-sm text-on-surface-variant">-</td>
+<td class="py-3 px-3">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-error-container/30 border border-error/30">
+<div class="w-1.5 h-1.5 rounded-full bg-error"></div>
+<span class="text-[11px] font-medium text-error">Failed</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex justify-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1" title="Open">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1" title="Duplicate">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1" title="Save">
+<span class="material-symbols-outlined text-[18px]">bookmark_add</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 (Running) -->
+<tr class="hover:bg-surface-container-high transition-colors group">
+<td class="py-3 px-3">
+<div class="flex flex-col gap-1">
+<span class="font-medium text-primary">Cross-join full user profile payload</span>
+<code class="font-code-md text-code-md text-on-surface-variant text-[11px] truncate block w-full max-w-sm">SELECT * FROM users u CROSS JOIN user_profiles p WHERE u.id = p.user_id;</code>
+</div>
+</td>
+<td class="py-3 px-3 text-on-surface-variant text-body-sm">
+                                        2023-10-27<br><span class="text-[11px]">Just now</span>
+</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-primary-fixed-dim">database</span>
+<span class="text-body-sm">Core_App_DB</span>
+</div>
+</td>
+<td class="py-3 px-3 text-right text-code-md text-body-sm text-on-surface-variant">45.2s</td>
+<td class="py-3 px-3 text-right text-code-md text-body-sm text-on-surface-variant">-</td>
+<td class="py-3 px-3">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-secondary-container/30 border border-secondary/30">
+<div class="w-1.5 h-1.5 rounded-full bg-secondary pulse-dot"></div>
+<span class="text-[11px] font-medium text-secondary">Running</span>
+</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex justify-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-on-surface-variant hover:text-error transition-colors p-1" title="Cancel">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination footer -->
+<div class="bg-surface-container-highest border-t border-outline-variant p-3 flex justify-between items-center text-body-sm text-on-surface-variant">
+<span>Showing 1 to 4 of 1,249 entries</span>
+<div class="flex gap-1">
+<button class="p-1 rounded hover:bg-surface-container disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-container">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

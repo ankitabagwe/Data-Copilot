@@ -1,0 +1,411 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Data Explorer - DataPilot AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#909097",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "on-secondary-fixed-variant": "#2f2ebe",
+                        "inverse-on-surface": "#263143",
+                        "inverse-surface": "#d8e3fb",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-secondary-container": "#b0b2ff",
+                        "tertiary": "#4edea3",
+                        "on-secondary-fixed": "#07006c",
+                        "outline-variant": "#45464d",
+                        "on-primary-container": "#798098",
+                        "surface-container": "#152031",
+                        "surface-container-high": "#1f2a3c",
+                        "primary-container": "#0f172a",
+                        "background": "#081425",
+                        "error": "#ffb4ab",
+                        "secondary-fixed": "#e1e0ff",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "surface-container-low": "#111c2d",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-bright": "#2f3a4c",
+                        "tertiary-fixed": "#6ffbbe",
+                        "secondary-fixed-dim": "#c0c1ff",
+                        "on-tertiary-fixed": "#002113",
+                        "inverse-primary": "#565e74",
+                        "surface-container-highest": "#2a3548",
+                        "on-surface-variant": "#c6c6cd",
+                        "surface-dim": "#081425",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-background": "#d8e3fb",
+                        "on-secondary": "#1000a9",
+                        "error-container": "#93000a",
+                        "surface-tint": "#bec6e0",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#dae2fd",
+                        "on-tertiary": "#003824",
+                        "surface-variant": "#2a3548",
+                        "on-tertiary-container": "#009365",
+                        "secondary-container": "#3131c0",
+                        "primary": "#bec6e0",
+                        "on-error": "#690005",
+                        "on-surface": "#d8e3fb",
+                        "tertiary-container": "#001c10",
+                        "secondary": "#c0c1ff",
+                        "surface-container-lowest": "#040e1f",
+                        "on-primary": "#283044",
+                        "surface": "#081425"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xs": "4px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "xl": "40px",
+                        "sidebar-width": "240px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "code-md": ["JetBrains Mono"],
+                        "label-caps": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "code-md": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #020617; }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased flex">
+<!-- SideNavBar -->
+<nav class="bg-surface-container dark:bg-surface-container flex flex-col h-screen fixed left-0 top-0 docked left-0 h-full w-sidebar-width border-r border-outline-variant flat no shadows z-20">
+<div class="p-lg border-b border-outline-variant">
+<div class="flex items-center gap-sm mb-lg">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary font-bold">D</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface">DataPilot AI</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Enterprise Workspace</p>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-sm px-md rounded-lg font-body-md text-body-md font-semibold hover:bg-primary-fixed transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Analysis
+            </button>
+</div>
+<div class="flex-1 overflow-y-auto py-md">
+<ul class="space-y-xs px-sm">
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+                        New Query
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">history</span>
+                        History
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+                        Saved Queries
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-primary font-semibold border-r-2 border-primary bg-surface-container-high dark:bg-surface-container-high font-body-md text-body-md Active: opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined">explore</span>
+                        Data Explorer
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">database</span>
+                        Databases
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">dictionary</span>
+                        Glossary
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                        Analytics
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+                        Settings
+                    </a>
+</li>
+</ul>
+</div>
+<div class="p-md border-t border-outline-variant">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">person</span>
+</div>
+<div>
+<p class="font-body-md text-body-md font-semibold text-on-surface">Ankita Bagwe</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant flex items-center gap-xs">
+                        Product Manager <span class="material-symbols-outlined text-[12px] text-tertiary">verified_user</span>
+</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 ml-sidebar-width flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface flex justify-between items-center h-12 px-gutter border-b border-outline-variant flat no shadows z-10 sticky top-0">
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-sm bg-surface-container-high rounded border border-outline-variant px-sm py-xs w-64 focus-within:border-primary transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm font-body-sm text-on-surface placeholder-on-surface-variant w-full p-0 h-6" placeholder="Search data sources..." type="text">
+</div>
+<nav class="hidden md:flex items-center gap-md font-label-caps text-label-caps">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Dev Environment</a>
+<a class="text-primary border-b-2 border-primary pb-1" href="#">Production</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#">Staging</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-xs text-tertiary font-label-caps text-label-caps bg-tertiary-container px-sm py-xs rounded">
+<span class="material-symbols-outlined text-[14px]">shield</span>
+                    Security Verified
+                </div>
+<div class="flex items-center gap-xs">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors p-xs rounded hover:bg-surface-container-high Click: scale-95 duration-100">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors p-xs rounded hover:bg-surface-container-high Click: scale-95 duration-100">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+<img class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A small, professional circular avatar portrait of a modern corporate employee. Soft studio lighting, dark modern background, photorealistic style, subtle cool-toned color grading." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCxqcZw8P6BTk2DxMZuOTwoXPaiGbqW8Z6XrJZ_VeBbH79OCCOU-U1cPyljKAlh6k-fmm5E-zGESkJ5_tr_DERvo7jIlLgWpH3cWM8lCqA4Sb3ICot4Mn_kP8ZN2mjvK8BaW9eCLcg3j0ZDDFLiIqB-NwaJfZUnQmBfknbEl0NWCJkeK_ZDfSNB9zBV2Khcghixz-rlwmY8q5_1Y3y0svZOtyebZcHAuapFehtT9PZNxqhgiBFwF6O_g">
+</div>
+</header>
+<!-- Canvas -->
+<div class="p-lg flex-1 overflow-y-auto">
+<div class="mb-lg flex justify-between items-end">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-xs">Data Explorer</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Browse and connect to authorized production data sources.</p>
+</div>
+<div class="flex gap-sm">
+<button class="flex items-center gap-xs px-sm py-xs rounded border border-outline-variant text-on-surface font-body-sm text-body-sm hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[16px]">filter_list</span> Filter
+                    </button>
+<button class="flex items-center gap-xs px-sm py-xs rounded border border-outline-variant text-on-surface font-body-sm text-body-sm hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[16px]">sort</span> Sort
+                    </button>
+</div>
+</div>
+<!-- Data Sources Grid (Bento style) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-md">
+<!-- Wealth Analytics DB Card -->
+<div class="bg-[#1E293B] border border-[#334155] rounded-xl p-md flex flex-col hover:bg-surface-container-high transition-colors group relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary opacity-5 blur-3xl rounded-full -mr-16 -mt-16 group-hover:opacity-10 transition-opacity"></div>
+<div class="flex justify-between items-start mb-md relative z-10">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container border border-[#334155] flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">trending_up</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Wealth Analytics DB</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">PostgreSQL</p>
+</div>
+</div>
+<span class="px-2 py-1 rounded bg-tertiary-container text-tertiary font-label-caps text-label-caps border border-tertiary-fixed-dim/20 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span> Authorized
+                        </span>
+</div>
+<div class="grid grid-cols-2 gap-y-sm gap-x-md mb-md relative z-10">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">TABLES</p>
+<p class="font-code-md text-code-md text-on-surface">1,204</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">COLUMNS</p>
+<p class="font-code-md text-code-md text-on-surface">8,450</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">RELATIONSHIPS</p>
+<p class="font-code-md text-code-md text-on-surface">342</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">LAST UPDATED</p>
+<p class="font-code-md text-code-md text-on-surface">10 mins ago</p>
+</div>
+</div>
+<div class="mt-auto pt-sm border-t border-[#334155] flex justify-between items-center relative z-10">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-on-surface-variant text-[14px]">shield_person</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Data Governance Team</span>
+</div>
+<button class="text-primary hover:text-primary-fixed font-body-sm text-body-sm font-semibold transition-colors">Explore</button>
+</div>
+</div>
+<!-- Customer DB Card -->
+<div class="bg-[#1E293B] border border-[#334155] rounded-xl p-md flex flex-col hover:bg-surface-container-high transition-colors group relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary opacity-5 blur-3xl rounded-full -mr-16 -mt-16 group-hover:opacity-10 transition-opacity"></div>
+<div class="flex justify-between items-start mb-md relative z-10">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container border border-[#334155] flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">groups</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Customer DB</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">MongoDB</p>
+</div>
+</div>
+<span class="px-2 py-1 rounded bg-tertiary-container text-tertiary font-label-caps text-label-caps border border-tertiary-fixed-dim/20 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Authorized
+                        </span>
+</div>
+<div class="grid grid-cols-2 gap-y-sm gap-x-md mb-md relative z-10">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">COLLECTIONS</p>
+<p class="font-code-md text-code-md text-on-surface">45</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">DOCUMENTS</p>
+<p class="font-code-md text-code-md text-on-surface">12.5M</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">RELATIONSHIPS</p>
+<p class="font-code-md text-code-md text-on-surface">N/A</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">LAST UPDATED</p>
+<p class="font-code-md text-code-md text-on-surface">1 hour ago</p>
+</div>
+</div>
+<div class="mt-auto pt-sm border-t border-[#334155] flex justify-between items-center relative z-10">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-on-surface-variant text-[14px]">shield_person</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Customer Success Ops</span>
+</div>
+<button class="text-primary hover:text-primary-fixed font-body-sm text-body-sm font-semibold transition-colors">Explore</button>
+</div>
+</div>
+<!-- Transactions DB Card -->
+<div class="bg-[#1E293B] border border-[#334155] rounded-xl p-md flex flex-col hover:bg-surface-container-high transition-colors group relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary opacity-5 blur-3xl rounded-full -mr-16 -mt-16 group-hover:opacity-10 transition-opacity"></div>
+<div class="flex justify-between items-start mb-md relative z-10">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container border border-[#334155] flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">receipt_long</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Transactions DB</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Snowflake</p>
+</div>
+</div>
+<span class="px-2 py-1 rounded bg-tertiary-container text-tertiary font-label-caps text-label-caps border border-tertiary-fixed-dim/20 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span> Authorized
+                        </span>
+</div>
+<div class="grid grid-cols-2 gap-y-sm gap-x-md mb-md relative z-10">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">TABLES</p>
+<p class="font-code-md text-code-md text-on-surface">85</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">COLUMNS</p>
+<p class="font-code-md text-code-md text-on-surface">1,240</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">RELATIONSHIPS</p>
+<p class="font-code-md text-code-md text-on-surface">120</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">LAST UPDATED</p>
+<p class="font-code-md text-code-md text-on-surface">Just now</p>
+</div>
+</div>
+<div class="mt-auto pt-sm border-t border-[#334155] flex justify-between items-center relative z-10">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-on-surface-variant text-[14px]">shield_person</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Finance Data Team</span>
+</div>
+<button class="text-primary hover:text-primary-fixed font-body-sm text-body-sm font-semibold transition-colors">Explore</button>
+</div>
+</div>
+<!-- CRM DB Card -->
+<div class="bg-[#1E293B] border border-[#334155] rounded-xl p-md flex flex-col hover:bg-surface-container-high transition-colors group relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary opacity-5 blur-3xl rounded-full -mr-16 -mt-16 group-hover:opacity-10 transition-opacity"></div>
+<div class="flex justify-between items-start mb-md relative z-10">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container border border-[#334155] flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">contact_phone</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">CRM DB</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Salesforce Sync</p>
+</div>
+</div>
+<span class="px-2 py-1 rounded bg-tertiary-container text-tertiary font-label-caps text-label-caps border border-tertiary-fixed-dim/20 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Authorized
+                        </span>
+</div>
+<div class="grid grid-cols-2 gap-y-sm gap-x-md mb-md relative z-10">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">OBJECTS</p>
+<p class="font-code-md text-code-md text-on-surface">210</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">FIELDS</p>
+<p class="font-code-md text-code-md text-on-surface">5,100</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">RELATIONSHIPS</p>
+<p class="font-code-md text-code-md text-on-surface">450</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1">LAST UPDATED</p>
+<p class="font-code-md text-code-md text-on-surface">4 hours ago</p>
+</div>
+</div>
+<div class="mt-auto pt-sm border-t border-[#334155] flex justify-between items-center relative z-10">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-on-surface-variant text-[14px]">shield_person</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sales Ops</span>
+</div>
+<button class="text-primary hover:text-primary-fixed font-body-sm text-body-sm font-semibold transition-colors">Explore</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

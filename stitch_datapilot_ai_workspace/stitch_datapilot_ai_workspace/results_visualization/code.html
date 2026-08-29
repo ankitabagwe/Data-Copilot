@@ -1,0 +1,473 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>DataPilot AI - Final Results</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline": "#909097",
+                      "tertiary-fixed-dim": "#4edea3",
+                      "on-secondary-fixed-variant": "#2f2ebe",
+                      "inverse-on-surface": "#263143",
+                      "inverse-surface": "#d8e3fb",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "on-secondary-container": "#b0b2ff",
+                      "tertiary": "#4edea3",
+                      "on-secondary-fixed": "#07006c",
+                      "outline-variant": "#45464d",
+                      "on-primary-container": "#798098",
+                      "surface-container": "#152031",
+                      "surface-container-high": "#1f2a3c",
+                      "primary-container": "#0f172a",
+                      "background": "#081425",
+                      "error": "#ffb4ab",
+                      "secondary-fixed": "#e1e0ff",
+                      "on-tertiary-fixed-variant": "#005236",
+                      "surface-container-low": "#111c2d",
+                      "on-primary-fixed": "#131b2e",
+                      "surface-bright": "#2f3a4c",
+                      "tertiary-fixed": "#6ffbbe",
+                      "secondary-fixed-dim": "#c0c1ff",
+                      "on-tertiary-fixed": "#002113",
+                      "inverse-primary": "#565e74",
+                      "surface-container-highest": "#2a3548",
+                      "on-surface-variant": "#c6c6cd",
+                      "surface-dim": "#081425",
+                      "primary-fixed-dim": "#bec6e0",
+                      "on-background": "#d8e3fb",
+                      "on-secondary": "#1000a9",
+                      "error-container": "#93000a",
+                      "surface-tint": "#bec6e0",
+                      "on-error-container": "#ffdad6",
+                      "primary-fixed": "#dae2fd",
+                      "on-tertiary": "#003824",
+                      "surface-variant": "#2a3548",
+                      "on-tertiary-container": "#009365",
+                      "secondary-container": "#3131c0",
+                      "primary": "#bec6e0",
+                      "on-error": "#690005",
+                      "on-surface": "#d8e3fb",
+                      "tertiary-container": "#001c10",
+                      "secondary": "#c0c1ff",
+                      "surface-container-lowest": "#040e1f",
+                      "on-primary": "#283044",
+                      "surface": "#081425"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "base": "4px",
+                      "xs": "4px",
+                      "gutter": "16px",
+                      "md": "16px",
+                      "lg": "24px",
+                      "sm": "8px",
+                      "xl": "40px",
+                      "sidebar-width": "240px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "code-md": [
+                              "JetBrains Mono"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "code-md": [
+                              "13px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "11px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-sm": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body { background-color: #020617; color: #d8e3fb; }
+        .bg-level-0 { background-color: #020617; }
+        .bg-level-1 { background-color: #0F172A; }
+        .bg-level-2 { background-color: #1E293B; }
+        .border-level { border-color: #334155; }
+        .ai-gradient-text { background: linear-gradient(to right, #6366F1, #8B5CF6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .ai-gradient-btn { background: linear-gradient(to right, #6366F1, #8B5CF6); }
+        .glass-panel { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(8px); border: 1px solid rgba(51, 65, 85, 0.5); }
+    </style>
+</head>
+<body class="font-body-md text-body-md antialiased overflow-hidden flex h-screen bg-level-0">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-screen fixed left-0 top-0 w-sidebar-width bg-surface-container border-r border-outline-variant z-20">
+<div class="flex items-center gap-3 p-4 border-b border-outline-variant">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold">DP</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">DataPilot AI</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Enterprise Workspace</p>
+</div>
+</div>
+<div class="p-4">
+<button class="w-full py-2 px-4 rounded-lg bg-primary text-on-primary font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+                New Analysis
+            </button>
+</div>
+<ul class="flex-1 overflow-y-auto px-2 py-2 space-y-1">
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+                    New Query
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-primary font-semibold border-r-2 border-primary bg-surface-container-high hover:bg-surface-container-high transition-colors opacity-80" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span>
+                    History
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+                    Saved Queries
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">explore</span>
+                    Data Explorer
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">database</span>
+                    Databases
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">dictionary</span>
+                    Glossary
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                    Analytics
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+</li>
+</ul>
+<div class="mt-auto border-t border-outline-variant p-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-bright flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">person</span>
+</div>
+<div>
+<p class="font-body-md font-medium text-on-surface">Ankita Bagwe</p>
+<p class="font-body-sm text-on-surface-variant flex items-center gap-1">
+                        Product Manager <span class="material-symbols-outlined text-[14px] text-tertiary">verified_user</span>
+</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- TopAppBar & Main Content Area -->
+<div class="flex-1 ml-0 md:ml-sidebar-width flex flex-col h-screen w-full md:w-[calc(100%-240px)]">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center h-12 px-gutter bg-surface border-b border-outline-variant z-10 sticky top-0">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface md:hidden">DataPilot AI</span>
+</div>
+<nav class="hidden md:flex items-center gap-4 font-label-caps text-label-caps">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors py-3" href="#">Dev Environment</a>
+<a class="text-primary border-b-2 border-primary pb-1 hover:text-on-surface transition-colors py-3" href="#">Production</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors py-3" href="#">Staging</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<span class="hidden md:inline-flex items-center gap-1 font-body-sm text-tertiary-fixed-dim bg-tertiary-container px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">security</span>
+                    Security Verified
+                </span>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors active:scale-95 duration-100">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-bright flex items-center justify-center border border-outline-variant md:hidden">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 overflow-auto p-gutter lg:p-lg flex flex-col gap-6 relative">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div>
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface">Distributor Growth Analysis Q3</h2>
+<p class="font-body-md text-on-surface-variant mt-1">Generated from query: "Show me top distributors by AUM growth in North America vs Europe"</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 rounded border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors text-sm font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span> Export
+                    </button>
+<button class="px-4 py-2 rounded border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors text-sm font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">share</span> Share
+                    </button>
+</div>
+</div>
+<!-- KPI Summary Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-level-1 border border-level rounded-lg p-5 flex flex-col justify-between">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-caps text-label-caps uppercase tracking-wider mb-2">
+<span class="material-symbols-outlined text-[16px]">group</span> Total Distributors
+                    </div>
+<div class="text-display-lg font-display-lg text-on-surface">248</div>
+<div class="mt-2 text-body-sm text-tertiary-fixed-dim flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> 12 from last quarter
+                    </div>
+</div>
+<div class="bg-level-1 border border-level rounded-lg p-5 flex flex-col justify-between">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-caps text-label-caps uppercase tracking-wider mb-2">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> Avg Growth
+                    </div>
+<div class="text-display-lg font-display-lg text-on-surface">12.4%</div>
+<div class="mt-2 text-body-sm text-tertiary-fixed-dim flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> +2.1% MoM
+                    </div>
+</div>
+<div class="bg-level-1 border border-level rounded-lg p-5 flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-caps text-label-caps uppercase tracking-wider mb-2 z-10">
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">emoji_events</span> Highest Growth</div>
+<span class="px-2 py-0.5 rounded bg-surface-variant text-primary text-[10px]">Alpha Partners</span>
+</div>
+<div class="text-display-lg font-display-lg text-primary z-10">31.8%</div>
+<div class="mt-2 text-body-sm text-on-surface-variant z-10">
+                        Driving $4.2M new AUM
+                    </div>
+</div>
+</div>
+<!-- Main Workspace: Master-Detail Layout -->
+<div class="flex flex-col xl:flex-row gap-6 flex-1 min-h-0">
+<!-- Main Data Area (Table/Chart/SQL) -->
+<div class="flex-1 flex flex-col bg-level-1 border border-level rounded-lg overflow-hidden min-h-[400px]">
+<!-- Tabs -->
+<div class="flex items-center border-b border-level px-4 bg-level-2/50">
+<button class="px-4 py-3 text-primary font-semibold border-b-2 border-primary text-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">table_chart</span> Table
+                        </button>
+<button class="px-4 py-3 text-on-surface-variant hover:text-on-surface font-medium border-b-2 border-transparent hover:border-outline-variant transition-all text-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">bar_chart</span> Chart
+                        </button>
+<button class="px-4 py-3 text-on-surface-variant hover:text-on-surface font-medium border-b-2 border-transparent hover:border-outline-variant transition-all text-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">code</span> SQL
+                        </button>
+<div class="ml-auto text-xs text-on-surface-variant flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim animate-pulse"></span> Live Sync
+                        </div>
+</div>
+<!-- Table Content -->
+<div class="flex-1 overflow-auto p-1">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-label-caps font-label-caps text-on-surface-variant sticky top-0 bg-level-1 z-10">
+<th class="py-3 px-4 font-semibold border-b border-level w-16">Rank</th>
+<th class="py-3 px-4 font-semibold border-b border-level">Distributor</th>
+<th class="py-3 px-4 font-semibold border-b border-level">Region</th>
+<th class="py-3 px-4 font-semibold border-b border-level text-right">Prev AUM</th>
+<th class="py-3 px-4 font-semibold border-b border-level text-right">Current AUM</th>
+<th class="py-3 px-4 font-semibold border-b border-level text-right">Growth %</th>
+<th class="py-3 px-4 font-semibold border-b border-level text-right">Customers</th>
+</tr>
+</thead>
+<tbody class="text-body-sm font-body-sm text-on-surface">
+<tr class="hover:bg-surface-container-high transition-colors border-b border-level/50 group">
+<td class="py-2 px-4 text-on-surface-variant font-code-md">01</td>
+<td class="py-2 px-4 font-medium flex items-center gap-2">
+                                        Alpha Partners 
+                                        <span class="material-symbols-outlined text-[14px] text-tertiary-fixed-dim opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">info</span>
+</td>
+<td class="py-2 px-4 text-on-surface-variant">North America</td>
+<td class="py-2 px-4 text-right font-code-md">$13.2M</td>
+<td class="py-2 px-4 text-right font-code-md">$17.4M</td>
+<td class="py-2 px-4 text-right font-code-md text-tertiary-fixed-dim">+31.8%</td>
+<td class="py-2 px-4 text-right font-code-md">1,240</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors border-b border-level/50 group">
+<td class="py-2 px-4 text-on-surface-variant font-code-md">02</td>
+<td class="py-2 px-4 font-medium flex items-center gap-2">
+                                        Meridian Wealth
+                                        <span class="material-symbols-outlined text-[14px] text-tertiary-fixed-dim opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">info</span>
+</td>
+<td class="py-2 px-4 text-on-surface-variant">Europe</td>
+<td class="py-2 px-4 text-right font-code-md">$8.5M</td>
+<td class="py-2 px-4 text-right font-code-md">$10.9M</td>
+<td class="py-2 px-4 text-right font-code-md text-tertiary-fixed-dim">+28.2%</td>
+<td class="py-2 px-4 text-right font-code-md">890</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors border-b border-level/50 group">
+<td class="py-2 px-4 text-on-surface-variant font-code-md">03</td>
+<td class="py-2 px-4 font-medium flex items-center gap-2">
+                                        Crestview Financial
+                                        <span class="material-symbols-outlined text-[14px] text-tertiary-fixed-dim opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">info</span>
+</td>
+<td class="py-2 px-4 text-on-surface-variant">North America</td>
+<td class="py-2 px-4 text-right font-code-md">$21.1M</td>
+<td class="py-2 px-4 text-right font-code-md">$26.0M</td>
+<td class="py-2 px-4 text-right font-code-md text-tertiary-fixed-dim">+23.2%</td>
+<td class="py-2 px-4 text-right font-code-md">3,100</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors border-b border-level/50 group">
+<td class="py-2 px-4 text-on-surface-variant font-code-md">04</td>
+<td class="py-2 px-4 font-medium flex items-center gap-2">
+                                        Summit Advisory
+                                        <span class="material-symbols-outlined text-[14px] text-tertiary-fixed-dim opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">info</span>
+</td>
+<td class="py-2 px-4 text-on-surface-variant">Asia Pacific</td>
+<td class="py-2 px-4 text-right font-code-md">$5.4M</td>
+<td class="py-2 px-4 text-right font-code-md">$6.5M</td>
+<td class="py-2 px-4 text-right font-code-md text-tertiary-fixed-dim">+20.3%</td>
+<td class="py-2 px-4 text-right font-code-md">450</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors border-b border-level/50 group">
+<td class="py-2 px-4 text-on-surface-variant font-code-md">05</td>
+<td class="py-2 px-4 font-medium flex items-center gap-2">
+                                        Pinnacle Group
+                                        <span class="material-symbols-outlined text-[14px] text-tertiary-fixed-dim opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">info</span>
+</td>
+<td class="py-2 px-4 text-on-surface-variant">North America</td>
+<td class="py-2 px-4 text-right font-code-md">$45.0M</td>
+<td class="py-2 px-4 text-right font-code-md">$53.1M</td>
+<td class="py-2 px-4 text-right font-code-md text-tertiary-fixed-dim">+18.0%</td>
+<td class="py-2 px-4 text-right font-code-md">5,200</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-3 border-t border-level bg-level-2/30 flex justify-between items-center">
+<span class="text-body-sm text-on-surface-variant">Showing 1-5 of 248 rows</span>
+<div class="flex gap-1">
+<button class="p-1 rounded hover:bg-surface-variant text-on-surface-variant disabled:opacity-50" disabled=""><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+<button class="p-1 rounded hover:bg-surface-variant text-on-surface-variant"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+</div>
+</div>
+</div>
+<!-- AI Sidebar / Explanation Panel -->
+<div class="w-full xl:w-80 flex flex-col gap-4">
+<!-- AI Explanation Card -->
+<div class="bg-level-1 border border-[#6366F1]/30 rounded-lg p-5 relative overflow-hidden flex-shrink-0">
+<!-- AI Glow Accent -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-[#6366F1] rounded-full blur-[50px] opacity-20 pointer-events-none"></div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-[#8B5CF6]">auto_awesome</span>
+<h3 class="font-headline-sm text-headline-sm font-semibold ai-gradient-text">AI Explanation</h3>
+</div>
+<div class="text-body-sm text-on-surface space-y-3 relative z-10">
+<p>Growth was calculated by comparing <span class="font-code-md text-primary bg-primary-container/50 px-1 rounded">Current AUM</span> (end of Q3) against <span class="font-code-md text-primary bg-primary-container/50 px-1 rounded">Prev AUM</span> (end of Q2).</p>
+<p>The formula applied is:</p>
+<div class="bg-level-0 border border-level rounded p-2 font-code-md text-xs text-on-surface-variant">
+                                ((Current AUM - Prev AUM) / Prev AUM) * 100
+                            </div>
+<p class="text-on-surface-variant">North America distributors significantly outperformed Europe in relative growth velocity this quarter.</p>
+</div>
+</div>
+<!-- AI Recommendation Action -->
+<div class="bg-level-2 border border-level rounded-lg p-4 flex flex-col gap-3 group hover:border-[#6366F1]/50 transition-colors cursor-pointer">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary border border-outline-variant mt-0.5">
+<span class="material-symbols-outlined text-[18px]">bar_chart</span>
+</div>
+<div>
+<h4 class="font-body-md font-medium text-on-surface group-hover:text-primary transition-colors">Recommended Visualization</h4>
+<p class="font-body-sm text-on-surface-variant mt-1">A horizontal bar chart is optimal for comparing magnitude across multiple categories (Distributors).</p>
+</div>
+</div>
+<button class="w-full mt-2 py-2 px-4 rounded bg-surface-container-high text-primary font-medium text-sm hover:bg-surface-variant transition-colors flex items-center justify-center gap-2">
+                            Generate Bar Chart <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,6 @@
+node_modules/
+.env
+server/data/connections.json
+server/data/history.json
+server/data/glossary.json
+server/data/sensitivity.json

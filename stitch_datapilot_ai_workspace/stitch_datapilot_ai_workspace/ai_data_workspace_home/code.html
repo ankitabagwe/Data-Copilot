@@ -1,0 +1,353 @@
+<!DOCTYPE html><html class="dark" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>DataPilot AI - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#909097",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "on-secondary-fixed-variant": "#2f2ebe",
+                    "inverse-on-surface": "#263143",
+                    "inverse-surface": "#d8e3fb",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "on-secondary-container": "#b0b2ff",
+                    "tertiary": "#4edea3",
+                    "on-secondary-fixed": "#07006c",
+                    "outline-variant": "#45464d",
+                    "on-primary-container": "#798098",
+                    "surface-container": "#152031",
+                    "surface-container-high": "#1f2a3c",
+                    "primary-container": "#0f172a",
+                    "background": "#081425",
+                    "error": "#ffb4ab",
+                    "secondary-fixed": "#e1e0ff",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "surface-container-low": "#111c2d",
+                    "on-primary-fixed": "#131b2e",
+                    "surface-bright": "#2f3a4c",
+                    "tertiary-fixed": "#6ffbbe",
+                    "secondary-fixed-dim": "#c0c1ff",
+                    "on-tertiary-fixed": "#002113",
+                    "inverse-primary": "#565e74",
+                    "surface-container-highest": "#2a3548",
+                    "on-surface-variant": "#c6c6cd",
+                    "surface-dim": "#081425",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-background": "#d8e3fb",
+                    "on-secondary": "#1000a9",
+                    "error-container": "#93000a",
+                    "surface-tint": "#bec6e0",
+                    "on-error-container": "#ffdad6",
+                    "primary-fixed": "#dae2fd",
+                    "on-tertiary": "#003824",
+                    "surface-variant": "#2a3548",
+                    "on-tertiary-container": "#009365",
+                    "secondary-container": "#3131c0",
+                    "primary": "#bec6e0",
+                    "on-error": "#690005",
+                    "on-surface": "#d8e3fb",
+                    "tertiary-container": "#001c10",
+                    "secondary": "#c0c1ff",
+                    "surface-container-lowest": "#040e1f",
+                    "on-primary": "#283044",
+                    "surface": "#081425"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "xs": "4px",
+                    "gutter": "16px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "sm": "8px",
+                    "xl": "40px",
+                    "sidebar-width": "240px"
+            },
+            "fontFamily": {
+                    "display-lg": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "body-sm": [
+                            "Inter"
+                    ],
+                    "code-md": [
+                            "JetBrains Mono"
+                    ],
+                    "label-caps": [
+                            "Inter"
+                    ],
+                    "headline-sm": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-sm": [
+                            "13px",
+                            {
+                                    "lineHeight": "18px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "code-md": [
+                            "13px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-caps": [
+                            "11px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-sm": [
+                            "18px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #020617; /* Theme level 0 background */
+            color: #d8e3fb;
+        }
+        .ai-gradient-text {
+            background: linear-gradient(90deg, #b0b2ff, #6ffbbe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .ai-input-glow:focus-within {
+            box-shadow: 0 0 0 2px rgba(176, 178, 255, 0.2);
+            border-color: #b0b2ff;
+        }
+    </style>
+</head>
+<body class="flex bg-background h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-screen fixed left-0 top-0 w-sidebar-width bg-surface-container dark:bg-surface-container border-r border-outline-variant z-20">
+<div class="p-gutter flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary font-bold text-[20px]">data_usage</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-on-surface">DataPilot AI</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Enterprise Workspace</p>
+</div>
+</div>
+<div class="px-gutter mb-6">
+<button class="w-full flex items-center justify-center gap-2 py-2 px-4 rounded-md bg-on-surface text-primary-container font-body-md text-body-md font-semibold hover:bg-surface-tint transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Analysis
+            </button>
+</div>
+<div class="flex-1 overflow-y-auto py-2">
+<ul class="space-y-1 px-3">
+<!-- Active Item -->
+<li class="">
+<a class="flex items-center gap-3 px-3 py-2 rounded-md bg-surface-container-high text-primary font-semibold border-r-2 border-primary hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-body-md text-body-md">New Query</span>
+</a>
+</li>
+<!-- Inactive Items -->
+<li class="">
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-body-md text-body-md">History</span>
+</a>
+</li>
+<li class="">
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="font-body-md text-body-md">Saved Queries</span>
+</a>
+</li>
+<li class="">
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-body-md text-body-md">Data Explorer</span>
+</a>
+</li>
+<li class="">
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">database</span>
+<span class="font-body-md text-body-md">Databases</span>
+</a>
+</li>
+<li class="">
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">dictionary</span>
+<span class="font-body-md text-body-md">Glossary</span>
+</a>
+</li>
+<li class="">
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors" href="#">
+
+
+</a>
+</li>
+<li class="">
+
+</li>
+</ul>
+</div>
+<div class="p-gutter border-t border-outline-variant mt-auto">
+<div class="flex items-center gap-3 hover:bg-surface-container-high p-2 rounded-md cursor-pointer transition-colors">
+<img alt="Ankita Bagwe" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A small, professional user avatar portrait of a product manager with a neutral background, high contrast, crisp modern lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSIkT6YAu31R7NzBx9nny8S6ZszE100fbyxEyBjRxV5YWbM1iIOvNI58IQDACkLSPvn4zgS-_GWQSzOdcAjzexybDZBEmM_IFRrMEMAgl4mEwi_v9XyH6m7ebS_QlMPqBH9jh1Hd09f-ks6k2OQ042HgGZkS5XVDTXgc5BN7EFxW6GUNWKkY0fx2KV0nTiXdmDO0RuIgP50oc13W_PiZFtjgToexDwRSPhbbPM0dWHzAwsGFsh_QtDFw">
+<div>
+<p class="font-body-sm text-body-sm font-semibold text-on-surface">Ankita Bagwe</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">verified_user</span>
+                        Product Manager
+                    </p>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-sidebar-width h-screen relative">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center h-12 px-gutter bg-surface dark:bg-surface border-b border-outline-variant shrink-0 w-full z-10">
+<div class="flex items-center gap-4 hidden md:flex">
+<nav class="flex gap-6">
+<!-- Active -->
+<a class="font-label-caps text-label-caps text-primary border-b-2 border-primary pb-1 hover:text-on-surface transition-colors" href="#">Dev Environment</a>
+<!-- Inactive -->
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors" href="#">Production</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors" href="#">Staging</a>
+</nav>
+</div>
+<div class="flex items-center gap-4 ml-auto">
+<div class="hidden sm:flex items-center gap-2 bg-surface-container-highest px-3 py-1 rounded-full border border-outline-variant">
+<span class="material-symbols-outlined text-[14px] text-tertiary">lock</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Security Verified</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors hover:scale-95 duration-100">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors hover:scale-95 duration-100">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+</header>
+<!-- Canvas / Main Screen -->
+<main class="flex-1 overflow-y-auto flex flex-col items-center justify-center p-gutter relative">
+<!-- Atmospheric background element -->
+<div class="absolute inset-0 pointer-events-none opacity-20" style="background: radial-gradient(circle at 50% 30%, rgba(47, 46, 190, 0.15) 0%, transparent 60%);"></div>
+<div class="w-full max-w-3xl flex flex-col items-center z-10">
+<!-- Headers -->
+<div class="text-center mb-8">
+<h2 class="font-display-lg text-display-lg ai-gradient-text mb-4">AI Data Workspace</h2>
+<p class="font-headline-sm text-headline-sm text-on-surface-variant font-normal">Ask questions about your company's data in natural language.</p>
+</div>
+<!-- Environment & Status Pill -->
+<div class="flex items-center gap-3 mb-6 bg-surface-container px-4 py-2 rounded-full border border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-caps text-label-caps text-on-surface">Production Analytics</span>
+</div>
+<div class="w-px h-4 bg-outline-variant"></div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+<span class="font-label-caps text-label-caps">Read-only access</span>
+</div>
+</div>
+<!-- Input Box -->
+<div class="w-full bg-primary-container rounded-xl border border-outline-variant p-2 flex flex-col ai-input-glow transition-all duration-300 relative group mb-6 shadow-lg shadow-black/20">
+<div class="flex items-start">
+<textarea class="flex-1 bg-transparent border-none text-on-surface font-body-md text-body-md placeholder-on-surface-variant focus:ring-0 resize-none min-h-[60px] p-3" placeholder="Ask a question about your data..." rows="2"></textarea>
+</div>
+<div class="flex justify-between items-center mt-2 px-2 pb-1 border-t border-outline-variant/30 pt-3">
+<div class="flex gap-2 text-on-surface-variant">
+
+<button class="p-2 rounded-md hover:bg-surface-container-high transition-colors flex items-center justify-center hover:text-on-surface" title="Voice Input">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</button>
+<button class="p-2 rounded-md hover:bg-surface-container-high transition-colors flex items-center justify-center hover:text-on-surface" title="Select Database">
+<span class="material-symbols-outlined text-[20px]">database</span>
+<span class="font-label-caps text-label-caps ml-1 hidden sm:inline">All Data</span>
+</button>
+</div>
+<button class="bg-surface-bright text-on-surface hover:bg-on-surface hover:text-background p-2 rounded-lg flex items-center justify-center transition-all duration-200 shadow-md">
+<span class="material-symbols-outlined font-bold text-[20px]">arrow_upward</span>
+</button>
+</div>
+</div>
+<!-- Suggestions / Chips -->
+<div class="w-full flex flex-wrap gap-3 justify-center">
+<button class="bg-surface-container hover:bg-surface-container-high border border-outline-variant rounded-full px-4 py-2 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-tertiary">trending_up</span>
+                        Show monthly revenue for the last 12 months
+                    </button>
+<button class="bg-surface-container hover:bg-surface-container-high border border-outline-variant rounded-full px-4 py-2 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary">group</span>
+                        Which distributors had the highest AUM growth?
+                    </button>
+<button class="bg-surface-container hover:bg-surface-container-high border border-outline-variant rounded-full px-4 py-2 font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">warning</span>
+                        Identify anomalies in Q3 server costs
+                    </button>
+</div>
+</div>
+<!-- Optional footer subtle text -->
+<div class="absolute bottom-6 font-label-caps text-label-caps text-outline-variant">
+                Powered by DataPilot LLM • Answers may be inaccurate
+            </div>
+</main>
+</div>
+
+
+
+
+</body></html>
